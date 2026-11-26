@@ -4243,9 +4243,10 @@ export const mathsData = {
             chapterNum: 88,
             chapter:"Sets",
             chinese:"集合",
+            resourceUrl:"../maths/Form4_Mathematics_Chapter4.html",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-11-27"
         },
 
         {

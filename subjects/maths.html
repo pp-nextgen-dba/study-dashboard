@@ -16,7 +16,7 @@ content="width=device-width, initial-scale=1.0">
 <title>Maths Progress Dashboard</title>
 
 <link rel="stylesheet"
-href="../css/style.css?v=31">
+href="../css/style.css?v=32">
 
 <style>
 
@@ -268,6 +268,18 @@ body{
     margin-top:4px;
 }
 
+.chapter-link{
+    display:inline-block;
+    margin-top:10px;
+    color:#1d4ed8;
+    font-size:14px;
+    text-decoration:none;
+}
+
+.chapter-link:hover{
+    text-decoration:underline;
+}
+
 .concept-panel{
     display:none;
     background:white;
@@ -451,7 +463,7 @@ import {
     mathsData
 }
 from
-"../js/subject.js?v=16";
+"../js/subject.js?v=17";
 
 import { requireAuth } from "../js/auth.js";
 await requireAuth("../index.html");
@@ -671,6 +683,17 @@ function syncSeedData(subjectData){
                 updatedChapter = {
                     ...updatedChapter,
                     chinese:seedChapter.chinese
+                };
+
+            }
+
+            if(seedChapter.resourceUrl && existingChapter.resourceUrl !== seedChapter.resourceUrl){
+
+                changed = true;
+
+                updatedChapter = {
+                    ...updatedChapter,
+                    resourceUrl:seedChapter.resourceUrl
                 };
 
             }
@@ -986,6 +1009,10 @@ function render(){
             card.className =
                 `chapter-card ${cardClass}`;
 
+            const chapterResource = chapter.resourceUrl
+                ? `<a class="chapter-link" href="${chapter.resourceUrl}">Open notes</a>`
+                : "";
+
             card.innerHTML = `
 
                 <div class="chapter-top">
@@ -1008,6 +1035,8 @@ function render(){
                             ${chapter.chinese}
                         </div>
 
+                        ${chapterResource}
+
                     </div>
 
                 </div>
@@ -1016,7 +1045,9 @@ function render(){
 
             card.addEventListener(
                 "click",
-                ()=>{
+                event=>{
+
+                    if(event.target.closest(".chapter-link")){ return; }
 
                     showChapterConcept(chapter);
 
