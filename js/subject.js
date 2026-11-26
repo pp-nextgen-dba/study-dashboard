@@ -4255,9 +4255,10 @@ export const mathsData = {
             chapterNum: 89,
             chapter:"Graph Networks",
             chinese:"图论网络",
+            resourceUrl:"../maths/Form4_Mathematics_Chapter5.html",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-11-27"
         },
 
         {
