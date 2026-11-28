@@ -1,4 +1,4 @@
-const CACHE = "study-dashboard-v86";
+const CACHE = "study-dashboard-v87";
 
 const STATIC_ASSETS = [
     "index.html",
@@ -64,7 +64,10 @@ const STATIC_ASSETS = [
     "addmaths/form4-chapter4-indices-surds-logs.html",
     "maths/Form4_Mathematics_Chapter4.html",
     "maths/Form4_Mathematics_Chapter5.html",
-    "physics/t4_force_motion.html",
+    "physics/t4-ch1-measurement.html",
+    "physics/t4-ch2-force_motion-note1.html",
+    "physics/t4-ch2-force-and-motion-note2.html",
+    "physics/t4-ch3-gravitation.html",
     "chemistry/t4_chapter1.html",
     "biology/biology_chapter8.html",
     "biology/Form4_Biology_Chapter1_Bilingual.html",

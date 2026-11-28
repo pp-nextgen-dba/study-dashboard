@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 4 Physics · Chapter 1 Measurement 测量</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5b6478; --bg:#f6f7fb; --card:#fff; --line:#e3e6ef;
+  --blue:#2f6fde; --blue-bg:#e9f0fd; --green:#1f9d63; --green-bg:#e6f6ee;
+  --red:#d94141; --red-bg:#fdeceb; --amber:#c98a06; --amber-bg:#fff5dc;
+  --purple:#7a4bd1; --purple-bg:#f1ebfc; --pink:#c8327a; --pink-bg:#fce9f2;
+  --zh:#8a3b12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+/* language modes */
+body.lang-en .zh{display:none!important}
+body.lang-zh .en{display:none!important}
+body.lang-both .zh{color:var(--zh)}
+body.lang-both p.zh,body.lang-both li .zh.block,body.lang-both div.zh{margin-top:2px}
+body.lang-both span.zh::before{content:" · "}
+body.lang-both span.zh.nodot::before{content:""}
+.term{font-weight:700}
+.term .t-zh{color:var(--zh);font-weight:600;margin-left:4px}
+body.lang-en .term .t-zh{display:inline} /* key terms always show both */
+
+header.top{position:sticky;top:0;z-index:10;background:#1d2b55;color:#fff;
+  padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top .title{font-weight:700;font-size:16px;flex:1;min-width:180px}
+header.top a{color:#cfe0ff;text-decoration:none;font-size:14px}
+.langbtns{display:flex;background:#2b3d72;border-radius:999px;padding:3px}
+.langbtns button{border:0;background:transparent;color:#cfd8f0;padding:6px 12px;border-radius:999px;
+  font-size:14px;cursor:pointer;font-family:inherit}
+.langbtns button.on{background:#fff;color:#1d2b55;font-weight:700}
+
+nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;margin:2px 4px;padding:5px 11px;border-radius:999px;background:var(--blue-bg);
+  color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,#2f6fde,#7a4bd1);color:#fff;border-radius:18px;padding:22px 22px 18px;margin-bottom:22px}
+.hero h1{margin:0 0 4px;font-size:28px}
+.hero .sub{opacity:.92}
+.hero .zh{color:#ffe7b8!important}
+
+section{background:var(--card);border-radius:16px;padding:20px 20px 16px;margin:0 0 22px;
+  box-shadow:0 1px 3px rgba(20,30,60,.06);border:1px solid var(--line);scroll-margin-top:110px}
+h2{margin:0 0 12px;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .num{background:var(--blue);color:#fff;border-radius:10px;padding:2px 10px;font-size:16px}
+h3{margin:18px 0 8px;font-size:18px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+
+.box{border-radius:12px;padding:12px 14px;margin:12px 0;border-left:5px solid}
+.box.def{background:var(--blue-bg);border-color:var(--blue)}
+.box.tip{background:var(--green-bg);border-color:var(--green)}
+.box.warn{background:var(--red-bg);border-color:var(--red)}
+.box.note{background:var(--amber-bg);border-color:var(--amber)}
+.box .lbl{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.box.def .lbl{color:var(--blue)} .box.tip .lbl{color:var(--green)} .box.warn .lbl{color:var(--red)} .box.note .lbl{color:var(--amber)}
+
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:#f0f3fa}
+.tablewrap{overflow-x:auto}
+.c{text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace}
+
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff}
+.card svg{max-width:240px;display:block;margin:0 auto}
+.card h4{margin:0 0 6px;font-size:16px}
+
+.bq{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;background:#fcfdff;border:1px solid var(--line)}
+.bq .ico{font-size:28px;width:40px;text-align:center}
+.bq .u{font-size:14px;color:var(--muted)}
+
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;margin:3px;font-weight:600;font-size:15px}
+.chip.s{background:var(--green-bg);color:var(--green)}
+.chip.v{background:var(--purple-bg);color:var(--purple)}
+
+.formula{font-size:20px;text-align:center;margin:10px 0;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:8px 10px 8px 52px;margin:8px 0;background:#fcfdff;border:1px solid var(--line);border-radius:12px}
+.steps>li::before{content:counter(s);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;
+  background:var(--purple);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+.ex{background:#fbfbfe;border:1px dashed #b8c2dc;border-radius:12px;padding:12px 14px;margin:12px 0}
+.ex .q{font-weight:700}
+.ex .ans{margin-top:6px}
+
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fcfdff}
+details summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▶";display:inline-block;margin-right:8px;color:var(--blue);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details .a{padding:0 14px 12px 34px;border-top:1px dashed var(--line);padding-top:10px}
+.qa-ok{color:var(--green);font-weight:800}
+
+.svgcap{text-align:center;font-weight:700;margin-top:4px}
+svg text{font-family:inherit}
+.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tool input,.tool select{font-size:16px;padding:6px 8px;border:1px solid #c5cce0;border-radius:8px;font-family:inherit}
+.tool input{width:120px}
+.result{font-size:18px;font-weight:700;color:var(--blue);margin-top:6px}
+
+.summary li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+@media print{header.top,nav.toc,.tool{display:none} section{break-inside:avoid;box-shadow:none} details{border:none} details .a{display:block}}
+@media (max-width:520px){body{font-size:16px} .hero h1{font-size:23px} section{padding:16px 14px}}
+</style>
+</head>
+<body class="lang-both">
+
+<header class="top">
+  <a href="../index.html">⌂<span class="en">Home</span><span class="zh nodot">主页</span></a>
+  <div class="title">F4 Physics · Ch 1 Measurement <span style="color:#ffd58a">测量</span></div>
+  <div class="langbtns" role="group" aria-label="Language">
+    <button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="both" class="on">EN + 中文</button>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1">1 Quantities 物理量</a>
+  <a href="#s2">2 Scalar/Vector 标量/矢量</a>
+  <a href="#s3">3 Standard form 标准式</a>
+  <a href="#s4">4 Prefixes 前缀</a>
+  <a href="#s5">5 Graphs 图表</a>
+  <a href="#s6">6 Investigation 科学探究</a>
+  <a href="#s7">7 Table &amp; graph 列表与绘图</a>
+  <a href="#mist">⚠ Mistakes 常见错误</a>
+  <a href="#quiz">✎ Quiz 小测</a>
+  <a href="#sum">★ Summary 总结</a>
+</nav>
+
+<main>
+<div class="hero">
+  <h1>Chapter 1 · Measurement <span class="zh nodot" style="margin-left:6px">第1章 · 测量</span></h1>
+  <div class="sub">
+    <span class="en">Everything in physics starts with measuring. In this chapter you learn <b>what</b> we measure, <b>how</b> to write the numbers, and <b>how</b> to run an experiment and draw its graph.</span>
+    <div class="zh">物理的一切都从"测量"开始。这一章学：我们测量<b>什么</b>、数字<b>怎么写</b>、以及<b>怎样</b>做实验和画图。</div>
+  </div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">1</span> Physical Quantities <span class="zh nodot">物理量</span></h2>
+  <div class="box def"><div class="lbl">Definition · 定义</div>
+    <p class="en">A <b>physical quantity</b> is a quantity that <b>can be measured</b>.</p>
+    <p class="zh"><b>物理量</b>就是<b>可以被测量</b>的量。</p>
+  </div>
+  <p class="en">Every physical quantity has two parts: a <b>number</b> and a <b>unit</b>. Example: <span class="mono">1.5 kg</span> → number 1.5, unit kg.</p>
+  <p class="zh">每个物理量都有两部分：<b>数值</b>和<b>单位</b>。例如 <span class="mono">1.5 kg</span>：数值是 1.5，单位是 kg。</p>
+
+  <h3><span class="en">A. Base Quantities</span><span class="zh">A. 基本量</span></h3>
+  <div class="box def"><div class="lbl">Definition · 定义</div>
+    <p class="en"><b>Base quantities</b> are physical quantities that <b>cannot be defined in terms of other physical quantities</b>.</p>
+    <p class="zh"><b>基本量</b>是<b>不能用其他物理量来定义</b>的物理量。</p>
+  </div>
+  <div class="grid g3">
+    <div class="bq"><div class="ico">📏</div><div><div class="term">Length <span class="t-zh">长度</span></div><div class="u">symbol <i>l</i> · SI unit: metre, <b>m</b></div></div></div>
+    <div class="bq"><div class="ico">⚖️</div><div><div class="term">Mass <span class="t-zh">质量</span></div><div class="u">symbol <i>m</i> · SI unit: kilogram, <b>kg</b></div></div></div>
+    <div class="bq"><div class="ico">⏱️</div><div><div class="term">Time <span class="t-zh">时间</span></div><div class="u">symbol <i>t</i> · SI unit: second, <b>s</b></div></div></div>
+    <div class="bq"><div class="ico">🔌</div><div><div class="term">Electric current <span class="t-zh">电流</span></div><div class="u">symbol <i>I</i> · SI unit: ampere, <b>A</b></div></div></div>
+    <div class="bq"><div class="ico">🌡️</div><div><div class="term">Temperature <span class="t-zh">温度</span></div><div class="u">symbol <i>T</i> · SI unit: kelvin, <b>K</b></div></div></div>
+    <div class="bq"><div class="ico">🧪</div><div><div class="term">Amount of substance <span class="t-zh">物质的量</span></div><div class="u">symbol <i>n</i> · SI unit: mole, <b>mol</b></div></div></div>
+    <div class="bq"><div class="ico">💡</div><div><div class="term">Luminous intensity <span class="t-zh">发光强度</span></div><div class="u">symbol <i>I<sub>v</sub></i> · SI unit: candela, <b>cd</b></div></div></div>
+  </div>
+  <div class="box tip"><div class="lbl">Memory trick · 记忆法</div>
+    <p class="en">There are <b>7</b> base quantities. The book shows the 5 you use most; the KSSM textbook lists all 7. Remember: <b>"Long Mice Take Cheese To My Lab"</b> → Length, Mass, Time, Current, Temperature, Mole, Luminous intensity.</p>
+    <p class="zh">基本量一共 <b>7</b> 个。参考书只列出最常用的 5 个，KSSM 课本列出全部 7 个。口诀：<b>"长、质、时、电、温、物、光"</b>。</p>
+  </div>
+
+  <h3><span class="en">B. Derived Quantities</span><span class="zh">B. 导出量</span></h3>
+  <div class="box def"><div class="lbl">Definition · 定义</div>
+    <p class="en"><b>Derived quantities</b> are physical quantities formed by <b>combining base quantities</b> through multiplication, division, or both.</p>
+    <p class="zh"><b>导出量</b>是由<b>基本量</b>通过<b>乘、除或两者结合</b>而得到的物理量。</p>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Derived quantity 导出量</th><th class="c">Symbol</th><th>Formula 公式</th><th class="c">Derived unit 单位</th></tr>
+    <tr><td>Area 面积</td><td class="c"><i>A</i></td><td>length × width 长 × 宽</td><td class="c">m²</td></tr>
+    <tr><td>Volume 体积</td><td class="c"><i>V</i></td><td>length × width × height 长 × 宽 × 高</td><td class="c">m³</td></tr>
+    <tr><td>Density 密度</td><td class="c"><i>ρ</i></td><td>mass ÷ volume 质量 ÷ 体积</td><td class="c">kg m⁻³</td></tr>
+    <tr><td>Velocity 速度</td><td class="c"><i>v</i></td><td>displacement ÷ time 位移 ÷ 时间</td><td class="c">m s⁻¹</td></tr>
+    <tr><td>Acceleration 加速度</td><td class="c"><i>a</i></td><td><b>change in</b> velocity ÷ time 速度的<b>变化</b> ÷ 时间</td><td class="c">m s⁻²</td></tr>
+    <tr><td>Momentum 动量</td><td class="c"><i>p</i></td><td>mass × velocity 质量 × 速度</td><td class="c">kg m s⁻¹</td></tr>
+  </table></div>
+
+  <div class="ex">
+    <div class="q"><span class="en">Worked example: Find the unit of density from base units.</span><span class="zh">例题：用基本单位推导密度的单位。</span></div>
+    <div class="ans">
+      <div class="formula">ρ = <span class="frac"><span>mass</span><span>volume</span></span> = <span class="frac"><span>kg</span><span>m³</span></span> = <b>kg m⁻³</b></div>
+      <p class="en">Rule: dividing by a unit = writing it with a <b>negative power</b>. So 1/m³ becomes m⁻³, and 1/s becomes s⁻¹.</p>
+      <p class="zh">规则：除以一个单位 = 写成<b>负次方</b>。所以 1/m³ 写成 m⁻³，1/s 写成 s⁻¹。</p>
+    </div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="en">Try: Force = mass × acceleration. What is the unit of force in base units?</span><span class="zh">试试看：力 = 质量 × 加速度。力的基本单位是什么？</span></div>
+    <details><summary><span class="en">Show answer</span><span class="zh">看答案</span></summary><div class="a">
+      kg × m s⁻² = <b>kg m s⁻²</b> <span class="en">(this is called the newton, N)</span><span class="zh">（这就是"牛顿" N）</span></div></details>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">2</span> Scalar &amp; Vector Quantities <span class="zh nodot">标量与矢量</span></h2>
+  <div class="grid g2">
+    <div class="card" style="border-color:#bfe6d2">
+      <h4 style="color:var(--green)">Scalar 标量</h4>
+      <p class="en">Has <b>magnitude only</b> (size / how much).</p>
+      <p class="zh">只有<b>大小</b>，没有方向。</p>
+      <div>
+        <span class="chip s">Length 长度</span><span class="chip s">Mass 质量</span><span class="chip s">Time 时间</span>
+        <span class="chip s">Area 面积</span><span class="chip s">Volume 体积</span><span class="chip s">Density 密度</span>
+        <span class="chip s">Distance 距离</span><span class="chip s">Speed 速率</span><span class="chip s">Work 功</span><span class="chip s">Energy 能量</span>
+      </div>
+    </div>
+    <div class="card" style="border-color:#d6c6f3">
+      <h4 style="color:var(--purple)">Vector 矢量</h4>
+      <p class="en">Has <b>magnitude AND direction</b>.</p>
+      <p class="zh">有<b>大小，也有方向</b>。</p>
+      <div>
+        <span class="chip v">Displacement 位移</span><span class="chip v">Velocity 速度</span><span class="chip v">Acceleration 加速度</span>
+        <span class="chip v">Force 力</span><span class="chip v">Momentum 动量</span>
+      </div>
+    </div>
+  </div>
+  <div class="box tip"><div class="lbl">Easy test · 简单判断法</div>
+    <p class="en">Ask: <b>"Does it make sense to say which way?"</b> "5 km <i>north</i>" makes sense → displacement is a vector. "5 kg <i>north</i>" sounds silly → mass is a scalar.</p>
+    <p class="zh">问自己：<b>"加上方向有意义吗？"</b>"向北 5 km"有意义 → 位移是矢量；"向北 5 kg"很奇怪 → 质量是标量。</p>
+  </div>
+  <div class="box note"><div class="lbl">Pairs to remember · 要记住的配对</div>
+    <ul>
+      <li><span class="en"><b>Distance</b> (scalar) vs <b>Displacement</b> (vector): walking around a 400 m track and back to the start → distance 400 m, displacement 0 m.</span><span class="zh"><b>距离</b>（标量）与<b>位移</b>（矢量）：绕 400 m 跑道一圈回到起点 → 距离 400 m，位移 0 m。</span></li>
+      <li><span class="en"><b>Speed</b> (scalar) vs <b>Velocity</b> (vector): 60 km/h vs 60 km/h <i>to the east</i>.</span><span class="zh"><b>速率</b>（标量）与<b>速度</b>（矢量）：60 km/h 与 <i>向东</i> 60 km/h。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">3</span> Standard Form <span class="zh nodot">标准式（科学记数法）</span></h2>
+  <p class="en">A simple way to write <b>very big</b> or <b>very small</b> numbers.</p>
+  <p class="zh">用简单的方法写<b>很大</b>或<b>很小</b>的数字。</p>
+  <div class="formula" style="font-size:26px">A × 10<sup><i>n</i></sup></div>
+  <p class="c en" style="text-align:center">where <b>1 ≤ A &lt; 10</b> and <b><i>n</i> is an integer</b></p>
+  <p class="c zh" style="text-align:center">其中 <b>1 ≤ A &lt; 10</b>，<b><i>n</i> 是整数</b></p>
+  <div class="box tip"><div class="lbl">How to do it · 做法</div>
+    <ul>
+      <li><span class="en">Move the decimal point until only <b>one non-zero digit</b> is in front of it.</span><span class="zh">移动小数点，直到前面只剩<b>一个非零数字</b>。</span></li>
+      <li><span class="en">Moved <b>left</b> (big number) → <i>n</i> is <b>positive</b>. Moved <b>right</b> (small number) → <i>n</i> is <b>negative</b>.</span><span class="zh">向<b>左</b>移（大数）→ <i>n</i> 为<b>正</b>；向<b>右</b>移（小数）→ <i>n</i> 为<b>负</b>。</span></li>
+    </ul>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Number 数字</th><th>Standard form 标准式</th><th>Why 原因</th></tr>
+    <tr><td class="mono">3 600 000 J</td><td><b>3.6 × 10⁶ J</b></td><td>decimal moved 6 places left 小数点左移 6 位</td></tr>
+    <tr><td class="mono">0.000 45 m</td><td><b>4.5 × 10⁻⁴ m</b></td><td>decimal moved 4 places right 小数点右移 4 位</td></tr>
+    <tr><td class="mono">299 800 000 m s⁻¹</td><td><b>2.998 × 10⁸ m s⁻¹</b></td><td>speed of light 光速</td></tr>
+    <tr><td class="mono">0.08 kg</td><td><b>8 × 10⁻² kg</b></td><td>moved 2 places right 右移 2 位</td></tr>
+  </table></div>
+  <div class="box warn"><div class="lbl">Not standard form · 不是标准式</div>
+    <p class="en"><span class="mono">36 × 10⁵</span> ✗ (36 is not less than 10) and <span class="mono">0.36 × 10⁷</span> ✗ (0.36 is less than 1). Correct: <span class="mono">3.6 × 10⁶</span> ✓</p>
+    <p class="zh"><span class="mono">36 × 10⁵</span> ✗（36 不小于 10）；<span class="mono">0.36 × 10⁷</span> ✗（0.36 小于 1）。正确：<span class="mono">3.6 × 10⁶</span> ✓</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">4</span> Prefixes <span class="zh nodot">单位前缀</span></h2>
+  <p class="en">A prefix is a short word in front of a unit that stands for a power of 10. "k" in km means × 10³.</p>
+  <p class="zh">前缀放在单位前面，代表 10 的某次方。km 里的 "k" 就是 × 10³。</p>
+  <div class="tablewrap"><table>
+    <tr><th>Prefix 前缀</th><th class="c">Symbol</th><th class="c">Factor 倍数</th><th>Example 例子</th></tr>
+    <tr><td>tera 太</td><td class="c">T</td><td class="c">10¹²</td><td>1 TB = 10¹² bytes</td></tr>
+    <tr><td>giga 吉</td><td class="c">G</td><td class="c">10⁹</td><td>1 GHz = 10⁹ Hz</td></tr>
+    <tr><td>mega 兆</td><td class="c">M</td><td class="c">10⁶</td><td>1 MW = 10⁶ W</td></tr>
+    <tr><td>kilo 千</td><td class="c">k</td><td class="c">10³</td><td>1 km = 10³ m</td></tr>
+    <tr><td>hecto 百</td><td class="c">h</td><td class="c">10²</td><td>1 hm = 100 m</td></tr>
+    <tr><td>deca 十</td><td class="c">da</td><td class="c">10¹</td><td>1 dam = 10 m</td></tr>
+    <tr style="background:#f6f7fb"><td colspan="4" class="c" style="text-align:center"><b>— base unit 基本单位 (10⁰ = 1) —</b></td></tr>
+    <tr><td>deci 分</td><td class="c">d</td><td class="c">10⁻¹</td><td>1 dm = 0.1 m</td></tr>
+    <tr><td>centi 厘</td><td class="c">c</td><td class="c">10⁻²</td><td>1 cm = 0.01 m</td></tr>
+    <tr><td>milli 毫</td><td class="c">m</td><td class="c">10⁻³</td><td>1 mA = 0.001 A</td></tr>
+    <tr><td>micro 微</td><td class="c">μ</td><td class="c">10⁻⁶</td><td>1 μs = 10⁻⁶ s</td></tr>
+    <tr><td>nano 纳</td><td class="c">n</td><td class="c">10⁻⁹</td><td>1 nm = 10⁻⁹ m</td></tr>
+    <tr><td>pico 皮</td><td class="c">p</td><td class="c">10⁻¹²</td><td>1 pF = 10⁻¹² F</td></tr>
+  </table></div>
+  <div class="box tip"><div class="lbl">Memory trick · 记忆法</div>
+    <p class="en">Big → small: <b>T G M k h da · d c m μ n p</b> — "<b>T</b>he <b>G</b>reat <b>M</b>onkey <b>K</b>ing <b>H</b>as <b>Da</b>ily · <b>D</b>runk <b>C</b>offee <b>M</b>ore, <b>Mu</b>ch <b>N</b>ice <b>P</b>izza". Watch out: big <b>M</b> = mega, small <b>m</b> = milli!</p>
+    <p class="zh">从大到小：<b>T G M k h da · d c m μ n p</b>（太、吉、兆、千、百、十 · 分、厘、毫、微、纳、皮）。注意：大写 <b>M</b> = 兆，小写 <b>m</b> = 毫！</p>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="en">Worked example: Convert 250 mA to A, in standard form.</span><span class="zh">例题：把 250 mA 换成 A，并用标准式表示。</span></div>
+    <div class="ans">250 mA = 250 × 10⁻³ A = 0.25 A = <b>2.5 × 10⁻¹ A</b></div>
+  </div>
+  <div class="ex">
+    <div class="q"><span class="en">Worked example (exam trap!): Convert 1 cm² to m².</span><span class="zh">例题（考试陷阱！）：把 1 cm² 换成 m²。</span></div>
+    <div class="ans">1 cm² = (10⁻² m)² = 10⁻² × 10⁻² m² = <b>10⁻⁴ m²</b>
+      <p class="en">Square the prefix too! It is NOT 10⁻² m². Same for volume: 1 cm³ = 10⁻⁶ m³.</p>
+      <p class="zh">前缀也要平方！不是 10⁻² m²。体积也一样：1 cm³ = 10⁻⁶ m³。</p></div>
+  </div>
+
+  <h3><span class="en">🧮 Prefix converter (try it!)</span><span class="zh">🧮 前缀换算器（试一试！）</span></h3>
+  <div class="tool">
+    <input id="cv-val" type="number" value="250" step="any">
+    <select id="cv-from"></select>
+    <span>→</span>
+    <select id="cv-to"></select>
+    <span class="en">unit:</span><span class="zh nodot">单位：</span><input id="cv-unit" value="A" style="width:60px">
+  </div>
+  <div class="result" id="cv-out"></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">5</span> Types of Graph <span class="zh nodot">图表的种类</span></h2>
+  <p class="en">In experiments we plot <i>y</i> (responding variable) against <i>x</i> (manipulated variable). The <b>shape</b> of the graph tells us how <i>y</i> depends on <i>x</i>.</p>
+  <p class="zh">实验中，我们画 <i>y</i>（反应变量）对 <i>x</i>（操纵变量）的图。图的<b>形状</b>告诉我们 <i>y</i> 和 <i>x</i> 的关系。</p>
+
+  <div class="box def"><div class="lbl">Gradient · 斜率</div>
+    <div class="formula">gradient, <i>m</i> = <span class="frac"><span>rise (change in <i>y</i>)</span><span>run (change in <i>x</i>)</span></span> = <span class="frac"><span><i>a</i></span><span><i>b</i></span></span></div>
+    <p class="en">Straight line equation: <b><i>y</i> = <i>mx</i> + <i>c</i></b>, where <i>m</i> = gradient and <i>c</i> = <i>y</i>-intercept (where the line cuts the <i>y</i>-axis). For a curve, the gradient at a point = gradient of the <b>tangent</b> at that point.</p>
+    <p class="zh">直线方程：<b><i>y</i> = <i>mx</i> + <i>c</i></b>，<i>m</i> = 斜率，<i>c</i> = <i>y</i> 截距（线与 <i>y</i> 轴相交的位置）。曲线某一点的斜率 = 该点<b>切线</b>的斜率。</p>
+  </div>
+
+  <h3><span class="en">Linear graphs (straight lines)</span><span class="zh">线性图（直线）</span></h3>
+  <div class="grid g3">
+    <div class="card">
+      <svg viewBox="0 0 170 130" width="100%"><g stroke="#1d2b55" stroke-width="2" fill="none"><path d="M25 115 H160 M25 115 V10"/><path d="M155 110 l6 5 -6 5 M20 15 l5 -6 5 6"/></g>
+        <line x1="25" y1="115" x2="145" y2="22" stroke="#2f6fde" stroke-width="3"/>
+        <path d="M85 68 H120 V41" stroke="#d94141" stroke-dasharray="4 3" fill="none" stroke-width="1.6"/>
+        <text x="100" y="80" font-size="12" fill="#d94141">b</text><text x="124" y="58" font-size="12" fill="#d94141">a</text>
+        <text x="14" y="12" font-size="12">y</text><text x="158" y="128" font-size="12">x</text><text x="14" y="125" font-size="11">0</text></svg>
+      <div class="svgcap">y = mx</div>
+      <ul style="font-size:15px">
+        <li><span class="en">Straight line <b>through the origin</b></span><span class="zh">直线<b>经过原点</b></span></li>
+        <li><span class="en"><i>y</i> is <b>directly proportional</b> to <i>x</i> (<i>y</i> ∝ <i>x</i>)</span><span class="zh"><i>y</i> 与 <i>x</i> <b>成正比</b></span></li>
+        <li><span class="en"><i>c</i> = 0, <i>m</i> = <i>a</i>/<i>b</i></span><span class="zh"><i>c</i> = 0，<i>m</i> = <i>a</i>/<i>b</i></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 170 130" width="100%"><g stroke="#1d2b55" stroke-width="2" fill="none"><path d="M25 115 H160 M25 115 V10"/><path d="M155 110 l6 5 -6 5 M20 15 l5 -6 5 6"/></g>
+        <line x1="25" y1="85" x2="150" y2="25" stroke="#2f6fde" stroke-width="3"/>
+        <circle cx="25" cy="85" r="3.5" fill="#d94141"/><text x="9" y="89" font-size="12" fill="#d94141">c</text>
+        <text x="14" y="12" font-size="12">y</text><text x="158" y="128" font-size="12">x</text><text x="14" y="125" font-size="11">0</text></svg>
+      <div class="svgcap">y = mx + c</div>
+      <ul style="font-size:15px">
+        <li><span class="en">Positive gradient, does <b>not</b> pass through origin</span><span class="zh">正斜率，<b>不</b>经过原点</span></li>
+        <li><span class="en"><i>y</i> <b>increases linearly</b> with <i>x</i></span><span class="zh"><i>y</i> 随 <i>x</i> <b>线性增加</b></span></li>
+        <li><span class="en"><i>y</i>-intercept = <i>c</i></span><span class="zh"><i>y</i> 截距 = <i>c</i></span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 170 130" width="100%"><g stroke="#1d2b55" stroke-width="2" fill="none"><path d="M25 115 H160 M25 115 V10"/><path d="M155 110 l6 5 -6 5 M20 15 l5 -6 5 6"/></g>
+        <line x1="25" y1="25" x2="140" y2="115" stroke="#2f6fde" stroke-width="3"/>
+        <circle cx="25" cy="25" r="3.5" fill="#d94141"/><text x="9" y="29" font-size="12" fill="#d94141">c</text>
+        <text x="14" y="12" font-size="12">y</text><text x="158" y="128" font-size="12">x</text><text x="14" y="125" font-size="11">0</text></svg>
+      <div class="svgcap">y = −mx + c</div>
+      <ul style="font-size:15px">
+        <li><span class="en"><b>Negative</b> gradient: <i>m</i> = −<i>a</i>/<i>b</i></span><span class="zh"><b>负</b>斜率：<i>m</i> = −<i>a</i>/<i>b</i></span></li>
+        <li><span class="en"><i>y</i> <b>decreases linearly</b> with <i>x</i></span><span class="zh"><i>y</i> 随 <i>x</i> <b>线性减少</b></span></li>
+        <li><span class="en"><i>y</i>-intercept = <i>c</i></span><span class="zh"><i>y</i> 截距 = <i>c</i></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3><span class="en">Non-linear graphs (curves)</span><span class="zh">非线性图（曲线）</span></h3>
+  <div class="grid g3">
+    <div class="card">
+      <svg viewBox="0 0 170 130" width="100%"><g stroke="#1d2b55" stroke-width="2" fill="none"><path d="M25 115 H160 M25 115 V10"/><path d="M155 110 l6 5 -6 5 M20 15 l5 -6 5 6"/></g>
+        <path d="M25 115 Q110 115 150 18" stroke="#1f9d63" stroke-width="3" fill="none"/>
+        <text x="14" y="12" font-size="12">y</text><text x="158" y="128" font-size="12">x</text><text x="14" y="125" font-size="11">0</text>
+        <text x="60" y="60" font-size="11" fill="#5b6478">gets steeper ↗</text></svg>
+      <div class="svgcap">y = kx², y = kx³</div>
+      <p class="en" style="font-size:15px"><i>y</i> increases at an <b>increasing</b> rate. Gradient gets <b>bigger</b>: G<sub>A</sub> &lt; G<sub>B</sub> &lt; G<sub>C</sub>.</p>
+      <p class="zh" style="font-size:15px"><i>y</i> 以<b>递增</b>的速率增加，斜率越来越<b>大</b>。</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 170 130" width="100%"><g stroke="#1d2b55" stroke-width="2" fill="none"><path d="M25 115 H160 M25 115 V10"/><path d="M155 110 l6 5 -6 5 M20 15 l5 -6 5 6"/></g>
+        <path d="M25 115 Q40 30 152 25" stroke="#1f9d63" stroke-width="3" fill="none"/>
+        <text x="14" y="12" font-size="12">y</text><text x="158" y="128" font-size="12">x</text><text x="14" y="125" font-size="11">0</text>
+        <text x="72" y="60" font-size="11" fill="#5b6478">gets flatter →</text></svg>
+      <div class="svgcap">y = k√x, y² = kx</div>
+      <p class="en" style="font-size:15px"><i>y</i> increases at a <b>decreasing</b> rate. Gradient gets <b>smaller</b>: G<sub>P</sub> &gt; G<sub>Q</sub> &gt; G<sub>R</sub>.</p>
+      <p class="zh" style="font-size:15px"><i>y</i> 以<b>递减</b>的速率增加，斜率越来越<b>小</b>。</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 170 130" width="100%"><g stroke="#1d2b55" stroke-width="2" fill="none"><path d="M25 115 H160 M25 115 V10"/><path d="M155 110 l6 5 -6 5 M20 15 l5 -6 5 6"/></g>
+        <path d="M38 14 Q50 98 155 102" stroke="#1f9d63" stroke-width="3" fill="none"/>
+        <text x="14" y="12" font-size="12">y</text><text x="158" y="128" font-size="12">x</text><text x="14" y="125" font-size="11">0</text></svg>
+      <div class="svgcap">y = k/x</div>
+      <p class="en" style="font-size:15px"><i>y</i> decreases at a <b>decreasing</b> rate. If <i>y</i> = <i>k</i>/<i>x</i>, then <i>y</i> is <b>inversely proportional</b> to <i>x</i>.</p>
+      <p class="zh" style="font-size:15px"><i>y</i> 以<b>递减</b>的速率减少。若 <i>y</i> = <i>k</i>/<i>x</i>，则 <i>y</i> 与 <i>x</i> <b>成反比</b>。</p>
+    </div>
+  </div>
+
+  <div class="box warn"><div class="lbl">Note for parents · 给家长的提醒（参考书小错误）</div>
+    <ul>
+      <li><span class="en">The book says a straight line with intercept <i>c</i> means "directly proportional". That is <b>wrong</b>: only a straight line <b>through the origin</b> shows direct proportion.</span><span class="zh">参考书说有截距 <i>c</i> 的直线是"成正比"，这是<b>错的</b>。只有<b>经过原点</b>的直线才是成正比。</span></li>
+      <li><span class="en">The book says a negative straight line means "inversely proportional". Also <b>wrong</b>: inverse proportion (<i>y</i> = <i>k</i>/<i>x</i>) is a <b>curve</b>. A negative straight line just means "<i>y</i> decreases linearly with <i>x</i>".</span><span class="zh">参考书说负斜率直线是"成反比"，也<b>不对</b>。反比（<i>y</i> = <i>k</i>/<i>x</i>）是<b>曲线</b>。负斜率直线只表示"<i>y</i> 随 <i>x</i> 线性减少"。</span></li>
+      <li><span class="en">The positive line with intercept should be <i>y</i> = (<i>a</i>/<i>b</i>)<i>x</i> + <i>c</i>, not −(<i>a</i>/<i>b</i>)<i>x</i> + <i>c</i> (printing error).</span><span class="zh">有截距的正斜率直线应是 <i>y</i> = (<i>a</i>/<i>b</i>)<i>x</i> + <i>c</i>，不是 −(<i>a</i>/<i>b</i>)<i>x</i> + <i>c</i>（印刷错误）。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">6</span> Scientific Investigation <span class="zh nodot">科学探究</span></h2>
+  <div class="box def"><div class="lbl">Definition · 定义</div>
+    <p class="en">The <b>scientific method</b> is an orderly method used to investigate a problem or an event.</p>
+    <p class="zh"><b>科学方法</b>是一种有系统的方法，用来调查一个问题或现象。</p>
+  </div>
+  <ol class="steps">
+    <li><b>Observe a phenomenon</b> <span class="zh">观察现象</span><br><span class="en">Make an observation, ask a question, make an <b>inference</b> (a first guess) to answer it.</span><span class="zh">观察、提出问题、作出<b>推论</b>（初步猜测）。</span></li>
+    <li><b>Identify the problem</b> <span class="zh">确定问题</span><br><span class="en">State the scientific question the experiment must solve.</span><span class="zh">说出实验要解决的科学问题。</span></li>
+    <li><b>Identify the variables</b> <span class="zh">确定变量</span><br><span class="en">Manipulated, responding and fixed variables (see below).</span><span class="zh">操纵变量、反应变量、固定变量（见下面）。</span></li>
+    <li><b>Form a hypothesis</b> <span class="zh">建立假设</span><br><span class="en">A statement about the relationship between the manipulated and responding variable, which can be tested.</span><span class="zh">关于操纵变量与反应变量之间关系的陈述，可以用实验验证。</span></li>
+    <li><b>Plan the investigation</b> <span class="zh">计划探究</span><br><span class="en">Plan: (a) variables, (b) materials &amp; apparatus, (c) ways to collect and analyse data.</span><span class="zh">计划：(a) 变量，(b) 材料与仪器，(c) 收集和分析数据的方法。</span></li>
+    <li><b>Conduct the investigation</b> <span class="zh">进行探究</span><br><span class="en">Carry out the procedure as planned.</span><span class="zh">按计划进行实验。</span></li>
+    <li><b>Observe and collect data</b> <span class="zh">观察与收集数据</span><br><span class="en">Quantitative data (numbers) and qualitative observations (descriptions).</span><span class="zh">定量数据（数字）和定性观察（描述）。</span></li>
+    <li><b>Analyse and interpret data</b> <span class="zh">分析与解释数据</span><br><span class="en">Show data in a table/graph and find the relationship between the variables.</span><span class="zh">用表格/图表展示数据，找出变量之间的关系。</span></li>
+    <li><b>Make a conclusion</b> <span class="zh">作出结论</span><br><span class="en">Based on the analysis — the hypothesis is <b>accepted or rejected</b>.</span><span class="zh">根据分析，<b>接受或拒绝</b>假设。</span></li>
+    <li><b>Write a report</b> <span class="zh">撰写报告</span><br><span class="en">Written after the investigation is completed.</span><span class="zh">探究完成后撰写。</span></li>
+  </ol>
+  <div class="box tip"><div class="lbl">Memory trick · 记忆法</div>
+    <p class="en"><b>"O-P-V-H-P-C-O-A-C-R"</b> → "<b>O</b>ld <b>P</b>andas <b>V</b>isit <b>H</b>appy <b>P</b>arks, <b>C</b>limb, <b>O</b>bserve, <b>A</b>nd <b>C</b>ome <b>R</b>ound."</p>
+    <p class="zh">口诀：<b>观、问、变、假、计、做、收、析、结、报</b>。</p>
+  </div>
+
+  <h3><span class="en">The 3 types of variables</span><span class="zh">三种变量</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th>Variable 变量</th><th>Meaning 意思</th><th>Pendulum example 单摆例子</th></tr>
+    <tr><td><b style="color:var(--pink)">Manipulated</b><br>操纵变量</td><td><span class="en">What <b>you change</b> on purpose. Goes on the <b><i>x</i>-axis</b>.</span><span class="zh">你<b>故意改变</b>的量，画在 <b><i>x</i> 轴</b>。</span></td><td><span class="en">Length of pendulum, <i>l</i></span><span class="zh">摆长 <i>l</i></span></td></tr>
+    <tr><td><b style="color:var(--red)">Responding</b><br>反应变量</td><td><span class="en">What <b>changes because of it</b> — what you measure. Goes on the <b><i>y</i>-axis</b>.</span><span class="zh">因此<b>而改变</b>的量，也就是你测量的量，画在 <b><i>y</i> 轴</b>。</span></td><td><span class="en">Period of oscillation, <i>T</i></span><span class="zh">摆动周期 <i>T</i></span></td></tr>
+    <tr><td><b style="color:var(--blue)">Fixed</b><br>固定变量</td><td><span class="en">What you <b>keep the same</b> so the test is fair.</span><span class="zh">保持<b>不变</b>的量，确保实验公平。</span></td><td><span class="en">Mass of the bob, amplitude of swing</span><span class="zh">摆锤质量、摆动幅度</span></td></tr>
+  </table></div>
+  <div class="ex">
+    <div class="q"><span class="en">Example hypothesis for the pendulum:</span><span class="zh">单摆实验的假设例子：</span></div>
+    <p class="en">"The <b>longer</b> the length of the pendulum, the <b>longer</b> the period of oscillation."</p>
+    <p class="zh">"摆长<b>越长</b>，摆动周期就<b>越长</b>。"</p>
+    <p class="en" style="color:var(--muted);font-size:15px">Pattern: "The more/bigger the [manipulated], the more/bigger the [responding]."</p>
+    <p class="zh" style="font-size:15px">句型："[操纵变量] 越……，[反应变量] 就越……"</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">7</span> Tabulating Data &amp; Plotting Graphs <span class="zh nodot">列表与绘图</span></h2>
+  <div class="grid g2">
+    <div>
+      <svg viewBox="0 0 220 230" width="100%" style="max-width:260px;display:block;margin:auto">
+        <rect x="20" y="210" width="110" height="10" fill="#8a5a3c"/>
+        <rect x="45" y="20" width="9" height="192" fill="#8a5a3c"/>
+        <rect x="40" y="40" width="160" height="8" fill="#8a5a3c"/>
+        <rect x="38" y="34" width="22" height="20" fill="none" stroke="#5a3a26" stroke-width="2"/>
+        <rect x="150" y="33" width="16" height="22" fill="#2b9a57"/>
+        <line x1="158" y1="55" x2="158" y2="160" stroke="#1d2433" stroke-width="1.5"/>
+        <circle cx="158" cy="172" r="13" fill="#f08a24"/>
+        <path d="M172 55 V172" stroke="#d94141" stroke-dasharray="4 3"/><text x="176" y="120" font-size="12" fill="#d94141">l</text>
+        <text x="152" y="22" font-size="11">cork 软木</text><text x="62" y="70" font-size="11">clamp 夹子</text>
+        <text x="58" y="190" font-size="11">retort stand 铁架台</text><text x="120" y="205" font-size="11">plasticine 泥胶</text>
+      </svg>
+      <p class="en" style="font-size:15px">Measure the time for <b>20 complete oscillations</b>, <i>t</i>, for different lengths <i>l</i>. Repeat twice and take the average.</p>
+      <p class="zh" style="font-size:15px">测量不同摆长 <i>l</i> 下 <b>20 次完整摆动</b>的时间 <i>t</i>。重复两次，取平均值。</p>
+    </div>
+    <div>
+      <div class="box tip" style="margin-top:0"><div class="lbl">Why 20 oscillations? · 为什么量 20 次？</div>
+        <p class="en">One swing is too fast to time accurately. Timing 20 and dividing by 20 makes the reaction-time error much smaller.</p>
+        <p class="zh">一次摆动太快，很难准确计时。量 20 次再除以 20，可以大大减少反应时间造成的误差。</p>
+        <div class="formula">T = <span class="frac"><span>t</span><span>20</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="en">Tabulating data — rules</span><span class="zh">列表 — 规则</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th rowspan="2">Length of pendulum,<br><i>l</i> (cm)</th><th colspan="3" class="c">Time for 20 oscillations, <i>t</i> (s)</th><th rowspan="2">Period,<br><i>T</i> = <i>t</i>/20 (s)</th></tr>
+    <tr><th class="c">1</th><th class="c">2</th><th class="c">Average</th></tr>
+    <tr><td>20</td><td class="c">17.8</td><td class="c">18.2</td><td class="c">18.0</td><td>0.90</td></tr>
+    <tr><td>30</td><td class="c">22.9</td><td class="c">23.1</td><td class="c">23.0</td><td>1.15</td></tr>
+    <tr><td>40</td><td class="c">26.2</td><td class="c">26.6</td><td class="c">26.4</td><td>1.32</td></tr>
+    <tr><td>50</td><td class="c">28.7</td><td class="c">28.5</td><td class="c">28.6</td><td>1.43</td></tr>
+    <tr><td>60</td><td class="c">29.9</td><td class="c">30.1</td><td class="c">30.0</td><td>1.50</td></tr>
+  </table></div>
+  <ul>
+    <li><span class="en">Top row: <b>name, symbol and unit</b> of each variable, e.g. "Length of pendulum, <i>l</i> (cm)".</span><span class="zh">第一行写：每个变量的<b>名称、符号和单位</b>，例如"摆长，<i>l</i> (cm)"。</span></li>
+    <li><span class="en"><b>1st column</b> = manipulated variable. <b>Next columns</b> = responding variable readings.</span><span class="zh"><b>第一栏</b> = 操纵变量；<b>后面几栏</b> = 反应变量的读数。</span></li>
+    <li><span class="en">Last column = values worked out from the readings (here <i>T</i>), which are used to plot the graph.</span><span class="zh">最后一栏 = 从读数算出的值（这里是 <i>T</i>），用来画图。</span></li>
+    <li><span class="en">All numbers in one column must have the <b>same number of decimal places</b> (17.8, 22.9 … not 17.8, 23).</span><span class="zh">同一栏的数字要有<b>相同的小数位</b>（17.8、22.9……不能写 17.8、23）。</span></li>
+  </ul>
+  <div class="ex">
+    <div class="q"><span class="en">Check: How was 1.15 s obtained for <i>l</i> = 30 cm?</span><span class="zh">检查：<i>l</i> = 30 cm 时，1.15 s 是怎么算出来的？</span></div>
+    <details><summary><span class="en">Show working</span><span class="zh">看算法</span></summary><div class="a">
+      Average 平均 = (22.9 + 23.1) ÷ 2 = 23.0 s<br><i>T</i> = 23.0 ÷ 20 = <b>1.15 s</b></div></details>
+  </div>
+
+  <h3><span class="en">Plotting the graph — 4 steps</span><span class="zh">画图 — 4 个步骤</span></h3>
+  <div class="grid g2">
+    <div>
+      <ol class="steps" style="margin-top:0">
+        <li><b>Give a title</b> <span class="zh">写标题</span><br><span class="en">"<i>T</i> against <i>l</i>" — always "<i>y</i> against <i>x</i>".</span><span class="zh">"<i>T</i> 对 <i>l</i> 的图" — 永远是"<i>y</i> 对 <i>x</i>"。</span></li>
+        <li><b>Label the axes</b> <span class="zh">标示坐标轴</span><br><span class="en">Manipulated → <i>x</i>-axis, responding → <i>y</i>-axis. Write <b>name, symbol, unit</b>.</span><span class="zh">操纵变量 → <i>x</i> 轴，反应变量 → <i>y</i> 轴。写<b>名称、符号、单位</b>。</span></li>
+        <li><b>Choose a suitable scale</b> <span class="zh">选择合适的比例</span><br><span class="en">Use easy scales like 2 cm : 10 cm or 2 cm : 0.5 s. Graph should fill more than half the paper.</span><span class="zh">用简单的比例，例如 2 cm 代表 10 cm 或 0.5 s。图要占纸张一半以上。</span></li>
+        <li><b>Plot &amp; draw best-fit line</b> <span class="zh">描点并画最佳拟合线</span><br><span class="en">Mark points with ×. Draw a smooth line/curve — <b>don't join dot to dot</b>.</span><span class="zh">用 × 描点，画平滑的直线/曲线 — <b>不要点对点连线</b>。</span></li>
+      </ol>
+    </div>
+    <div>
+      <svg id="pgraph" viewBox="0 0 360 300" width="100%"></svg>
+      <div class="svgcap" style="font-size:14px">Period <i>T</i> against length <i>l</i> · 周期 <i>T</i> 对摆长 <i>l</i></div>
+    </div>
+  </div>
+  <div class="box note"><div class="lbl">A good line of best fit · 好的最佳拟合线</div>
+    <ul>
+      <li><span class="en">Sharp and smooth (one thin pencil line)</span><span class="zh">清楚且平滑（一条细铅笔线）</span></li>
+      <li><span class="en">Passes through most of the points</span><span class="zh">经过大部分的点</span></li>
+      <li><span class="en">Points not on the line are spread evenly on both sides</span><span class="zh">不在线上的点平均分布在线的两边</span></li>
+    </ul>
+  </div>
+  <div class="box tip"><div class="lbl">What does this graph tell us? · 这个图说明什么？</div>
+    <p class="en">The curve shows <i>T</i> <b>increases at a decreasing rate</b> as <i>l</i> increases. (Later you'll learn <i>T</i> ∝ √<i>l</i>, so plotting <i>T</i>² against <i>l</i> gives a straight line through the origin.)</p>
+    <p class="zh">曲线显示：<i>l</i> 增加时，<i>T</i> <b>以递减的速率增加</b>。（以后会学到 <i>T</i> ∝ √<i>l</i>，所以画 <i>T</i>² 对 <i>l</i> 会得到一条经过原点的直线。）</p>
+  </div>
+</section>
+
+<!-- ============ Mistakes ============ -->
+<section id="mist">
+  <h2>⚠ Common Mistakes <span class="zh nodot">常见错误</span></h2>
+  <ul>
+    <li><span class="en">Writing <b>Kelvin</b> or <b>°K</b>. Correct: <b>kelvin, K</b> (no degree sign).</span><span class="zh">写成 <b>°K</b> ✗。正确：<b>K</b>（不加度数符号）。</span></li>
+    <li><span class="en">Mixing up <b>m</b> (milli, 10⁻³) and <b>M</b> (mega, 10⁶). 5 mW ≠ 5 MW!</span><span class="zh">混淆 <b>m</b>（毫，10⁻³）和 <b>M</b>（兆，10⁶）。5 mW ≠ 5 MW！</span></li>
+    <li><span class="en">Forgetting to square/cube the prefix: 1 cm² = 10⁻⁴ m², not 10⁻² m².</span><span class="zh">忘记把前缀平方/立方：1 cm² = 10⁻⁴ m²，不是 10⁻² m²。</span></li>
+    <li><span class="en">Standard form like 45 × 10³ — A must be between 1 and 10 → 4.5 × 10⁴.</span><span class="zh">写成 45 × 10³ ✗ — A 必须在 1 和 10 之间 → 4.5 × 10⁴。</span></li>
+    <li><span class="en">Saying "speed is a vector". Speed is <b>scalar</b>; velocity is <b>vector</b>.</span><span class="zh">说"速率是矢量" ✗。速率是<b>标量</b>，速度才是<b>矢量</b>。</span></li>
+    <li><span class="en">Putting the responding variable on the <i>x</i>-axis. Remember: <b>"I change → x; it responds → y"</b>.</span><span class="zh">把反应变量放在 <i>x</i> 轴 ✗。记住：<b>"我改的 → x；它反应的 → y"</b>。</span></li>
+    <li><span class="en">Joining points dot-to-dot instead of a best-fit line.</span><span class="zh">点对点连线，而不是画最佳拟合线 ✗。</span></li>
+    <li><span class="en">Axis label without a unit: "Length" ✗ → "Length, <i>l</i> / cm" ✓.</span><span class="zh">坐标轴没写单位："长度" ✗ → "长度，<i>l</i> / cm" ✓。</span></li>
+  </ul>
+</section>
+
+<!-- ============ Quiz ============ -->
+<section id="quiz">
+  <h2>✎ Quick Quiz <span class="zh nodot">小测验</span></h2>
+  <p class="en" style="color:var(--muted)">Think of your answer first, then tap to check.</p>
+  <p class="zh" style="color:var(--muted)">先想好答案，再点开核对。</p>
+
+  <details><summary>1. <span class="en">What is the difference between a base quantity and a derived quantity?</span><span class="zh">基本量和导出量有什么不同？</span></summary>
+    <div class="a"><span class="en">A base quantity cannot be defined from other quantities (e.g. mass). A derived quantity is formed by multiplying/dividing base quantities (e.g. density = mass ÷ volume).</span><span class="zh">基本量不能用其他量定义（如质量）；导出量由基本量相乘/相除而得（如密度 = 质量 ÷ 体积）。</span></div></details>
+
+  <details><summary>2. <span class="en">Which is NOT a base quantity: length, temperature, velocity, electric current?</span><span class="zh">哪一个不是基本量：长度、温度、速度、电流？</span></summary>
+    <div class="a"><span class="qa-ok">Velocity 速度</span> — <span class="en">it is displacement ÷ time, so it is derived.</span><span class="zh">它是位移 ÷ 时间，所以是导出量。</span></div></details>
+
+  <details><summary>3. <span class="en">Show that the unit of momentum is kg m s⁻¹.</span><span class="zh">证明动量的单位是 kg m s⁻¹。</span></summary>
+    <div class="a"><i>p</i> = <i>m</i> × <i>v</i> = kg × m s⁻¹ = <b>kg m s⁻¹</b></div></details>
+
+  <details><summary>4. <span class="en">Sort into scalar / vector: force, energy, displacement, speed, momentum, time.</span><span class="zh">分类为标量/矢量：力、能量、位移、速率、动量、时间。</span></summary>
+    <div class="a"><span class="chip s">Scalar 标量: energy, speed, time</span><span class="chip v">Vector 矢量: force, displacement, momentum</span></div></details>
+
+  <details><summary>5. <span class="en">Write 0.000 073 m in standard form.</span><span class="zh">把 0.000 073 m 写成标准式。</span></summary>
+    <div class="a"><b>7.3 × 10⁻⁵ m</b></div></details>
+
+  <details><summary>6. <span class="en">Convert 4.2 km to m, in standard form.</span><span class="zh">把 4.2 km 换成 m（标准式）。</span></summary>
+    <div class="a">4.2 × 10³ m</div></details>
+
+  <details><summary>7. <span class="en">Convert 650 nm to m.</span><span class="zh">把 650 nm 换成 m。</span></summary>
+    <div class="a">650 × 10⁻⁹ m = <b>6.5 × 10⁻⁷ m</b></div></details>
+
+  <details><summary>8. <span class="en">Convert 20 cm³ to m³.</span><span class="zh">把 20 cm³ 换成 m³。</span></summary>
+    <div class="a">20 × (10⁻² m)³ = 20 × 10⁻⁶ m³ = <b>2.0 × 10⁻⁵ m³</b></div></details>
+
+  <details><summary>9. <span class="en">A graph of <i>y</i> against <i>x</i> is a straight line through the origin. What is the relationship?</span><span class="zh"><i>y</i> 对 <i>x</i> 的图是一条经过原点的直线，两者有什么关系？</span></summary>
+    <div class="a"><span class="en"><i>y</i> is <b>directly proportional</b> to <i>x</i>.</span><span class="zh"><i>y</i> 与 <i>x</i> <b>成正比</b>。</span></div></details>
+
+  <details><summary>10. <span class="en">A student investigates how the mass of a load affects the extension of a spring. Name the manipulated, responding and one fixed variable.</span><span class="zh">学生研究负载的质量如何影响弹簧的伸长。写出操纵变量、反应变量和一个固定变量。</span></summary>
+    <div class="a"><span class="en">Manipulated: mass of load · Responding: extension of spring · Fixed: the same spring (same stiffness / original length)</span><span class="zh">操纵变量：负载质量 · 反应变量：弹簧伸长 · 固定变量：同一条弹簧（相同劲度/原长）</span></div></details>
+
+  <details><summary>11. <span class="en">Why do we time 20 oscillations instead of 1?</span><span class="zh">为什么要量 20 次摆动而不是 1 次？</span></summary>
+    <div class="a"><span class="en">To reduce the error from reaction time and get a more accurate period.</span><span class="zh">为了减少反应时间造成的误差，使周期更准确。</span></div></details>
+
+  <details><summary>12. <span class="en">Write a hypothesis: how does the length of a wire affect its resistance?</span><span class="zh">写一个假设：导线长度如何影响电阻？</span></summary>
+    <div class="a"><span class="en">"The longer the wire, the higher its resistance."</span><span class="zh">"导线越长，电阻越大。"</span></div></details>
+</section>
+
+<!-- ============ Summary ============ -->
+<section id="sum">
+  <h2>★ One-page Summary <span class="zh nodot">重点总结</span></h2>
+  <ul class="summary">
+    <li><b>Physical quantity 物理量</b> = <span class="en">can be measured (number + unit)</span><span class="zh">可测量（数值 + 单位）</span></li>
+    <li><b>Base 基本量 (7)</b>: l (m), m (kg), t (s), I (A), T (K), n (mol), I<sub>v</sub> (cd)</li>
+    <li><b>Derived 导出量</b>: <span class="en">made from base quantities by × or ÷</span><span class="zh">由基本量乘或除而得</span> — area m², volume m³, density kg m⁻³, velocity m s⁻¹, acceleration m s⁻², momentum kg m s⁻¹</li>
+    <li><b>Scalar 标量</b> = <span class="en">magnitude only</span><span class="zh">只有大小</span> · <b>Vector 矢量</b> = <span class="en">magnitude + direction</span><span class="zh">大小 + 方向</span></li>
+    <li><b>Standard form 标准式</b>: A × 10ⁿ, 1 ≤ A &lt; 10</li>
+    <li><b>Prefixes 前缀</b>: T 10¹² · G 10⁹ · M 10⁶ · k 10³ · h 10² · da 10¹ · d 10⁻¹ · c 10⁻² · m 10⁻³ · μ 10⁻⁶ · n 10⁻⁹ · p 10⁻¹²</li>
+    <li><b>Graphs 图</b>: <span class="en">line through origin → directly proportional; y = mx + c; curves: increasing/decreasing rate; y = k/x → inversely proportional</span><span class="zh">过原点直线 → 成正比；y = mx + c；曲线：递增/递减速率；y = k/x → 成反比</span></li>
+    <li><b>Variables 变量</b>: <span class="en">manipulated (x-axis), responding (y-axis), fixed (kept same)</span><span class="zh">操纵（x 轴）、反应（y 轴）、固定（不变）</span></li>
+    <li><b>Table &amp; graph 列表与绘图</b>: <span class="en">name + symbol + unit; same decimal places; title "y against x"; best-fit line, no dot-to-dot</span><span class="zh">名称 + 符号 + 单位；相同小数位；标题"y 对 x"；最佳拟合线，不要点对点</span></li>
+  </ul>
+</section>
+
+<footer>Form 4 Physics (KSSM) · Chapter 1 Measurement · <span class="en">study notes</span><span class="zh">学习笔记</span></footer>
+</main>
+
+<script>
+// language toggle (remembered if storage is available)
+(function(){
+  var btns=document.querySelectorAll('.langbtns button');
+  function set(l){document.body.className='lang-'+l;btns.forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    try{localStorage.setItem('f4phy-lang',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+  try{var s=localStorage.getItem('f4phy-lang');if(s)set(s)}catch(e){}
+})();
+
+// prefix converter
+(function(){
+  var P=[['T',12],['G',9],['M',6],['k',3],['h',2],['da',1],['(none)',0],['d',-1],['c',-2],['m',-3],['μ',-6],['n',-9],['p',-12]];
+  var f=document.getElementById('cv-from'),t=document.getElementById('cv-to'),v=document.getElementById('cv-val'),o=document.getElementById('cv-out'),U=document.getElementById('cv-unit');
+  P.forEach(function(p){var lab=p[0]+'  (10^'+p[1]+')';f.add(new Option(lab,p[1]));t.add(new Option(lab,p[1]));});
+  f.value='-3';t.value='0';
+  function sup(n){var m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(n).split('').map(function(c){return m[c]||c}).join('')}
+  function name(e){var p=P.filter(function(x){return x[1]==e})[0][0];return p==='(none)'?'':p}
+  function run(){
+    var x=parseFloat(v.value);if(isNaN(x)||x===0){o.textContent='';return}
+    var r=x*Math.pow(10,(+f.value)-(+t.value));
+    var e=Math.floor(Math.log10(Math.abs(r))),a=r/Math.pow(10,e);
+    a=parseFloat(a.toPrecision(6));if(Math.abs(a)>=10){a/=10;e++;}
+    var u=U.value||'';o.textContent=x+' '+name(f.value)+u+' = '+a+' × 10'+sup(e)+' '+name(t.value)+u;
+  }
+  [f,t,v,U].forEach(function(el){el.addEventListener('input',run)});run();
+})();
+
+// pendulum graph
+(function(){
+  var svg=document.getElementById('pgraph'),NS='http://www.w3.org/2000/svg';
+  function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e}
+  var X0=50,Y0=260,W=290,H=230,xmax=70,ymax=1.6;
+  function X(v){return X0+v/xmax*W} function Y(v){return Y0-v/ymax*H}
+  for(var i=0;i<=70;i+=2){el('line',{x1:X(i),y1:Y0,x2:X(i),y2:Y(ymax),stroke:i%10?'#e3f0e3':'#b9dbb9','stroke-width':1})}
+  for(var j=0;j<=1.6001;j+=0.05){el('line',{x1:X0,y1:Y(j),x2:X(xmax),y2:Y(j),stroke:Math.round(j*100)%25?'#e3f0e3':'#b9dbb9','stroke-width':1})}
+  el('line',{x1:X0,y1:Y0,x2:X(xmax),y2:Y0,stroke:'#1d2433','stroke-width':2});
+  el('line',{x1:X0,y1:Y0,x2:X0,y2:Y(ymax),stroke:'#1d2433','stroke-width':2});
+  for(i=10;i<=60;i+=10)el('text',{x:X(i)-7,y:Y0+16,'font-size':12},String(i));
+  [0.5,1.0,1.5].forEach(function(v){el('text',{x:X0-30,y:Y(v)+4,'font-size':12},v.toFixed(1))});
+  el('text',{x:X0-8,y:Y0+16,'font-size':12},'0');
+  el('text',{x:X(xmax)-60,y:Y0+32,'font-size':12,'font-weight':700},'l / cm');
+  el('text',{x:4,y:14,'font-size':12,'font-weight':700},'T / s');
+  // curve T = k*sqrt(l) fitted to data (k ≈ 0.197)
+  var d='M'+X(0)+' '+Y(0);for(var l=0.5;l<=65;l+=0.5){d+=' L'+X(l)+' '+Y(0.197*Math.sqrt(l))}
+  el('path',{d:d,fill:'none',stroke:'#d94141','stroke-width':2.2});
+  [[20,0.90],[30,1.15],[40,1.32],[50,1.43],[60,1.50]].forEach(function(p){
+    var x=X(p[0]),y=Y(p[1]);
+    el('path',{d:'M'+(x-5)+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' M'+(x+5)+' '+(y-5)+' L'+(x-5)+' '+(y+5),stroke:'#1d2b55','stroke-width':2});
+  });
+})();
+</script>
+</body>
+</html>

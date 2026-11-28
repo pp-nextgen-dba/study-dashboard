@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 4 Physics · Chapter 2 Force and Motion I 力与运动 I</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5b6478; --bg:#f6f7fb; --card:#fff; --line:#e3e6ef;
+  --blue:#2f6fde; --blue-bg:#e9f0fd; --green:#1f9d63; --green-bg:#e6f6ee;
+  --red:#d94141; --red-bg:#fdeceb; --amber:#c98a06; --amber-bg:#fff5dc;
+  --purple:#7a4bd1; --purple-bg:#f1ebfc; --pink:#c8327a; --pink-bg:#fce9f2;
+  --zh:#8a3b12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+/* language modes */
+body.lang-en .zh{display:none!important}
+body.lang-zh .en{display:none!important}
+body.lang-both .zh{color:var(--zh)}
+body.lang-both p.zh,body.lang-both li .zh.block,body.lang-both div.zh{margin-top:2px}
+body.lang-both span.zh::before{content:" · "}
+body.lang-both span.zh.nodot::before{content:""}
+.term{font-weight:700}
+.term .t-zh{color:var(--zh);font-weight:600;margin-left:4px}
+body.lang-en .term .t-zh{display:inline} /* key terms always show both */
+
+header.top{position:sticky;top:0;z-index:10;background:#1d2b55;color:#fff;
+  padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top .title{font-weight:700;font-size:16px;flex:1;min-width:180px}
+header.top a{color:#cfe0ff;text-decoration:none;font-size:14px}
+.langbtns{display:flex;background:#2b3d72;border-radius:999px;padding:3px}
+.langbtns button{border:0;background:transparent;color:#cfd8f0;padding:6px 12px;border-radius:999px;
+  font-size:14px;cursor:pointer;font-family:inherit}
+.langbtns button.on{background:#fff;color:#1d2b55;font-weight:700}
+
+nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;margin:2px 4px;padding:5px 11px;border-radius:999px;background:var(--blue-bg);
+  color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,#2f6fde,#7a4bd1);color:#fff;border-radius:18px;padding:22px 22px 18px;margin-bottom:22px}
+.hero h1{margin:0 0 4px;font-size:28px}
+.hero .sub{opacity:.92}
+.hero .zh{color:#ffe7b8!important}
+
+section{background:var(--card);border-radius:16px;padding:20px 20px 16px;margin:0 0 22px;
+  box-shadow:0 1px 3px rgba(20,30,60,.06);border:1px solid var(--line);scroll-margin-top:110px}
+h2{margin:0 0 12px;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .num{background:var(--blue);color:#fff;border-radius:10px;padding:2px 10px;font-size:16px}
+h3{margin:18px 0 8px;font-size:18px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+
+.box{border-radius:12px;padding:12px 14px;margin:12px 0;border-left:5px solid}
+.box.def{background:var(--blue-bg);border-color:var(--blue)}
+.box.tip{background:var(--green-bg);border-color:var(--green)}
+.box.warn{background:var(--red-bg);border-color:var(--red)}
+.box.note{background:var(--amber-bg);border-color:var(--amber)}
+.box .lbl{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.box.def .lbl{color:var(--blue)} .box.tip .lbl{color:var(--green)} .box.warn .lbl{color:var(--red)} .box.note .lbl{color:var(--amber)}
+
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:#f0f3fa}
+.tablewrap{overflow-x:auto}
+.c{text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace}
+
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff}
+.card svg{max-width:240px;display:block;margin:0 auto}
+.card h4{margin:0 0 6px;font-size:16px}
+
+.bq{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;background:#fcfdff;border:1px solid var(--line)}
+.bq .ico{font-size:28px;width:40px;text-align:center}
+.bq .u{font-size:14px;color:var(--muted)}
+
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;margin:3px;font-weight:600;font-size:15px}
+.chip.s{background:var(--green-bg);color:var(--green)}
+.chip.v{background:var(--purple-bg);color:var(--purple)}
+
+.formula{font-size:20px;text-align:center;margin:10px 0;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:8px 10px 8px 52px;margin:8px 0;background:#fcfdff;border:1px solid var(--line);border-radius:12px}
+.steps>li::before{content:counter(s);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;
+  background:var(--purple);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+.ex{background:#fbfbfe;border:1px dashed #b8c2dc;border-radius:12px;padding:12px 14px;margin:12px 0}
+.ex .q{font-weight:700}
+.ex .ans{margin-top:6px}
+
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fcfdff}
+details summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▶";display:inline-block;margin-right:8px;color:var(--blue);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details .a{padding:0 14px 12px 34px;border-top:1px dashed var(--line);padding-top:10px}
+.qa-ok{color:var(--green);font-weight:800}
+
+.svgcap{text-align:center;font-weight:700;margin-top:4px}
+svg text{font-family:inherit}
+.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tool input,.tool select{font-size:16px;padding:6px 8px;border:1px solid #c5cce0;border-radius:8px;font-family:inherit}
+.tool input{width:120px}
+.result{font-size:18px;font-weight:700;color:var(--blue);margin-top:6px}
+
+.summary li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+@media print{header.top,nav.toc,.tool{display:none} section{break-inside:avoid;box-shadow:none} details{border:none} details .a{display:block}}
+@media (max-width:520px){body{font-size:16px} .hero h1{font-size:23px} section{padding:16px 14px}}
+</style>
+</head>
+<body class="lang-both">
+
+<header class="top">
+  <a href="../index.html">⌂<span class="en">Home</span><span class="zh nodot">主页</span></a>
+  <div class="title">F4 Physics · Ch 2 Force and Motion I <span style="color:#ffd58a">力与运动 I</span></div>
+  <div class="langbtns" role="group" aria-label="Language">
+    <button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="both" class="on">EN + 中文</button>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1">1 Linear motion 线性运动</a>
+  <a href="#s2">2 Ticker timer 打点计时器</a>
+  <a href="#s3">3 Equations 运动方程</a>
+  <a href="#s4">4 Motion graphs 运动图</a>
+  <a href="#s5">5 Free fall 自由落体</a>
+  <a href="#s6">6 Inertia 惯性</a>
+  <a href="#s7">7 Momentum 动量</a>
+  <a href="#s8">8 Force 力</a>
+  <a href="#s9">9 Impulse 冲量</a>
+  <a href="#s10">10 Weight 重量</a>
+  <a href="#mist">⚠ Mistakes 常见错误</a>
+  <a href="#quiz">✎ Quiz 小测</a>
+  <a href="#sum">★ Summary 总结</a>
+</nav>
+
+<main>
+<div class="hero">
+  <h1>Chapter 2 · Force and Motion I <span class="zh nodot" style="margin-left:6px">第2章 · 力与运动 I</span></h1>
+  <div class="sub">
+    <span class="en">How things move (speed, velocity, acceleration), how to describe it with equations and graphs, and why things move (inertia, momentum, force, impulse, weight).</span>
+    <div class="zh">物体<b>怎样</b>运动（速率、速度、加速度），怎样用方程和图来描述，以及物体<b>为什么</b>会运动（惯性、动量、力、冲量、重量）。</div>
+  </div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">1</span> Linear Motion <span class="zh nodot">线性运动</span></h2>
+  <p class="en">Linear motion = motion in a <b>straight line</b>. We describe it with five quantities.</p>
+  <p class="zh">线性运动 = 沿<b>直线</b>的运动。我们用五个物理量来描述它。</p>
+  <div class="tablewrap"><table>
+    <tr><th>Quantity 物理量</th><th>Meaning 意思</th><th>Formula 公式</th><th class="c">Type 类型</th><th class="c">SI unit</th></tr>
+    <tr><td><b>Distance</b> 距离, <i>d</i></td><td><span class="en">Total length of the path travelled</span><span class="zh">实际走过的路径总长度</span></td><td>—</td><td class="c">scalar 标量</td><td class="c">m</td></tr>
+    <tr><td><b>Displacement</b> 位移, <i>s</i></td><td><span class="en">Shortest distance from start to end, <b>in a stated direction</b></span><span class="zh">起点到终点的直线距离，<b>有方向</b></span></td><td>—</td><td class="c">vector 矢量</td><td class="c">m</td></tr>
+    <tr><td><b>Speed</b> 速率, <i>v</i></td><td><span class="en">Rate of change of distance</span><span class="zh">距离的变化率</span></td><td>distance ÷ time</td><td class="c">scalar 标量</td><td class="c">m s⁻¹</td></tr>
+    <tr><td><b>Velocity</b> 速度, <i>v</i></td><td><span class="en">Rate of change of <b>displacement</b></span><span class="zh"><b>位移</b>的变化率</span></td><td>displacement ÷ time</td><td class="c">vector 矢量</td><td class="c">m s⁻¹</td></tr>
+    <tr><td><b>Acceleration</b> 加速度, <i>a</i></td><td><span class="en">Rate of change of velocity</span><span class="zh">速度的变化率</span></td><td>(<i>v</i> − <i>u</i>) ÷ <i>t</i></td><td class="c">vector 矢量</td><td class="c">m s⁻²</td></tr>
+  </table></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <svg viewBox="0 0 260 120" width="100%">
+        <path d="M30 95 C 70 10, 150 10, 220 95" fill="none" stroke="#1f9d63" stroke-width="3" stroke-dasharray="6 4"/>
+        <line x1="30" y1="95" x2="220" y2="95" stroke="#7a4bd1" stroke-width="3" marker-end="url(#ah)"/>
+        <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#7a4bd1"/></marker></defs>
+        <circle cx="30" cy="95" r="5" fill="#1d2b55"/><circle cx="220" cy="95" r="5" fill="#d94141"/>
+        <text x="18" y="115" font-size="12">A start</text><text x="200" y="115" font-size="12">B end</text>
+        <text x="95" y="25" font-size="12" fill="#1f9d63">distance (path)</text><text x="80" y="88" font-size="12" fill="#7a4bd1">displacement</text>
+      </svg>
+      <p class="en" style="font-size:15px">Distance follows the path. Displacement is the straight arrow from start to end.</p>
+      <p class="zh" style="font-size:15px">距离沿着路径量；位移是从起点指向终点的直线箭头。</p>
+    </div>
+    <div class="box tip" style="margin:0">
+      <div class="lbl">Acceleration vs deceleration · 加速与减速</div>
+      <ul>
+        <li><span class="en"><i>a</i> positive → velocity <b>increases</b> (speeding up)</span><span class="zh"><i>a</i> 为正 → 速度<b>增加</b></span></li>
+        <li><span class="en"><i>a</i> negative = <b>deceleration</b> → velocity decreases (slowing down)</span><span class="zh"><i>a</i> 为负 = <b>减速度</b> → 速度减少</span></li>
+        <li><span class="en"><i>a</i> = 0 → constant (uniform) velocity</span><span class="zh"><i>a</i> = 0 → 等速（匀速）运动</span></li>
+      </ul>
+      <p class="en">A deceleration of 2 m s⁻² is written as <b><i>a</i> = −2 m s⁻²</b> in equations.</p>
+      <p class="zh">减速度 2 m s⁻²，在方程中写成 <b><i>a</i> = −2 m s⁻²</b>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">2</span> Ticker Timer <span class="zh nodot">打点计时器</span></h2>
+  <p class="en">A ticker timer is used in the lab to find the <b>velocity</b> and <b>acceleration</b> of a moving trolley. The trolley pulls a paper tape through the timer, and the timer prints dots on it.</p>
+  <p class="zh">打点计时器用来测量小车的<b>速度</b>和<b>加速度</b>。小车拉着纸带穿过计时器，计时器在纸带上打点。</p>
+  <div class="box def"><div class="lbl">Key facts · 重点</div>
+    <ul>
+      <li><span class="en">Uses an <b>a.c.</b> power supply of frequency <b>50 Hz</b> → makes <b>50 dots per second</b>.</span><span class="zh">使用频率 <b>50 Hz</b> 的<b>交流电</b> → 每秒打 <b>50 个点</b>。</span></li>
+      <li><span class="en">Time between two dots (1 tick) = 1/50 s = <b>0.02 s</b>.</span><span class="zh">两点之间的时间（1 tick）= 1/50 s = <b>0.02 s</b>。</span></li>
+      <li><span class="en">So a 5-tick strip = 5 × 0.02 = <b>0.1 s</b>; a 10-tick strip = <b>0.2 s</b>.</span><span class="zh">所以 5-tick 纸条 = <b>0.1 s</b>；10-tick 纸条 = <b>0.2 s</b>。</span></li>
+    </ul>
+  </div>
+  <div class="formula">1 tick = 0.02 s</div>
+  <p class="en" style="text-align:center"><b>Count the spaces, not the dots!</b> 6 dots = 5 spaces = 5 ticks.</p>
+  <p class="zh" style="text-align:center"><b>数间隔，不是数点！</b> 6 个点 = 5 个间隔 = 5 tick。</p>
+
+  <h3><span class="en">Reading the tape</span><span class="zh">看纸带</span></h3>
+  <div class="tablewrap"><table id="tapes">
+    <tr><th style="width:44%">Tape 纸带 (moving →)</th><th>Motion 运动</th></tr>
+    <tr><td><svg viewBox="0 0 300 30" width="100%" data-tape="20,20,20,20,20,20,20,20,20,20,20,20"></svg></td><td><span class="en">Dots <b>equally spaced</b> → <b>constant velocity</b> (zero acceleration)</span><span class="zh">点距<b>相等</b> → <b>等速</b>（加速度为零）</span></td></tr>
+    <tr><td><svg viewBox="0 0 300 30" width="100%" data-tape="10,14,18,22,26,30,34,38"></svg></td><td><span class="en">Spacing <b>increases evenly</b> → <b>uniform acceleration</b></span><span class="zh">点距<b>均匀增加</b> → <b>匀加速</b></span></td></tr>
+    <tr><td><svg viewBox="0 0 300 30" width="100%" data-tape="38,34,30,26,22,18,14,10"></svg></td><td><span class="en">Spacing <b>decreases</b> → <b>deceleration</b> (velocity decreasing)</span><span class="zh">点距<b>减少</b> → <b>减速</b>（速度减少）</span></td></tr>
+  </table></div>
+  <div class="box tip"><div class="lbl">Why do the gaps get bigger? · 为什么点距越来越大？</div>
+    <p class="en">The timer always prints one dot every <b>0.02 s</b>. So each gap = distance moved in 0.02 s. If the gaps get longer, the trolley covers <b>more distance in the same time</b> → it is getting <b>faster</b>.</p>
+    <p class="zh">计时器每 <b>0.02 s</b> 打一个点，所以每个点距 = 0.02 s 内走的距离。点距越来越长，表示小车在<b>相同时间内走得更远</b> → 它越来越<b>快</b>。</p>
+    <svg viewBox="0 0 330 70" width="100%" style="max-width:420px;display:block;margin:8px auto">
+      <rect x="2" y="18" width="326" height="22" fill="#fffdf3" stroke="#c9b98a"/>
+      <g fill="#1d2433"><circle cx="15" cy="29" r="3"/><circle cx="35" cy="29" r="3"/><circle cx="75" cy="29" r="3"/><circle cx="135" cy="29" r="3"/><circle cx="215" cy="29" r="3"/><circle cx="315" cy="29" r="3"/></g>
+      <g font-size="11" fill="#2f6fde" text-anchor="middle"><text x="25" y="12">1 cm</text><text x="55" y="12">2 cm</text><text x="105" y="12">3 cm</text><text x="175" y="12">4 cm</text><text x="262" y="12">5 cm</text></g>
+      <g font-size="11" fill="#d94141" text-anchor="middle"><text x="40" y="58">+1</text><text x="80" y="58">+1</text><text x="140" y="58">+1</text><text x="218" y="58">+1</text></g>
+    </svg>
+    <p class="en"><b>"Increases evenly"</b> means each gap is longer than the one before by the <b>same amount</b> (here +1 cm every time: 1, 2, 3, 4, 5 cm). The velocity goes up by the same amount every tick → <b>uniform (constant) acceleration</b>.</p>
+    <p class="zh"><b>"均匀增加"</b>的意思是：每个点距比前一个多出<b>相同的长度</b>（这里每次 +1 cm：1、2、3、4、5 cm）。速度每个 tick 增加相同的量 → <b>匀加速</b>（加速度不变）。</p>
+    <p class="en">If the gaps grow by <b>different</b> amounts (e.g. 1, 2, 4, 7, 11 cm), the acceleration itself is changing — it is <b>not</b> uniform.</p>
+    <p class="zh">如果点距增加的量<b>不相同</b>（例如 1、2、4、7、11 cm），表示加速度本身在改变 — <b>不是</b>匀加速。</p>
+  </div>
+  <p class="en" style="font-size:15px;color:var(--muted)">Tip: first decide which end the motion <b>started</b> from (the start is usually where dots are crowded).</p>
+  <p class="zh" style="font-size:15px;color:var(--muted)">提示：先判断哪一端是<b>起点</b>（通常是点比较密的那一端）。</p>
+
+  <h3><span class="en">Tape chart</span><span class="zh">纸带图</span></h3>
+  <p class="en">Cut the tape into strips with the <b>same number of ticks</b> and paste them side by side. Each strip's length shows how far the trolley moved in equal times, so the chart looks like a velocity–time graph.</p>
+  <p class="zh">把纸带剪成<b>相同 tick 数</b>的纸条，并排贴好。每条纸条的长度表示相同时间内走过的距离，所以纸带图就像速度-时间图。</p>
+  <div class="grid g2">
+    <div>
+      <svg viewBox="0 0 260 190" width="100%" style="max-width:320px;display:block;margin:auto">
+        <g fill="#cfe0ff" stroke="#2f6fde" stroke-width="1.5">
+          <rect x="40" y="145" width="40" height="30"/><rect x="80" y="125" width="40" height="50"/><rect x="120" y="105" width="40" height="70"/><rect x="160" y="85" width="40" height="90"/></g>
+        <path d="M30 175 H230 M30 175 V15" stroke="#1d2433" stroke-width="2"/>
+        <g font-size="11"><text x="2" y="149">1.5</text><text x="2" y="129">2.5</text><text x="2" y="109">3.5</text><text x="2" y="89">4.5</text>
+        <text x="38" y="188">0.1</text><text x="78" y="188">0.2</text><text x="118" y="188">0.3</text><text x="158" y="188">0.4</text><text x="208" y="188">t / s</text>
+        <text x="4" y="12">length / cm</text></g>
+        <circle cx="60" cy="145" r="3.5" fill="#d94141"/><circle cx="180" cy="85" r="3.5" fill="#d94141"/>
+        <path d="M60 145 V40 M180 85 V40" stroke="#d94141" stroke-dasharray="3 3"/>
+        <path d="M60 40 H180" stroke="#d94141" stroke-width="1.6"/><path d="M66 36 l-6 4 6 4 M174 36 l6 4 -6 4" stroke="#d94141" fill="none"/>
+        <text x="80" y="34" font-size="11" fill="#d94141">centre to centre = 3 × 0.1 s</text>
+      </svg>
+      <p class="svgcap" style="font-size:14px">5-tick strips · 每条 5 tick</p>
+    </div>
+    <div class="ex" style="margin-top:0">
+      <div class="q"><span class="en">Worked example: find (a) initial velocity, (b) final velocity, (c) acceleration.</span><span class="zh">例题：求 (a) 初速度，(b) 末速度，(c) 加速度。</span></div>
+      <p>(a) <i>u</i> = 1.5 cm ÷ (5 × 0.02 s) = 1.5 ÷ 0.1 = <b>15 cm s⁻¹</b></p>
+      <p>(b) <i>v</i> = 4.5 cm ÷ 0.1 s = <b>45 cm s⁻¹</b></p>
+      <p>(c) <span class="en">time from the <b>centre of first strip</b> to the <b>centre of last strip</b></span><span class="zh">时间从<b>第一条中点</b>到<b>最后一条中点</b></span>:<br>
+        <i>t</i> = (½ + 1 + 1 + ½) × 0.1 s = 3 × 0.1 = 0.3 s<br>
+        <i>a</i> = (45 − 15) ÷ 0.3 = <b>100 cm s⁻²</b> (= 1 m s⁻²)</p>
+    </div>
+  </div>
+  <div class="box def"><div class="lbl">Formulas · 公式</div>
+    <div class="formula">velocity = <span class="frac"><span>length of strip</span><span>number of ticks × 0.02 s</span></span></div>
+    <div class="formula">acceleration = <span class="frac"><span>final velocity − initial velocity</span><span>time taken</span></span></div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">3</span> Equations of Linear Motion <span class="zh nodot">线性运动方程</span></h2>
+  <p class="en">These 4 equations work only when acceleration is <b>uniform (constant)</b>.</p>
+  <p class="zh">这 4 条方程只适用于<b>匀加速</b>（加速度不变）的运动。</p>
+  <div class="tablewrap"><table>
+    <tr><th class="c">Symbol</th><th>Meaning 意思</th><th class="c">Unit</th></tr>
+    <tr><td class="c"><i>u</i></td><td>initial velocity 初速度</td><td class="c">m s⁻¹</td></tr>
+    <tr><td class="c"><i>v</i></td><td>final velocity 末速度</td><td class="c">m s⁻¹</td></tr>
+    <tr><td class="c"><i>a</i></td><td>acceleration 加速度</td><td class="c">m s⁻²</td></tr>
+    <tr><td class="c"><i>s</i></td><td>displacement 位移</td><td class="c">m</td></tr>
+    <tr><td class="c"><i>t</i></td><td>time 时间</td><td class="c">s</td></tr>
+  </table></div>
+
+  <div class="grid g2">
+    <div class="card"><h4>① v = u + at</h4><p class="en" style="font-size:15px">No <b>s</b>. From <i>a</i> = (<i>v</i> − <i>u</i>)/<i>t</i> → <i>at</i> = <i>v</i> − <i>u</i>.</p><p class="zh" style="font-size:15px">没有 <b>s</b>。由 <i>a</i> = (<i>v</i> − <i>u</i>)/<i>t</i> 推出。</p></div>
+    <div class="card"><h4>② s = ½(u + v)t</h4><p class="en" style="font-size:15px">No <b>a</b>. Displacement = average velocity × time.</p><p class="zh" style="font-size:15px">没有 <b>a</b>。位移 = 平均速度 × 时间。</p></div>
+    <div class="card"><h4>③ s = ut + ½at²</h4><p class="en" style="font-size:15px">No <b>v</b>. Put ① into ②.</p><p class="zh" style="font-size:15px">没有 <b>v</b>。把 ① 代入 ②。</p></div>
+    <div class="card"><h4>④ v² = u² + 2as</h4><p class="en" style="font-size:15px">No <b>t</b>. Put <i>t</i> = (<i>v</i> − <i>u</i>)/<i>a</i> into ②.</p><p class="zh" style="font-size:15px">没有 <b>t</b>。把 <i>t</i> = (<i>v</i> − <i>u</i>)/<i>a</i> 代入 ②。</p></div>
+  </div>
+  <div class="box tip"><div class="lbl">How to choose the equation · 怎样选方程</div>
+    <ol>
+      <li><span class="en">Write down what you <b>know</b> (3 values) and what you <b>want</b>.</span><span class="zh">写下<b>已知</b>的 3 个量和<b>要求</b>的量。</span></li>
+      <li><span class="en">Find the one quantity that is <b>not involved</b> at all.</span><span class="zh">找出完全<b>用不到</b>的那个量。</span></li>
+      <li><span class="en">Use the equation that <b>does not contain</b> that quantity.</span><span class="zh">选<b>不含</b>那个量的方程。</span></li>
+      <li><span class="en">Convert units first (km → m, minutes → s). "Starts from rest" means <i>u</i> = 0; "stops" means <i>v</i> = 0.</span><span class="zh">先换单位（km → m，分钟 → s）。"从静止开始" → <i>u</i> = 0；"停下" → <i>v</i> = 0。</span></li>
+    </ol>
+  </div>
+
+  <h3><span class="en">Worked examples</span><span class="zh">例题</span></h3>
+  <div class="ex"><div class="q">1. <span class="en">A car starts from rest and reaches 50 m s⁻¹ in 10 s. Find its acceleration.</span><span class="zh">汽车从静止开始，10 s 后达到 50 m s⁻¹，求加速度。</span></div>
+    <p><i>u</i> = 0, <i>v</i> = 50, <i>t</i> = 10 → <span class="en">no <i>s</i>, use ①</span><span class="zh">没有 <i>s</i>，用 ①</span><br>50 = 0 + <i>a</i>(10) → <i>a</i> = <b>5 m s⁻²</b></p></div>
+  <div class="ex"><div class="q">2. <span class="en">A truck at 25 m s⁻¹ brakes for 4 s with a deceleration of 2 m s⁻². Final velocity?</span><span class="zh">卡车以 25 m s⁻¹ 行驶，刹车 4 s，减速度 2 m s⁻²。求末速度。</span></div>
+    <p><i>u</i> = 25, <i>a</i> = <b>−2</b>, <i>t</i> = 4 → <i>v</i> = 25 + (−2)(4) = <b>17 m s⁻¹</b></p></div>
+  <div class="ex"><div class="q">3. <span class="en">A plane speeds up from 200 m s⁻¹ to 300 m s⁻¹ over 50 km. Time taken?</span><span class="zh">飞机在 50 km 内从 200 m s⁻¹ 加速到 300 m s⁻¹，需多少时间？</span></div>
+    <p><i>s</i> = 50 km = <b>50 000 m</b>, <span class="en">no <i>a</i>, use ②</span><span class="zh">没有 <i>a</i>，用 ②</span><br>50 000 = ½(200 + 300)<i>t</i> = 250<i>t</i> → <i>t</i> = <b>200 s</b></p></div>
+  <div class="ex"><div class="q">4. <span class="en">A helicopter goes from 250 m s⁻¹ to 400 m s⁻¹ in 30 s. Distance travelled?</span><span class="zh">直升机在 30 s 内从 250 m s⁻¹ 加速到 400 m s⁻¹，走了多远？</span></div>
+    <p><i>s</i> = ½(250 + 400)(30) = <b>9 750 m</b></p></div>
+  <div class="ex"><div class="q">5. <span class="en">A lorry starts from rest with <i>a</i> = 5 m s⁻² for 8 s. Distance?</span><span class="zh">罗哩从静止开始，<i>a</i> = 5 m s⁻²，走了 8 s。求距离。</span></div>
+    <p><span class="en">no <i>v</i>, use ③</span><span class="zh">没有 <i>v</i>，用 ③</span>: <i>s</i> = 0(8) + ½(5)(8²) = <b>160 m</b></p></div>
+  <div class="ex"><div class="q">6. <span class="en">A motorcycle with <i>u</i> = 2 m s⁻¹ accelerates at 4 m s⁻² for 8 s. Displacement?</span><span class="zh">摩托车初速度 2 m s⁻¹，以 4 m s⁻² 加速 8 s。求位移。</span></div>
+    <p><i>s</i> = (2)(8) + ½(4)(8²) = 16 + 128 = <b>144 m</b></p></div>
+  <div class="ex"><div class="q">7. <span class="en">Jason cycles at 5 m s⁻¹, then decelerates at 2 m s⁻² until he stops. Distance?</span><span class="zh">Jason 以 5 m s⁻¹ 骑车，以 2 m s⁻² 减速直到停下。求距离。</span></div>
+    <p><i>u</i> = 5, <i>v</i> = 0, <i>a</i> = −2, <span class="en">no <i>t</i>, use ④</span><span class="zh">没有 <i>t</i>，用 ④</span><br>0² = 5² + 2(−2)<i>s</i> → 0 = 25 − 4<i>s</i> → <i>s</i> = <b>6.25 m</b></p></div>
+  <div class="ex"><div class="q">✎ <span class="en">Your turn: a motorcycle accelerates at 8 m s⁻² from 4 m s⁻¹ for 20 s. Find (i) <i>v</i>, (ii) <i>s</i>.</span><span class="zh">轮到你：摩托车由 4 m s⁻¹ 以 8 m s⁻² 加速 20 s。求 (i) <i>v</i>，(ii) <i>s</i>。</span></div>
+    <details><summary><span class="en">Show answer</span><span class="zh">看答案</span></summary><div class="a">
+      (i) <i>v</i> = 4 + 8(20) = <b>164 m s⁻¹</b><br>(ii) <i>s</i> = 4(20) + ½(8)(20²) = 80 + 1600 = <b>1 680 m</b></div></details></div>
+
+  <h3><span class="en">🧮 Motion equation solver</span><span class="zh">🧮 运动方程计算器</span></h3>
+  <p class="en" style="font-size:15px">Fill in <b>any 3</b> boxes, leave the others empty, then press Solve. Use a minus sign for deceleration. Use it to <b>check</b> your homework answers.</p>
+  <p class="zh" style="font-size:15px">填<b>任何 3 个</b>格子，其他留空，然后按"计算"。减速度用负号。可用来<b>核对</b>功课答案。</p>
+  <div class="tool" id="suvat">
+    <label><i>u</i> <input data-k="u" placeholder="m/s"></label>
+    <label><i>v</i> <input data-k="v" placeholder="m/s"></label>
+    <label><i>a</i> <input data-k="a" placeholder="m/s²"></label>
+    <label><i>s</i> <input data-k="s" placeholder="m"></label>
+    <label><i>t</i> <input data-k="t" placeholder="s"></label>
+    <button id="sv-go" style="font-size:16px;padding:6px 14px;border-radius:8px;border:0;background:var(--blue);color:#fff;cursor:pointer">Solve 计算</button>
+    <button id="sv-clr" style="font-size:16px;padding:6px 14px;border-radius:8px;border:1px solid #c5cce0;background:#fff;cursor:pointer">Clear 清除</button>
+  </div>
+  <div id="sv-out" style="font-size:16px"></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">4</span> Linear Motion Graphs <span class="zh nodot">线性运动图</span></h2>
+
+  <h3><span class="en">A. Displacement–time graph (s–t)</span><span class="zh">A. 位移-时间图 (s–t)</span></h3>
+  <div class="box def"><div class="lbl">Key rule · 关键</div><p><b>Gradient = velocity</b> · <b>斜率 = 速度</b></p></div>
+  <div class="grid g3">
+    <div class="card"><svg class="ax" data-y="s" data-x="t" data-p="M30 70 H150"></svg><div class="svgcap"><span class="en">Horizontal line</span><span class="zh">水平线</span></div>
+      <p class="en" style="font-size:15px">Stationary, <i>v</i> = 0</p><p class="zh" style="font-size:15px">静止，<i>v</i> = 0</p></div>
+    <div class="card"><svg class="ax" data-y="s" data-x="t" data-p="M25 115 L145 25"></svg><div class="svgcap"><span class="en">Straight sloping line</span><span class="zh">倾斜直线</span></div>
+      <p class="en" style="font-size:15px">Constant velocity, <i>a</i> = 0</p><p class="zh" style="font-size:15px">等速，<i>a</i> = 0</p></div>
+    <div class="card"><svg class="ax" data-y="s" data-x="t" data-p="M25 115 Q110 115 150 18"></svg><div class="svgcap"><span class="en">Curve getting steeper</span><span class="zh">越来越陡的曲线</span></div>
+      <p class="en" style="font-size:15px">Velocity increasing → accelerating</p><p class="zh" style="font-size:15px">速度增加 → 加速</p></div>
+    <div class="card"><svg class="ax" data-y="s" data-x="t" data-p="M25 115 Q40 30 152 25"></svg><div class="svgcap"><span class="en">Curve getting flatter</span><span class="zh">越来越平的曲线</span></div>
+      <p class="en" style="font-size:15px">Velocity decreasing → decelerating</p><p class="zh" style="font-size:15px">速度减少 → 减速</p></div>
+  </div>
+
+  <h3><span class="en">B. Velocity–time graph (v–t)</span><span class="zh">B. 速度-时间图 (v–t)</span></h3>
+  <div class="box def"><div class="lbl">Key rules · 关键</div>
+    <p><b>Gradient = acceleration</b> · <b>斜率 = 加速度</b></p>
+    <p><b>Area under graph = displacement</b> · <b>图下面积 = 位移</b></p></div>
+  <div class="grid g3">
+    <div class="card"><svg class="ax" data-y="v" data-x="t" data-p="M25 112 H150"></svg><div class="svgcap"><span class="en">Along the t-axis</span><span class="zh">贴着 t 轴</span></div>
+      <p class="en" style="font-size:15px">Stationary, <i>v</i> = 0 all the time</p><p class="zh" style="font-size:15px">静止，<i>v</i> 一直是 0</p></div>
+    <div class="card"><svg class="ax" data-y="v" data-x="t" data-p="M25 50 H140" data-fill="M25 50 H140 V115 H25Z"></svg><div class="svgcap"><span class="en">Horizontal line</span><span class="zh">水平线</span></div>
+      <p class="en" style="font-size:15px">Constant velocity. <i>s</i> = area of rectangle = <i>vt</i></p><p class="zh" style="font-size:15px">等速。<i>s</i> = 长方形面积 = <i>vt</i></p></div>
+    <div class="card"><svg class="ax" data-y="v" data-x="t" data-p="M25 115 L140 30" data-fill="M25 115 L140 30 V115Z"></svg><div class="svgcap"><span class="en">Line going up from 0</span><span class="zh">从 0 向上的直线</span></div>
+      <p class="en" style="font-size:15px">Uniform acceleration. <i>s</i> = triangle = ½<i>vt</i></p><p class="zh" style="font-size:15px">匀加速。<i>s</i> = 三角形 = ½<i>vt</i></p></div>
+    <div class="card"><svg class="ax" data-y="v" data-x="t" data-p="M25 35 L140 80" data-fill="M25 35 L140 80 V115 H25Z"></svg><div class="svgcap"><span class="en">Line going down</span><span class="zh">向下的直线</span></div>
+      <p class="en" style="font-size:15px">Uniform deceleration. <i>s</i> = trapezium = ½(<i>u</i> + <i>v</i>)<i>t</i></p><p class="zh" style="font-size:15px">匀减速。<i>s</i> = 梯形 = ½(<i>u</i> + <i>v</i>)<i>t</i></p></div>
+  </div>
+
+  <h3><span class="en">C. Acceleration–time graph (a–t)</span><span class="zh">C. 加速度-时间图 (a–t)</span></h3>
+  <div class="grid g3">
+    <div class="card"><svg class="ax" data-y="a" data-x="t" data-p="M25 55 H145"></svg><p class="en" style="font-size:15px">Line above 0: uniform acceleration</p><p class="zh" style="font-size:15px">在 0 以上的水平线：匀加速</p></div>
+    <div class="card"><svg class="ax" data-y="a" data-x="t" data-mid="1" data-p="M25 95 H145"></svg><p class="en" style="font-size:15px">Line below 0: uniform deceleration</p><p class="zh" style="font-size:15px">在 0 以下的水平线：匀减速</p></div>
+    <div class="card"><svg class="ax" data-y="a" data-x="t" data-p="M25 112 H145"></svg><p class="en" style="font-size:15px"><i>a</i> = 0: at rest OR constant velocity</p><p class="zh" style="font-size:15px"><i>a</i> = 0：静止 或 等速</p></div>
+  </div>
+
+  <div class="ex">
+    <div class="q"><span class="en">Example: a car starts from rest and accelerates at 4 m s⁻². Its three graphs:</span><span class="zh">例子：汽车从静止开始以 4 m s⁻² 加速，它的三个图：</span></div>
+    <div class="grid g3" id="cargraphs"></div>
+    <p class="en" style="font-size:15px">Check: area under v–t from 0 to 5 s = ½ × 5 × 20 = 50 m = value on the s–t graph at 5 s ✓</p>
+    <p class="zh" style="font-size:15px">核对：v–t 图 0 到 5 s 的面积 = ½ × 5 × 20 = 50 m = s–t 图在 5 s 的值 ✓</p>
+  </div>
+
+  <h3><span class="en">Compare s–t and v–t graphs</span><span class="zh">比较 s–t 图和 v–t 图</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th>Feature 特征</th><th>s–t graph 位移-时间图</th><th>v–t graph 速度-时间图</th></tr>
+    <tr><td><b>Gradient</b> 斜率</td><td>velocity 速度</td><td>acceleration 加速度</td></tr>
+    <tr><td><b>Area under graph</b> 面积</td><td><span class="en">no meaning</span><span class="zh">没有意义</span></td><td>displacement 位移</td></tr>
+    <tr><td><b>Horizontal line</b> 水平线</td><td><span class="en">stationary</span><span class="zh">静止</span></td><td><span class="en">constant velocity</span><span class="zh">等速</span></td></tr>
+    <tr><td><b>Sloping straight line</b> 倾斜直线</td><td><span class="en">constant velocity</span><span class="zh">等速</span></td><td><span class="en">constant acceleration</span><span class="zh">等加速</span></td></tr>
+    <tr><td><b>Negative gradient</b> 负斜率</td><td><span class="en">moving in the opposite direction</span><span class="zh">向相反方向运动</span></td><td><span class="en">deceleration</span><span class="zh">减速</span></td></tr>
+    <tr><td><b>Line meets the t-axis</b> 与 t 轴相交</td><td><span class="en">back at the starting point</span><span class="zh">回到起点</span></td><td><span class="en">velocity = 0 at that moment (stops)</span><span class="zh">那一刻速度 = 0（停下）</span></td></tr>
+  </table></div>
+  <div class="box warn"><div class="lbl">Don't mix them up! · 别搞混！</div>
+    <p class="en">A <b>horizontal line</b> means "stopped" on an s–t graph, but "moving steadily" on a v–t graph. Always read the <b>y-axis label first</b>.</p>
+    <p class="zh"><b>水平线</b>在 s–t 图表示"静止"，在 v–t 图却表示"等速运动"。永远先看 <b>y 轴</b>是什么！</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">5</span> Free Fall <span class="zh nodot">自由落体</span></h2>
+  <div class="grid g2">
+    <div>
+      <div class="box def" style="margin-top:0"><div class="lbl">Definitions · 定义</div>
+        <ul>
+          <li><span class="en"><b>Gravitational field</b>: the region around the Earth where an object feels a force pulling it towards the Earth's centre.</span><span class="zh"><b>重力场</b>：地球周围的区域，物体在这里会受到一个指向地心的力。</span></li>
+          <li><span class="en"><b>Free fall</b>: an object falling under the gravitational force <b>only</b> (no air resistance).</span><span class="zh"><b>自由落体</b>：物体<b>只</b>受重力作用而下落（没有空气阻力）。</span></li>
+          <li><span class="en"><b>Gravitational acceleration, <i>g</i></b>: acceleration of an object due to the pull of gravity.</span><span class="zh"><b>重力加速度 <i>g</i></b>：物体因重力而产生的加速度。</span></li>
+        </ul>
+      </div>
+      <div class="formula">g ≈ 9.81 m s⁻²</div>
+      <p class="en" style="text-align:center;font-size:15px">(Some books use 9.8 or 10. Use the value the question gives.)</p>
+      <p class="zh" style="text-align:center;font-size:15px">（有些书用 9.8 或 10，按题目给的数值计算。）</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 280 200" width="100%" style="max-width:320px;display:block;margin:auto">
+        <rect x="10" y="20" width="110" height="160" rx="10" fill="#eef3ff" stroke="#9fb4e6"/>
+        <rect x="160" y="20" width="110" height="160" rx="10" fill="#f4f4f4" stroke="#aaa"/>
+        <text x="30" y="14" font-size="12" font-weight="700">In air 空气中</text><text x="175" y="14" font-size="12" font-weight="700">Vacuum 真空</text>
+        <circle cx="45" cy="165" r="9" fill="#c9a227"/><path d="M90 70 q12 8 0 16 q-12 8 0 16" stroke="#888" stroke-width="3" fill="none"/>
+        <circle cx="195" cy="150" r="9" fill="#c9a227"/><path d="M240 140 q12 8 0 16" stroke="#888" stroke-width="3" fill="none"/>
+        <text x="30" y="195" font-size="11">coin</text><text x="80" y="62" font-size="11">feather</text>
+        <text x="182" y="195" font-size="11">land together!</text>
+      </svg>
+      <p class="en" style="font-size:15px"><b>In air:</b> the coin lands first — air resistance slows the feather much more.<br><b>In a vacuum:</b> no air resistance → both fall at the <b>same rate</b>. Free-fall acceleration does <b>not</b> depend on mass or shape.</p>
+      <p class="zh" style="font-size:15px"><b>空气中：</b>硬币先落地 — 空气阻力对羽毛影响大得多。<br><b>真空中：</b>没有空气阻力 → 两者以<b>相同速率</b>下落。自由落体加速度<b>与质量和形状无关</b>。</p>
+    </div>
+  </div>
+  <div class="box tip"><div class="lbl">Using the equations · 用运动方程</div>
+    <p class="en">For a dropped object: <i>u</i> = 0 and <i>a</i> = <i>g</i>. Example: a stone is dropped and hits the ground after 2 s. <i>v</i> = 0 + 9.81 × 2 = <b>19.6 m s⁻¹</b>; height <i>s</i> = ½ × 9.81 × 2² = <b>19.6 m</b>.</p>
+    <p class="zh">放手掉落的物体：<i>u</i> = 0，<i>a</i> = <i>g</i>。例：石头掉下 2 s 后落地。<i>v</i> = 0 + 9.81 × 2 = <b>19.6 m s⁻¹</b>；高度 <i>s</i> = ½ × 9.81 × 2² = <b>19.6 m</b>。</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">6</span> Inertia <span class="zh nodot">惯性</span></h2>
+  <div class="box def"><div class="lbl">Definition · 定义</div>
+    <p class="en"><b>Inertia</b> is the tendency of an object to stay in its state of rest, or of moving at uniform velocity in a straight line.</p>
+    <p class="zh"><b>惯性</b>是物体保持<b>静止</b>或保持<b>匀速直线运动</b>状态的倾向。</p>
+  </div>
+  <div class="box note"><div class="lbl">Newton's First Law · 牛顿第一运动定律</div>
+    <p class="en">An object stays at rest, or keeps moving at constant velocity, <b>unless an external force acts on it</b>.</p>
+    <p class="zh">物体会保持静止或等速运动，<b>除非有外力作用在它身上</b>。</p>
+  </div>
+  <div class="box tip"><div class="lbl">Mass and inertia · 质量与惯性</div>
+    <p class="en"><b>The larger the mass, the larger the inertia.</b> A heavy object is harder to start moving and harder to stop.</p>
+    <p class="zh"><b>质量越大，惯性越大。</b>重的物体比较难推动，也比较难停下来。</p>
+  </div>
+
+  <h3><span class="en">Situations involving inertia</span><span class="zh">与惯性有关的情况</span></h3>
+  <div class="grid g2">
+    <div class="card"><h4>🚌 <span class="en">Bus stops suddenly</span><span class="zh">巴士急刹</span></h4><p class="en" style="font-size:15px">Passengers jerk <b>forward</b> — their bodies try to keep moving.</p><p class="zh" style="font-size:15px">乘客向<b>前</b>冲 — 身体想继续向前运动。</p></div>
+    <div class="card"><h4>🚗 <span class="en">Car accelerates suddenly</span><span class="zh">汽车突然加速</span></h4><p class="en" style="font-size:15px">Passengers are pushed <b>backward</b> — their bodies try to stay at rest.</p><p class="zh" style="font-size:15px">乘客向<b>后</b>倒 — 身体想保持静止。</p></div>
+    <div class="card"><h4>🪙 <span class="en">Coin on cardboard over a glass</span><span class="zh">杯子上卡片的硬币</span></h4><p class="en" style="font-size:15px">Flick the card away <b>quickly</b> → the coin stays at rest and drops into the glass. Pull slowly → friction drags the coin along.</p><p class="zh" style="font-size:15px">快速抽走卡片 → 硬币保持静止，掉进杯里。慢慢拉 → 摩擦力把硬币一起拉走。</p></div>
+    <div class="card"><h4>🪣 <span class="en">Two pails on ropes</span><span class="zh">两个吊桶</span></h4><p class="en" style="font-size:15px">The pail full of sand is harder to push and harder to stop swinging than the empty one → more mass, more inertia.</p><p class="zh" style="font-size:15px">装满沙的桶比空桶更难推、更难停下 → 质量大，惯性大。</p></div>
+  </div>
+
+  <h3><span class="en">Inertia in daily life</span><span class="zh">日常生活中的惯性</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th>Useful ✓ 有用</th><th>Dangerous ✗ 危险 → how to reduce 减少方法</th></tr>
+    <tr><td><span class="en">Shake a chilli-sauce bottle down and stop suddenly → sauce keeps moving out.</span><span class="zh">把辣椒酱瓶向下甩然后突然停 → 酱继续向下流出。</span></td>
+        <td><span class="en">Passengers thrown forward in a crash → wear <b>seat belts</b>; headrests stop the neck whipping back.</span><span class="zh">撞车时乘客向前冲 → 系<b>安全带</b>；头枕防止颈部向后甩。</span></td></tr>
+    <tr><td><span class="en">Wet dogs/cats shake their bodies; when they stop, water drops keep moving off the fur.</span><span class="zh">湿的猫狗甩身体，停下时水珠继续飞离毛皮。</span></td>
+        <td><span class="en">Loads on a lorry slide forward → <b>tie</b> heavy loads tightly; lorry avoids stopping or speeding up suddenly.</span><span class="zh">罗哩上的货物向前滑 → 把货物<b>绑紧</b>；避免急刹或急加速。</span></td></tr>
+    <tr><td><span class="en">Pull a tissue out quickly → the box stays still.</span><span class="zh">快速抽出纸巾 → 纸巾盒不动。</span></td>
+        <td><span class="en">A ship has huge inertia → turns off its engine kilometres before the port.</span><span class="zh">船的惯性很大 → 离港口几公里就要关掉引擎。</span></td></tr>
+    <tr><td><span class="en">A sumo wrestler's large mass makes him hard to push.</span><span class="zh">相扑选手质量大，很难被推动。</span></td>
+        <td><span class="en">Planes need a long runway to speed up and to stop. A motorcyclist mustn't accelerate suddenly with a pillion rider.</span><span class="zh">飞机需要长跑道来加速和停下。载人时摩托车不可突然加速。</span></td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">7</span> Momentum <span class="zh nodot">动量</span></h2>
+  <div class="box def"><div class="lbl">Definition · 定义</div>
+    <p class="en"><b>Momentum</b> is the product of an object's mass and its velocity.</p>
+    <p class="zh"><b>动量</b>是物体的质量与速度的乘积。</p>
+    <div class="formula">p = mv</div>
+    <p class="c" style="text-align:center">SI unit: <b>kg m s⁻¹</b> (= N s) · <span class="en">vector quantity</span><span class="zh">矢量</span></p>
+  </div>
+  <p class="en">Because momentum is a vector, <b>direction matters</b>. Choose one direction as positive (usually right); motion the other way gets a minus sign.</p>
+  <p class="zh">动量是矢量，<b>方向很重要</b>。选一个方向为正（通常向右），相反方向就加负号。</p>
+
+  <h3><span class="en">Principle of Conservation of Momentum</span><span class="zh">动量守恒原理</span></h3>
+  <div class="box note"><div class="lbl">Principle · 原理</div>
+    <p class="en">In a collision or explosion, the <b>total momentum of a system stays constant</b>, provided no external force acts on it.</p>
+    <p class="zh">在碰撞或爆炸中，只要没有外力作用，系统的<b>总动量保持不变</b>。</p>
+    <div class="formula" style="font-size:18px">total momentum before = total momentum after</div>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Type 类型</th><th>What happens 情况</th><th>Equation 方程</th></tr>
+    <tr><td><b>Elastic collision</b><br>弹性碰撞</td><td><span class="en">Objects bounce apart. Momentum <b>and</b> kinetic energy are conserved.</span><span class="zh">物体碰后分开。动量<b>和</b>动能都守恒。</span></td><td><i>m</i>₁<i>u</i>₁ + <i>m</i>₂<i>u</i>₂ = <i>m</i>₁<i>v</i>₁ + <i>m</i>₂<i>v</i>₂</td></tr>
+    <tr><td><b>Inelastic collision</b><br>非弹性碰撞</td><td><span class="en">Objects <b>stick together</b> and move as one. Momentum conserved; kinetic energy is <b>not</b>.</span><span class="zh">物体<b>黏在一起</b>移动。动量守恒，动能<b>不</b>守恒。</span></td><td><i>m</i>₁<i>u</i>₁ + <i>m</i>₂<i>u</i>₂ = (<i>m</i>₁ + <i>m</i>₂)<i>v</i></td></tr>
+    <tr><td><b>Explosion</b><br>爆炸</td><td><span class="en">Starts at rest (total momentum 0). Parts fly apart in <b>opposite directions</b>.</span><span class="zh">开始时静止（总动量 0），各部分向<b>相反方向</b>飞开。</span></td><td>0 = <i>m</i>₁<i>v</i>₁ + <i>m</i>₂<i>v</i>₂</td></tr>
+  </table></div>
+  <p class="en" style="font-size:15px">Explosion example: a pistol fires. The bullet (small mass) flies forward fast; the pistol (big mass) recoils backward slowly. Their momenta are equal in size and opposite in direction.</p>
+  <p class="zh" style="font-size:15px">爆炸例子：开枪时，子弹（质量小）高速向前飞；手枪（质量大）慢慢向后反冲。两者动量大小相等、方向相反。</p>
+
+  <div class="ex"><div class="q">1. <span class="en">2 kg particle A moving at 4 m s⁻¹ hits particle B (mass <i>m</i>, at rest). After an elastic collision A moves at 1.2 m s⁻¹ and B at 0.8 m s⁻¹, both in the same direction. Find (a) <i>m</i>, (b) momentum of B.</span><span class="zh">2 kg 的粒子 A 以 4 m s⁻¹ 撞向静止的粒子 B（质量 <i>m</i>）。弹性碰撞后，A 以 1.2 m s⁻¹、B 以 0.8 m s⁻¹ 同向运动。求 (a) <i>m</i>，(b) B 的动量。</span></div>
+    <p>(a) (2 × 4) + (<i>m</i> × 0) = (2 × 1.2) + (<i>m</i> × 0.8)<br>8 = 2.4 + 0.8<i>m</i> → <i>m</i> = <b>7 kg</b></p>
+    <p>(b) <i>p</i> = 7 × 0.8 = <b>5.6 kg m s⁻¹</b></p></div>
+  <div class="ex"><div class="q">2. <span class="en">Trolley A (16 kg) moving right at 5 m s⁻¹ hits trolley B (4 kg) moving left at 5 m s⁻¹. They stick together. Find the velocity after collision.</span><span class="zh">小车 A（16 kg）以 5 m s⁻¹ 向右，撞上以 5 m s⁻¹ 向左的小车 B（4 kg），两车黏在一起。求碰后速度。</span></div>
+    <p><span class="en">Take right as positive, so B's velocity = <b>−5</b>.</span><span class="zh">取向右为正，所以 B 的速度 = <b>−5</b>。</span><br>
+      before 碰前 = (16 × 5) + (4 × −5) = 80 − 20 = 60 kg m s⁻¹<br>
+      after 碰后 = (16 + 4)<i>v</i> = 20<i>v</i><br>
+      20<i>v</i> = 60 → <i>v</i> = <b>3 m s⁻¹ to the right 向右</b></p></div>
+
+  <h3><span class="en">Applications</span><span class="zh">应用</span></h3>
+  <ul>
+    <li><span class="en"><b>Pile driver:</b> a heavy hammer is lifted and released; its large momentum drives the pile into the ground.</span><span class="zh"><b>打桩机：</b>重锤被举高后放下，巨大的动量把桩打进地里。</span></li>
+    <li><span class="en"><b>Speed and weight limits for heavy vehicles:</b> more speed or more mass → more momentum → bigger impulsive force in a crash. Limits reduce the damage.</span><span class="zh"><b>重型车辆的速度和载重限制：</b>速度或质量越大 → 动量越大 → 撞车时冲力越大。限制可减少伤害。</span></li>
+    <li><span class="en"><b>Rockets and jet engines:</b> hot gas pushed out backward → rocket moves forward (like the pistol and bullet).</span><span class="zh"><b>火箭和喷射引擎：</b>热气体向后喷出 → 火箭向前推进（和枪与子弹同理）。</span></li>
+  </ul>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="num">8</span> Force <span class="zh nodot">力</span></h2>
+  <div class="grid g2">
+    <div>
+      <p class="en">A <b>force</b> is a push or a pull. Symbol <i>F</i>, SI unit <b>newton (N)</b>, vector quantity.</p>
+      <p class="zh"><b>力</b>就是推或拉。符号 <i>F</i>，单位<b>牛顿 (N)</b>，是矢量。</p>
+      <p class="en"><b>A force can change an object's:</b> speed, direction of motion, shape, size, state of motion (start / stop).</p>
+      <p class="zh"><b>力可以改变物体的：</b>速率、运动方向、形状、大小、运动状态（开始/停止）。</p>
+      <p class="en"><b>Common forces:</b> weight, friction, air resistance, tension.</p>
+      <p class="zh"><b>常见的力：</b>重量（重力）、摩擦力、空气阻力、张力。</p>
+    </div>
+    <div class="tablewrap"><table>
+      <tr><th>Balanced forces 平衡力</th><th>Unbalanced forces 不平衡力</th></tr>
+      <tr><td><span class="en">Forces cancel → <b>net force = 0</b>. Object stays at rest or keeps constant velocity.</span><span class="zh">力互相抵消 → <b>合力 = 0</b>。物体保持静止或等速。</span></td>
+          <td><span class="en">Forces don't cancel → there is a <b>net force</b>. Object accelerates.</span><span class="zh">力不能抵消 → 有<b>合力</b>。物体会加速。</span></td></tr>
+      <tr><td>🪢 <span class="en">Tug-of-war, both sides equal → no movement</span><span class="zh">拔河两边力相等 → 不动</span></td>
+          <td>🪢 <span class="en">One side stronger → rope moves</span><span class="zh">一边较强 → 绳子移动</span></td></tr>
+    </table></div>
+  </div>
+
+  <h3><span class="en">Newton's Second Law of Motion</span><span class="zh">牛顿第二运动定律</span></h3>
+  <div class="box note"><div class="lbl">Law · 定律</div>
+    <p class="en">The acceleration of an object is <b>directly proportional to the net force</b> acting on it and <b>inversely proportional to its mass</b>. The acceleration is in the direction of the net force.</p>
+    <p class="zh">物体的加速度与作用在它身上的<b>合力成正比</b>，与它的<b>质量成反比</b>。加速度的方向与合力方向相同。</p>
+    <div class="formula" style="font-size:28px">F = ma</div>
+    <p class="en" style="text-align:center"><b>1 N</b> is the force that gives a 1 kg mass an acceleration of 1 m s⁻². So 1 N = 1 kg m s⁻².</p>
+    <p class="zh" style="text-align:center"><b>1 N</b> 是使 1 kg 物体产生 1 m s⁻² 加速度所需的力。所以 1 N = 1 kg m s⁻²。</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h4><span class="en">Push F, mass m</span><span class="zh">推力 F，质量 m</span></h4><p>→ acceleration <b>a</b></p></div>
+    <div class="card"><h4><span class="en">Push 2F, mass m</span><span class="zh">推力 2F，质量 m</span></h4><p>→ acceleration <b>2a</b> <span class="en">(a ∝ F)</span><span class="zh">（a ∝ F）</span></p></div>
+    <div class="card"><h4><span class="en">Push F, mass 2m</span><span class="zh">推力 F，质量 2m</span></h4><p>→ acceleration <b>½a</b> <span class="en">(a ∝ 1/m)</span><span class="zh">（a ∝ 1/m）</span></p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><svg class="ax" data-y="a" data-x="F" data-p="M25 115 L145 25"></svg><p class="en" style="font-size:15px">a against F (m constant): straight line through origin → a ∝ F</p><p class="zh" style="font-size:15px">a 对 F（m 不变）：过原点直线 → a ∝ F</p></div>
+    <div class="card"><svg class="ax" data-y="a" data-x="m" data-p="M38 14 Q50 98 155 102"></svg><p class="en" style="font-size:15px">a against m (F constant): curve → a ∝ 1/m</p><p class="zh" style="font-size:15px">a 对 m（F 不变）：曲线 → a ∝ 1/m</p></div>
+  </div>
+  <div class="ex"><div class="q"><span class="en">Example: a 1 200 kg car accelerates at 3 m s⁻². What net force is needed?</span><span class="zh">例题：1 200 kg 的汽车以 3 m s⁻² 加速，需要多大的合力？</span></div>
+    <p><i>F</i> = <i>ma</i> = 1 200 × 3 = <b>3 600 N</b></p></div>
+  <div class="box tip"><div class="lbl">Triangle trick · 三角形记忆法</div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <svg viewBox="0 0 120 100" width="120"><path d="M60 5 L115 95 H5Z" fill="#fff5dc" stroke="#c98a06" stroke-width="2"/><line x1="30" y1="55" x2="90" y2="55" stroke="#c98a06" stroke-width="2"/><line x1="60" y1="55" x2="60" y2="95" stroke="#c98a06" stroke-width="2"/><text x="53" y="45" font-size="20" font-weight="700">F</text><text x="36" y="85" font-size="18" font-weight="700">m</text><text x="70" y="85" font-size="18" font-weight="700">a</text></svg>
+      <div><p class="en">Cover what you want: <i>F</i> = <i>m</i> × <i>a</i>, <i>m</i> = <i>F</i> ÷ <i>a</i>, <i>a</i> = <i>F</i> ÷ <i>m</i>.</p><p class="zh">遮住要求的量：<i>F</i> = <i>m</i> × <i>a</i>，<i>m</i> = <i>F</i> ÷ <i>a</i>，<i>a</i> = <i>F</i> ÷ <i>m</i>。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="num">9</span> Impulse and Impulsive Force <span class="zh nodot">冲量与冲力</span></h2>
+  <div class="grid g2">
+    <div class="box def" style="margin:0"><div class="lbl">Impulse · 冲量</div>
+      <p class="en">Impulse = force × time it acts = <b>change in momentum</b>.</p>
+      <p class="zh">冲量 = 力 × 作用时间 = <b>动量的变化</b>。</p>
+      <div class="formula"><i>Ft</i> = <i>mv</i> − <i>mu</i></div>
+      <p style="text-align:center">unit: <b>N s</b> or kg m s⁻¹</p>
+    </div>
+    <div class="box def" style="margin:0"><div class="lbl">Impulsive force · 冲力</div>
+      <p class="en">A <b>large force</b> acting for a <b>very short time</b> during a collision or explosion. It is the rate of change of momentum.</p>
+      <p class="zh">在碰撞或爆炸中，<b>极短时间</b>内作用的<b>很大的力</b>。它是动量的变化率。</p>
+      <div class="formula"><i>F</i> = <span class="frac"><span><i>mv</i> − <i>mu</i></span><span><i>t</i></span></span></div>
+      <p style="text-align:center">unit: <b>N</b></p>
+    </div>
+  </div>
+  <div class="box tip"><div class="lbl">The big idea · 核心概念</div>
+    <p class="en">For the same change in momentum: <b>longer time → smaller force</b>; <b>shorter time → bigger force</b>.</p>
+    <p class="zh">动量变化相同时：<b>时间越长 → 冲力越小</b>；<b>时间越短 → 冲力越大</b>。</p>
+  </div>
+  <div class="grid g2">
+    <div class="card" style="border-color:#bfe6d2"><h4 style="color:var(--green)">⬆ <span class="en">Increase time → reduce force (safety)</span><span class="zh">增加时间 → 减少冲力（安全）</span></h4>
+      <ul style="font-size:15px">
+        <li><span class="en">Long jump pit filled with loose sand</span><span class="zh">跳远沙池装满松沙</span></li>
+        <li><span class="en">Thick soft mattress for high jump</span><span class="zh">跳高用厚软垫</span></li>
+        <li><span class="en">Baseball player moves hand back when catching</span><span class="zh">棒球员接球时手向后收</span></li>
+        <li><span class="en">Polystyrene and egg trays in packaging</span><span class="zh">包装用的保丽龙和蛋盘</span></li>
+        <li><span class="en">Car airbags, crumple zones, bending knees when landing</span><span class="zh">汽车安全气囊、溃缩区、落地时弯膝</span></li>
+      </ul></div>
+    <div class="card" style="border-color:#f3c7c7"><h4 style="color:var(--red)">⬇ <span class="en">Decrease time → increase force (useful)</span><span class="zh">减少时间 → 增加冲力（有用）</span></h4>
+      <ul style="font-size:15px">
+        <li><span class="en">Crushing a can on a hard surface, not soft ground</span><span class="zh">在硬地上压扁罐子，不在软地上</span></li>
+        <li><span class="en">Hard hockey stick / golf club / bat</span><span class="zh">坚硬的曲棍球棍、高尔夫球杆、球棒</span></li>
+        <li><span class="en">Karate expert's fast hand breaks planks</span><span class="zh">空手道高手快速出手劈断木板</span></li>
+        <li><span class="en">Stone pestle and mortar crush garlic and ginger</span><span class="zh">石臼和石杵捣碎蒜头和姜</span></li>
+        <li><span class="en">Football player kicks the ball with a fast, short contact</span><span class="zh">足球员快速短促地踢球</span></li>
+      </ul></div>
+  </div>
+  <div class="ex"><div class="q">1. <span class="en">A goalkeeper catches a 0.55 kg ball moving towards him at 8 m s⁻¹ and throws it back at 25 m s⁻¹. Find (i) the impulse, (ii) contact time if the average force is 350 N.</span><span class="zh">守门员接住以 8 m s⁻¹ 飞来的 0.55 kg 足球，并以 25 m s⁻¹ 反方向抛回。求 (i) 冲量，(ii) 若平均力为 350 N，接触时间是多少？</span></div>
+    <p><span class="en">Take the throw-back direction as positive, so <i>u</i> = <b>−8</b>, <i>v</i> = 25.</span><span class="zh">取抛回方向为正，所以 <i>u</i> = <b>−8</b>，<i>v</i> = 25。</span><br>
+      (i) <i>Ft</i> = (0.55)(25) − (0.55)(−8) = 13.75 + 4.4 = <b>18.15 N s</b><br>
+      (ii) 18.15 = 350<i>t</i> → <i>t</i> = <b>0.052 s</b> (≈ 0.05 s)</p></div>
+  <div class="ex"><div class="q">2. <span class="en">A 0.03 kg hockey ball at rest is hit to 25 m s⁻¹. Contact time 0.004 s. Average force?</span><span class="zh">静止的 0.03 kg 曲棍球被击到 25 m s⁻¹，接触时间 0.004 s。求平均冲力。</span></div>
+    <p><i>F</i> = (0.03 × 25 − 0.03 × 0) ÷ 0.004 = 0.75 ÷ 0.004 = <b>187.5 N</b></p></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="num">10</span> Weight <span class="zh nodot">重量</span></h2>
+  <div class="grid g2">
+    <div class="box def" style="margin:0"><div class="lbl">Weight · 重量</div>
+      <p class="en"><b>Weight</b> is the gravitational force acting on an object. Symbol <i>W</i>, unit <b>N</b>, vector (points down to Earth's centre).</p>
+      <p class="zh"><b>重量</b>是作用在物体上的重力。符号 <i>W</i>，单位 <b>N</b>，是矢量（指向地心）。</p>
+      <div class="formula"><i>W</i> = <i>mg</i></div>
+    </div>
+    <div class="box def" style="margin:0"><div class="lbl">Gravitational field strength · 重力场强度</div>
+      <p class="en"><b><i>g</i></b> is the gravitational force acting on a <b>1 kg mass</b> in the field.</p>
+      <p class="zh"><b><i>g</i></b> 是重力场中作用在 <b>1 kg 质量</b>上的重力。</p>
+      <div class="formula"><i>g</i> = <span class="frac"><span><i>F</i></span><span><i>m</i></span></span> = <span class="frac"><span><i>W</i></span><span><i>m</i></span></span></div>
+      <p style="text-align:center">unit: <b>N kg⁻¹</b> (Earth: 9.81 N kg⁻¹)</p>
+    </div>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Mass 质量</th><th>Weight 重量</th></tr>
+    <tr><td><span class="en">What it is</span><span class="zh">是什么</span></td><td><span class="en">Amount of matter in the object</span><span class="zh">物体所含物质的多少</span></td><td><span class="en">Gravitational force on the object</span><span class="zh">物体所受的重力</span></td></tr>
+    <tr><td><span class="en">Unit</span><span class="zh">单位</span></td><td>kg</td><td>N</td></tr>
+    <tr><td><span class="en">Type</span><span class="zh">类型</span></td><td>scalar 标量</td><td>vector 矢量</td></tr>
+    <tr><td><span class="en">On the Moon?</span><span class="zh">在月球上？</span></td><td><span class="en"><b>Same</b></span><span class="zh"><b>不变</b></span></td><td><span class="en">About <b>⅙</b> of Earth's</span><span class="zh">约为地球上的 <b>⅙</b></span></td></tr>
+    <tr><td><span class="en">Measured with</span><span class="zh">测量工具</span></td><td><span class="en">beam / lever balance</span><span class="zh">天平</span></td><td><span class="en">spring balance</span><span class="zh">弹簧秤</span></td></tr>
+  </table></div>
+  <div class="box warn"><div class="lbl">Watch out · 注意</div>
+    <p class="en">In daily life people say "I weigh 50 kg" — in physics that is your <b>mass</b>. Your <b>weight</b> is 50 × 9.81 ≈ <b>490 N</b>.</p>
+    <p class="zh">日常说"我重 50 kg"，在物理里那是<b>质量</b>。你的<b>重量</b>是 50 × 9.81 ≈ <b>490 N</b>。</p>
+  </div>
+  <div class="ex"><div class="q">1. <span class="en">An astronaut weighs 750 N on Earth. <i>g</i> on Earth is 6 times that on the Moon. His weight on the Moon?</span><span class="zh">宇航员在地球的重量是 750 N。地球的 <i>g</i> 是月球的 6 倍。他在月球的重量是多少？</span></div>
+    <p><span class="en">Mass stays the same, so weight changes with <i>g</i>:</span><span class="zh">质量不变，重量随 <i>g</i> 改变：</span><br>
+      <i>W</i><sub>M</sub> = <i>W</i><sub>E</sub> × <i>g</i><sub>M</sub>/<i>g</i><sub>E</sub> = 750 × ⅙ = <b>125 N</b></p></div>
+  <div class="ex"><div class="q">2. <span class="en">A 25 000 kg plane feels a gravitational force of 235 000 N at a certain height. Find <i>g</i> there.</span><span class="zh">25 000 kg 的飞机在某高度受到 235 000 N 的重力，求该处的 <i>g</i>。</span></div>
+    <p><i>g</i> = 235 000 ÷ 25 000 = <b>9.4 N kg⁻¹</b> <span class="en">(smaller than 9.81 because it is further from Earth)</span><span class="zh">（比 9.81 小，因为离地球较远）</span></p></div>
+</section>
+
+<!-- ============ Book notes ============ -->
+<section>
+  <h2>📘 <span class="en">Notes for parents (book errors)</span><span class="zh nodot">给家长的提醒（参考书小错误）</span></h2>
+  <ul>
+    <li><span class="en">p.12: the book defines velocity as "rate of change of <i>distance</i> in a specific direction". The KSSM definition is rate of change of <b>displacement</b>.</span><span class="zh">第12页：书中把速度定义为"特定方向距离的变化率"，KSSM 的定义是<b>位移</b>的变化率。</span></li>
+    <li><span class="en">p.17 lorry example: the first line is printed "<i>s</i> = <i>ut</i> + ½<i>at</i>"; it should be ½<i>at</i><b>²</b> (the working uses 8², so the answer 160 m is right).</span><span class="zh">第17页罗哩例题：第一行印成"<i>s</i> = <i>ut</i> + ½<i>at</i>"，应是 ½<i>at</i><b>²</b>（计算用了 8²，答案 160 m 是对的）。</span></li>
+    <li><span class="en">p.22: "v–t line meets the time axis → object is not moving". Better: velocity is zero <b>at that instant</b> (it may then reverse).</span><span class="zh">第22页："v–t 线与时间轴相交 → 物体不动"。更准确：<b>那一刻</b>速度为零（之后可能反向）。</span></li>
+    <li><span class="en">p.29 explosion: total momentum after is zero because it was zero <b>before</b> (conservation), not just "because they move in opposite directions".</span><span class="zh">第29页爆炸：爆炸后总动量为零，是因为爆炸<b>前</b>总动量为零（动量守恒），不只是"因为方向相反"。</span></li>
+  </ul>
+</section>
+
+<!-- ============ Mistakes ============ -->
+<section id="mist">
+  <h2>⚠ Common Mistakes <span class="zh nodot">常见错误</span></h2>
+  <ul>
+    <li><span class="en">Forgetting the <b>minus sign</b> for deceleration or opposite direction (<i>a</i> = −2, <i>u</i> = −8).</span><span class="zh">减速或反方向时忘记<b>负号</b>（<i>a</i> = −2，<i>u</i> = −8）。</span></li>
+    <li><span class="en">Not converting units: km → m, km/h → m s⁻¹ (÷ 3.6), g → kg, ms → s.</span><span class="zh">没换单位：km → m，km/h → m s⁻¹（÷ 3.6），g → kg，ms → s。</span></li>
+    <li><span class="en">Counting <b>dots</b> instead of <b>spaces</b> on ticker tape.</span><span class="zh">在纸带上数<b>点</b>而不是数<b>间隔</b>。</span></li>
+    <li><span class="en">Reading an s–t graph like a v–t graph (check the y-axis!).</span><span class="zh">把 s–t 图当成 v–t 图来看（先看 y 轴！）。</span></li>
+    <li><span class="en">Using the equations of motion when acceleration is <b>not</b> constant.</span><span class="zh">加速度<b>不</b>恒定时还用运动方程。</span></li>
+    <li><span class="en">Saying weight is in kg. Weight is a force → <b>N</b>.</span><span class="zh">说重量的单位是 kg。重量是力 → <b>N</b>。</span></li>
+    <li><span class="en">Thinking a heavier object falls faster in a vacuum. It doesn't — <i>g</i> is the same for all.</span><span class="zh">以为在真空中重的物体落得更快。不对 — 所有物体的 <i>g</i> 都一样。</span></li>
+    <li><span class="en">In inelastic collisions, forgetting to <b>add the masses</b>: (<i>m</i>₁ + <i>m</i>₂)<i>v</i>.</span><span class="zh">非弹性碰撞时忘记<b>把质量相加</b>：(<i>m</i>₁ + <i>m</i>₂)<i>v</i>。</span></li>
+  </ul>
+</section>
+
+<!-- ============ Quiz ============ -->
+<section id="quiz">
+  <h2>✎ Quick Quiz <span class="zh nodot">小测验</span></h2>
+  <p class="en" style="color:var(--muted)">Think of your answer first, then tap to check.</p>
+  <p class="zh" style="color:var(--muted)">先想好答案，再点开核对。</p>
+  <details><summary>1. <span class="en">A runner goes once round a 400 m track. What are the distance and the displacement?</span><span class="zh">跑者绕 400 m 跑道跑一圈，距离和位移各是多少？</span></summary>
+    <div class="a"><span class="en">Distance = 400 m; displacement = 0 m (back to the start).</span><span class="zh">距离 = 400 m；位移 = 0 m（回到起点）。</span></div></details>
+  <details><summary>2. <span class="en">A ticker timer runs at 50 Hz. A 10-tick strip is 8 cm long. Find the velocity.</span><span class="zh">打点计时器 50 Hz。一条 10-tick 纸条长 8 cm，求速度。</span></summary>
+    <div class="a"><i>t</i> = 10 × 0.02 = 0.2 s; <i>v</i> = 8 ÷ 0.2 = <b>40 cm s⁻¹</b></div></details>
+  <details><summary>3. <span class="en">A car at 20 m s⁻¹ brakes uniformly and stops in 5 s. Find the acceleration and the stopping distance.</span><span class="zh">汽车以 20 m s⁻¹ 匀减速，5 s 后停下。求加速度和刹车距离。</span></summary>
+    <div class="a"><i>a</i> = (0 − 20)/5 = <b>−4 m s⁻²</b>; <i>s</i> = ½(20 + 0)(5) = <b>50 m</b></div></details>
+  <details><summary>4. <span class="en">On a v–t graph, what do the gradient and the area under the graph give?</span><span class="zh">在 v–t 图中，斜率和图下面积代表什么？</span></summary>
+    <div class="a"><span class="en">Gradient = acceleration; area = displacement.</span><span class="zh">斜率 = 加速度；面积 = 位移。</span></div></details>
+  <details><summary>5. <span class="en">A horizontal line on an s–t graph means…?</span><span class="zh">s–t 图上的水平线表示……？</span></summary>
+    <div class="a"><span class="en">The object is stationary (velocity = 0).</span><span class="zh">物体静止（速度 = 0）。</span></div></details>
+  <details><summary>6. <span class="en">Why do a coin and a feather land together in a vacuum?</span><span class="zh">为什么在真空中硬币和羽毛同时落地？</span></summary>
+    <div class="a"><span class="en">No air resistance, so both fall with the same acceleration <i>g</i>, which doesn't depend on mass.</span><span class="zh">没有空气阻力，两者都以相同的加速度 <i>g</i> 下落，<i>g</i> 与质量无关。</span></div></details>
+  <details><summary>7. <span class="en">Explain using inertia why we must wear seat belts.</span><span class="zh">用惯性解释为什么要系安全带。</span></summary>
+    <div class="a"><span class="en">When the car stops suddenly, the passenger's inertia keeps the body moving forward. The seat belt provides the external force that stops the body from hitting the dashboard or windscreen.</span><span class="zh">汽车急停时，乘客的惯性使身体继续向前运动。安全带提供外力，阻止身体撞上仪表板或挡风玻璃。</span></div></details>
+  <details><summary>8. <span class="en">A 0.01 kg bullet is fired at 300 m s⁻¹ from a 2 kg gun at rest. Find the gun's recoil velocity.</span><span class="zh">静止的 2 kg 手枪射出 0.01 kg、速度 300 m s⁻¹ 的子弹，求手枪的反冲速度。</span></summary>
+    <div class="a">0 = (0.01)(300) + 2<i>v</i> → <i>v</i> = <b>−1.5 m s⁻¹</b> <span class="en">(1.5 m s⁻¹ backward)</span><span class="zh">（向后 1.5 m s⁻¹）</span></div></details>
+  <details><summary>9. <span class="en">A 1 000 kg car at 10 m s⁻¹ hits a 500 kg car at rest and they stick together. Common velocity?</span><span class="zh">1 000 kg 汽车以 10 m s⁻¹ 撞上静止的 500 kg 汽车并黏在一起，求共同速度。</span></summary>
+    <div class="a">(1000)(10) + 0 = (1500)<i>v</i> → <i>v</i> = <b>6.67 m s⁻¹</b></div></details>
+  <details><summary>10. <span class="en">A net force of 30 N acts on a 6 kg box. Find its acceleration.</span><span class="zh">30 N 的合力作用在 6 kg 的箱子上，求加速度。</span></summary>
+    <div class="a"><i>a</i> = 30 ÷ 6 = <b>5 m s⁻²</b></div></details>
+  <details><summary>11. <span class="en">Why does a high jumper land on a thick mattress?</span><span class="zh">为什么跳高选手要落在厚垫子上？</span></summary>
+    <div class="a"><span class="en">The soft mattress lengthens the time of impact, so the impulsive force (<i>F</i> = Δ<i>p</i>/<i>t</i>) on the jumper is smaller → less injury.</span><span class="zh">软垫延长了碰撞时间，所以冲力（<i>F</i> = Δ<i>p</i>/<i>t</i>）变小 → 减少受伤。</span></div></details>
+  <details><summary>12. <span class="en">An object of mass 60 kg is taken to the Moon (<i>g</i> = 1.6 N kg⁻¹). Find its mass and weight there.</span><span class="zh">60 kg 的物体被带到月球（<i>g</i> = 1.6 N kg⁻¹），求它在月球的质量和重量。</span></summary>
+    <div class="a"><span class="en">Mass = <b>60 kg</b> (unchanged); weight = 60 × 1.6 = <b>96 N</b></span><span class="zh">质量 = <b>60 kg</b>（不变）；重量 = 60 × 1.6 = <b>96 N</b></span></div></details>
+</section>
+
+<!-- ============ Summary ============ -->
+<section id="sum">
+  <h2>★ One-page Summary <span class="zh nodot">重点总结</span></h2>
+  <ul class="summary">
+    <li><b>Scalars 标量</b>: distance, speed · <b>Vectors 矢量</b>: displacement, velocity, acceleration, momentum, force, weight</li>
+    <li><b>Ticker timer 打点计时器</b>: 50 Hz → 1 tick = 0.02 s; <span class="en">count spaces</span><span class="zh">数间隔</span></li>
+    <li><b>Equations 运动方程</b> (<span class="en">constant a</span><span class="zh">匀加速</span>): v = u + at · s = ½(u + v)t · s = ut + ½at² · v² = u² + 2as</li>
+    <li><b>s–t graph</b>: gradient = velocity · <b>v–t graph</b>: gradient = acceleration, area = displacement</li>
+    <li><b>Free fall 自由落体</b>: <span class="en">gravity only, a = g ≈ 9.81 m s⁻², same for all masses</span><span class="zh">只受重力，a = g ≈ 9.81 m s⁻²，与质量无关</span></li>
+    <li><b>Inertia 惯性</b>: <span class="en">resists change in motion; more mass → more inertia (Newton's 1st law)</span><span class="zh">抗拒运动状态改变；质量越大惯性越大（牛顿第一定律）</span></li>
+    <li><b>Momentum 动量</b>: p = mv (kg m s⁻¹); <span class="en">total before = total after</span><span class="zh">碰前总动量 = 碰后总动量</span></li>
+    <li><b>Force 力</b>: F = ma (N) — <span class="en">Newton's 2nd law</span><span class="zh">牛顿第二定律</span></li>
+    <li><b>Impulse 冲量</b>: Ft = mv − mu (N s) · <b>Impulsive force 冲力</b>: F = (mv − mu)/t — <span class="en">longer time, smaller force</span><span class="zh">时间越长，冲力越小</span></li>
+    <li><b>Weight 重量</b>: W = mg (N) · g = W/m (N kg⁻¹) · <span class="en">mass never changes, weight depends on g</span><span class="zh">质量不变，重量随 g 改变</span></li>
+  </ul>
+</section>
+
+<footer>Form 4 Physics (KSSM) · Chapter 2 Force and Motion I · <span class="en">study notes</span><span class="zh">学习笔记</span></footer>
+</main>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.langbtns button');
+  function set(l){document.body.className='lang-'+l;btns.forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    try{localStorage.setItem('f4phy-lang',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+  try{var s=localStorage.getItem('f4phy-lang');if(s)set(s)}catch(e){}
+})();
+
+var NS='http://www.w3.org/2000/svg';
+function mk(svg,n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e}
+
+// small axes graphs
+document.querySelectorAll('svg.ax').forEach(function(svg){
+  svg.setAttribute('viewBox','0 0 170 130');svg.setAttribute('width','100%');
+  var mid=svg.dataset.mid, oy=mid?75:115;
+  if(svg.dataset.fill)mk(svg,'path',{d:svg.dataset.fill,fill:'#cfe0ff',stroke:'none'});
+  mk(svg,'path',{d:'M25 '+oy+' H160 M25 120 V10',stroke:'#1d2b55','stroke-width':2,fill:'none'});
+  mk(svg,'path',{d:'M155 '+(oy-5)+' l6 5 -6 5 M20 15 l5 -6 5 6',stroke:'#1d2b55','stroke-width':2,fill:'none'});
+  mk(svg,'path',{d:svg.dataset.p,stroke:'#d94141','stroke-width':3,fill:'none'});
+  mk(svg,'text',{x:8,y:14,'font-size':13,'font-style':'italic'},svg.dataset.y);
+  mk(svg,'text',{x:156,y:oy+15,'font-size':13,'font-style':'italic'},svg.dataset.x);
+  mk(svg,'text',{x:14,y:oy+4,'font-size':11},'0');
+});
+
+// ticker tapes
+document.querySelectorAll('svg[data-tape]').forEach(function(svg){
+  mk(svg,'rect',{x:1,y:4,width:298,height:22,fill:'#fffdf3',stroke:'#c9b98a'});
+  var gaps=svg.dataset.tape.split(',').map(Number),tot=gaps.reduce(function(a,b){return a+b},0),sc=270/tot,x=15;
+  mk(svg,'circle',{cx:x,cy:15,r:2.6,fill:'#1d2433'});
+  gaps.forEach(function(g){x+=g*sc;mk(svg,'circle',{cx:x,cy:15,r:2.6,fill:'#1d2433'})});
+});
+
+// car example graphs (a = 4)
+(function(){
+  var box=document.getElementById('cargraphs');
+  var defs=[{t:'s / m',f:function(t){return 2*t*t},max:50,step:10,c:'#7a3b12'},{t:'v / m s⁻¹',f:function(t){return 4*t},max:25,step:5,c:'#1f9d63'},{t:'a / m s⁻²',f:function(){return 4},max:5,step:1,c:'#d94141'}];
+  defs.forEach(function(d){
+    var card=document.createElement('div');card.className='card';box.appendChild(card);
+    var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 200 160');svg.setAttribute('width','100%');card.appendChild(svg);
+    var X=function(t){return 35+t*30},Y=function(v){return 135-v/d.max*115};
+    for(var i=0;i<=5;i++)mk(svg,'line',{x1:X(i),y1:Y(0),x2:X(i),y2:Y(d.max),stroke:'#e3e6ef'});
+    for(var v=0;v<=d.max;v+=d.step){mk(svg,'line',{x1:X(0),y1:Y(v),x2:X(5),y2:Y(v),stroke:'#e3e6ef'});mk(svg,'text',{x:8,y:Y(v)+4,'font-size':10},String(v))}
+    for(i=1;i<=5;i++)mk(svg,'text',{x:X(i)-3,y:150,'font-size':10},String(i));
+    mk(svg,'path',{d:'M'+X(0)+' '+Y(0)+' H'+(X(5)+8)+' M'+X(0)+' '+Y(0)+' V8',stroke:'#1d2433','stroke-width':1.6,fill:'none'});
+    var p='';for(var t=0;t<=5.001;t+=0.1)p+=(p?' L':'M')+X(t)+' '+Y(d.f(t));
+    mk(svg,'path',{d:p,stroke:d.c,'stroke-width':2.5,fill:'none'});
+    mk(svg,'text',{x:40,y:12,'font-size':11,'font-weight':700},d.t);mk(svg,'text',{x:182,y:150,'font-size':10},'t/s');
+  });
+})();
+
+// SUVAT solver
+(function(){
+  var ins={};document.querySelectorAll('#suvat input').forEach(function(i){ins[i.dataset.k]=i;i.inputMode='decimal';i.style.width='80px'});
+  var out=document.getElementById('sv-out');
+  function r(x){return Math.round(x*1000)/1000}
+  document.getElementById('sv-clr').onclick=function(){for(var k in ins){ins[k].value='';ins[k].style.background=''}out.innerHTML=''};
+  document.getElementById('sv-go').onclick=function(){
+    var K={},given=[];for(var k in ins){var v=ins[k].value.trim();ins[k].style.background='';if(v!==''&&!isNaN(+v)){K[k]=+v;given.push(k)}}
+    if(given.length!==3){out.innerHTML='<span style="color:#d94141">Please fill exactly 3 boxes. 请刚好填 3 个格子。</span>';return}
+    var steps=[],has=function(k){return K[k]!==undefined},ok=true;
+    function set(k,val,eq){if(!isFinite(val)){ok=false;return}K[k]=val;steps.push(eq+'  ⇒  <b>'+k+' = '+r(val)+'</b>')}
+    for(var loop=0;loop<4&&ok;loop++){
+      var u=K.u,v=K.v,a=K.a,s=K.s,t=K.t;
+      if(!has('v')&&has('u')&&has('a')&&has('t')){set('v',u+a*t,'v = u + at');continue}
+      if(!has('a')&&has('u')&&has('v')&&has('t')){set('a',(v-u)/t,'v = u + at');continue}
+      if(!has('t')&&has('u')&&has('v')&&has('a')){set('t',(v-u)/a,'v = u + at');continue}
+      if(!has('u')&&has('v')&&has('a')&&has('t')){set('u',v-a*t,'v = u + at');continue}
+      if(!has('s')&&has('u')&&has('v')&&has('t')){set('s',0.5*(u+v)*t,'s = ½(u + v)t');continue}
+      if(!has('t')&&has('u')&&has('v')&&has('s')){set('t',2*s/(u+v),'s = ½(u + v)t');continue}
+      if(!has('u')&&has('v')&&has('s')&&has('t')){set('u',2*s/t-v,'s = ½(u + v)t');continue}
+      if(!has('v')&&has('u')&&has('s')&&has('t')){set('v',2*s/t-u,'s = ½(u + v)t');continue}
+      if(!has('s')&&has('u')&&has('a')&&has('t')){set('s',u*t+0.5*a*t*t,'s = ut + ½at²');continue}
+      if(!has('a')&&has('u')&&has('s')&&has('t')){set('a',2*(s-u*t)/(t*t),'s = ut + ½at²');continue}
+      if(!has('u')&&has('a')&&has('s')&&has('t')){set('u',(s-0.5*a*t*t)/t,'s = ut + ½at²');continue}
+      if(!has('s')&&has('u')&&has('v')&&has('a')){set('s',(v*v-u*u)/(2*a),'v² = u² + 2as');continue}
+      if(!has('a')&&has('u')&&has('v')&&has('s')){set('a',(v*v-u*u)/(2*s),'v² = u² + 2as');continue}
+      if(!has('v')&&has('u')&&has('a')&&has('s')){var q=u*u+2*a*s;if(q<0){ok=false;break}set('v',Math.sqrt(q),'v² = u² + 2as');continue}
+      if(!has('u')&&has('v')&&has('a')&&has('s')){var q2=v*v-2*a*s;if(q2<0){ok=false;break}set('u',Math.sqrt(q2),'v² = u² + 2as');continue}
+      if(!has('a')&&has('v')&&has('s')&&has('t')){set('a',2*(v*t-s)/(t*t),'s = vt − ½at²');continue}
+      break;
+    }
+    if(!ok||steps.length<2){out.innerHTML='<span style="color:#d94141">These numbers don\'t give a valid answer — check signs and units. 数据无法得出合理答案，请检查正负号和单位。</span>';return}
+    for(k in ins){if(given.indexOf(k)<0){ins[k].value=r(K[k]);ins[k].style.background='#e6f6ee'}}
+    out.innerHTML='<div class="result" style="font-size:16px">'+steps.join('<br>')+'</div><div style="color:#5b6478;font-size:14px;margin-top:4px">Green boxes = calculated 绿色格子 = 计算结果. Square roots are taken as positive. 开方取正值。</div>';
+  };
+})();
+</script>
+
+</body>
+</html>

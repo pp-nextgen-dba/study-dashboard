@@ -795,7 +795,8 @@ export const physicsData = {
             chinese:"测量",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-20"
+            last_updated:"2026-11-28",
+            resourceUrl:"../physics/t4-ch1-measurement.html"
         },
 
         {
@@ -806,8 +807,9 @@ export const physicsData = {
             chinese:"力与运动 1",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-20",
-            resourceUrl:"../physics/t4_force_motion.html"
+            last_updated:"2026-11-28",
+            resourceUrl:"../physics/t4-ch2-force_motion-note1.html",
+            resourceUrl2:"../physics/t4-ch2-force-and-motion-note2.html"
         },
 
         {
@@ -818,7 +820,8 @@ export const physicsData = {
             chinese:"万有引力",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-20"
+            last_updated:"2026-11-28",
+            resourceUrl:"../physics/t4-ch3-gravitation.html"
         },
 
         {

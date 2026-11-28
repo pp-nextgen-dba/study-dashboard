@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 4 Physics · Chapter 3 Gravitation 万有引力</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5b6478; --bg:#f6f7fb; --card:#fff; --line:#e3e6ef;
+  --blue:#2f6fde; --blue-bg:#e9f0fd; --green:#1f9d63; --green-bg:#e6f6ee;
+  --red:#d94141; --red-bg:#fdeceb; --amber:#c98a06; --amber-bg:#fff5dc;
+  --purple:#7a4bd1; --purple-bg:#f1ebfc; --pink:#c8327a; --pink-bg:#fce9f2;
+  --zh:#8a3b12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+/* language modes */
+body.lang-en .zh{display:none!important}
+body.lang-zh .en{display:none!important}
+body.lang-both .zh{color:var(--zh)}
+body.lang-both p.zh,body.lang-both li .zh.block,body.lang-both div.zh{margin-top:2px}
+body.lang-both span.zh::before{content:" · "}
+body.lang-both span.zh.nodot::before{content:""}
+.term{font-weight:700}
+.term .t-zh{color:var(--zh);font-weight:600;margin-left:4px}
+body.lang-en .term .t-zh{display:inline} /* key terms always show both */
+
+header.top{position:sticky;top:0;z-index:10;background:#1d2b55;color:#fff;
+  padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top .title{font-weight:700;font-size:16px;flex:1;min-width:180px}
+header.top a{color:#cfe0ff;text-decoration:none;font-size:14px}
+.langbtns{display:flex;background:#2b3d72;border-radius:999px;padding:3px}
+.langbtns button{border:0;background:transparent;color:#cfd8f0;padding:6px 12px;border-radius:999px;
+  font-size:14px;cursor:pointer;font-family:inherit}
+.langbtns button.on{background:#fff;color:#1d2b55;font-weight:700}
+
+nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;margin:2px 4px;padding:5px 11px;border-radius:999px;background:var(--blue-bg);
+  color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,#2f6fde,#7a4bd1);color:#fff;border-radius:18px;padding:22px 22px 18px;margin-bottom:22px}
+.hero h1{margin:0 0 4px;font-size:28px}
+.hero .sub{opacity:.92}
+.hero .zh{color:#ffe7b8!important}
+
+section{background:var(--card);border-radius:16px;padding:20px 20px 16px;margin:0 0 22px;
+  box-shadow:0 1px 3px rgba(20,30,60,.06);border:1px solid var(--line);scroll-margin-top:110px}
+h2{margin:0 0 12px;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .num{background:var(--blue);color:#fff;border-radius:10px;padding:2px 10px;font-size:16px}
+h3{margin:18px 0 8px;font-size:18px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+
+.box{border-radius:12px;padding:12px 14px;margin:12px 0;border-left:5px solid}
+.box.def{background:var(--blue-bg);border-color:var(--blue)}
+.box.tip{background:var(--green-bg);border-color:var(--green)}
+.box.warn{background:var(--red-bg);border-color:var(--red)}
+.box.note{background:var(--amber-bg);border-color:var(--amber)}
+.box .lbl{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.box.def .lbl{color:var(--blue)} .box.tip .lbl{color:var(--green)} .box.warn .lbl{color:var(--red)} .box.note .lbl{color:var(--amber)}
+
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:#f0f3fa}
+.tablewrap{overflow-x:auto}
+.c{text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace}
+
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff}
+.card svg{max-width:240px;display:block;margin:0 auto}
+.card h4{margin:0 0 6px;font-size:16px}
+
+.bq{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;background:#fcfdff;border:1px solid var(--line)}
+.bq .ico{font-size:28px;width:40px;text-align:center}
+.bq .u{font-size:14px;color:var(--muted)}
+
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;margin:3px;font-weight:600;font-size:15px}
+.chip.s{background:var(--green-bg);color:var(--green)}
+.chip.v{background:var(--purple-bg);color:var(--purple)}
+
+.formula{font-size:20px;text-align:center;margin:10px 0;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:8px 10px 8px 52px;margin:8px 0;background:#fcfdff;border:1px solid var(--line);border-radius:12px}
+.steps>li::before{content:counter(s);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;
+  background:var(--purple);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+.ex{background:#fbfbfe;border:1px dashed #b8c2dc;border-radius:12px;padding:12px 14px;margin:12px 0}
+.ex .q{font-weight:700}
+.ex .ans{margin-top:6px}
+
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fcfdff}
+details summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▶";display:inline-block;margin-right:8px;color:var(--blue);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details .a{padding:0 14px 12px 34px;border-top:1px dashed var(--line);padding-top:10px}
+.qa-ok{color:var(--green);font-weight:800}
+
+.svgcap{text-align:center;font-weight:700;margin-top:4px}
+svg text{font-family:inherit}
+.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tool input,.tool select{font-size:16px;padding:6px 8px;border:1px solid #c5cce0;border-radius:8px;font-family:inherit}
+.tool input{width:120px}
+.result{font-size:18px;font-weight:700;color:var(--blue);margin-top:6px}
+
+.summary li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+@media print{header.top,nav.toc,.tool{display:none} section{break-inside:avoid;box-shadow:none} details{border:none} details .a{display:block}}
+@media (max-width:520px){body{font-size:16px} .hero h1{font-size:23px} section{padding:16px 14px}}
+</style>
+</head>
+<body class="lang-both">
+
+<header class="top">
+  <a href="../index.html">⌂<span class="en">Home</span><span class="zh nodot">主页</span></a>
+  <div class="title">F4 Physics · Ch 3 Gravitation <span style="color:#ffd58a">万有引力</span></div>
+  <div class="langbtns" role="group" aria-label="Language">
+    <button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="both" class="on">EN + 中文</button>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1">1 Newton's law 牛顿定律</a>
+  <a href="#s2">2 g and G 重力加速度</a>
+  <a href="#s3">3 Centripetal force 向心力</a>
+  <a href="#s4">4 Mass of Earth/Sun 质量</a>
+  <a href="#s5">5 Kepler's laws 开普勒定律</a>
+  <a href="#s6">6 Satellites 人造卫星</a>
+  <a href="#s7">7 Escape velocity 逃逸速度</a>
+  <a href="#mist">⚠ Mistakes 常见错误</a>
+  <a href="#quiz">✎ Quiz 小测</a>
+  <a href="#sum">★ Summary 总结</a>
+</nav>
+
+<main>
+<div class="hero">
+  <h1>Chapter 3 · Gravitation <span class="zh nodot" style="margin-left:6px">第3章 · 万有引力</span></h1>
+  <div class="sub">
+    <span class="en">The same force that makes an apple fall keeps the Moon going round the Earth and the planets going round the Sun. This chapter shows how to calculate it, and how satellites and rockets use it.</span>
+    <div class="zh">让苹果掉下来的力，也让月球绕地球转、行星绕太阳转。这一章学怎样计算这个力，以及人造卫星和火箭怎样利用它。</div>
+  </div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">1</span> Newton's Universal Law of Gravitation <span class="zh nodot">牛顿万有引力定律</span></h2>
+  <div class="box def"><div class="lbl">Gravitational force · 万有引力</div>
+    <p class="en">A <b>universal force</b>: it acts between <b>any two bodies</b> in the universe that have mass — Sun and Earth, Earth and Moon, even you and your pencil.</p>
+    <p class="zh"><b>万有的力</b>：宇宙中<b>任何两个</b>有质量的物体之间都有引力 — 太阳与地球、地球与月球，甚至你和你的铅笔。</p>
+  </div>
+  <div class="grid g2">
+    <div>
+      <svg viewBox="0 0 300 140" width="100%" style="max-width:360px;display:block;margin:auto">
+        <circle cx="60" cy="70" r="30" fill="#9fd9a8"/><circle cx="230" cy="70" r="45" fill="#cdbdf0"/>
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#c8327a"/></marker></defs>
+        <line x1="60" y1="70" x2="120" y2="70" stroke="#c8327a" stroke-width="5" marker-end="url(#ar)"/>
+        <line x1="230" y1="70" x2="170" y2="70" stroke="#c8327a" stroke-width="5" marker-end="url(#ar)"/>
+        <text x="90" y="60" font-size="14" font-style="italic">F</text><text x="190" y="60" font-size="14" font-style="italic">F</text>
+        <text x="52" y="105" font-size="13" font-style="italic">m₁</text><text x="222" y="125" font-size="13" font-style="italic">m₂</text>
+        <path d="M60 135 H230" stroke="#1d2433"/><path d="M60 130 v10 M230 130 v10" stroke="#1d2433"/><text x="135" y="132" font-size="12">r</text>
+      </svg>
+      <p class="en" style="font-size:15px">Both bodies pull each other with forces of the <b>same size</b> in <b>opposite directions</b>, even if one is much bigger.</p>
+      <p class="zh" style="font-size:15px">两个物体互相吸引，两个力<b>大小相等、方向相反</b>，即使一个大得多也一样。</p>
+    </div>
+    <div>
+      <div class="box note" style="margin-top:0"><div class="lbl">The law · 定律</div>
+        <p class="en">The gravitational force between two bodies is <b>directly proportional to the product of their masses</b> and <b>inversely proportional to the square of the distance</b> between their centres.</p>
+        <p class="zh">两物体之间的引力与它们<b>质量的乘积成正比</b>，与它们中心之间<b>距离的平方成反比</b>。</p>
+        <div class="formula" style="font-size:26px">F = <span class="frac"><span>G m₁ m₂</span><span>r²</span></span></div>
+        <p style="text-align:center;font-size:15px"><i>G</i> = 6.67 × 10⁻¹¹ N m² kg⁻² <span class="en">(universal gravitational constant)</span><span class="zh">（万有引力常数）</span></p>
+      </div>
+    </div>
+  </div>
+
+  <h3><span class="en">Effect of mass and distance</span><span class="zh">质量与距离的影响</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th>Change 改变</th><th>Force becomes 力变成</th><th>Why 原因</th></tr>
+    <tr><td><span class="en">Double one mass</span><span class="zh">一个质量加倍</span></td><td class="c"><b>2F</b></td><td>F ∝ m₁m₂</td></tr>
+    <tr><td><span class="en">Double both masses</span><span class="zh">两个质量都加倍</span></td><td class="c"><b>4F</b></td><td>2 × 2 = 4</td></tr>
+    <tr><td><span class="en">Double the distance</span><span class="zh">距离加倍</span></td><td class="c"><b>¼F</b></td><td>F ∝ 1/r² → 1/2² = ¼</td></tr>
+    <tr><td><span class="en">Triple the distance</span><span class="zh">距离变三倍</span></td><td class="c"><b>⅑F</b></td><td>1/3² = ⅑</td></tr>
+    <tr><td><span class="en">Halve the distance</span><span class="zh">距离减半</span></td><td class="c"><b>4F</b></td><td>1/(½)² = 4</td></tr>
+  </table></div>
+  <div class="box tip"><div class="lbl">Remember · 记住</div>
+    <p class="en"><b>Bigger mass → bigger force. Bigger distance → much smaller force</b> (because the distance is squared).</p>
+    <p class="zh"><b>质量越大 → 引力越大。距离越大 → 引力小得更多</b>（因为距离要平方）。</p>
+  </div>
+
+  <div class="ex"><div class="q">1. <span class="en">Two students, each 50 kg, stand 1 m apart. Find the gravitational force between them.</span><span class="zh">两个各 50 kg 的学生相距 1 m，求两人之间的引力。</span></div>
+    <p><i>F</i> = (6.67 × 10⁻¹¹ × 50 × 50) ÷ 1² = <b>1.67 × 10⁻⁷ N</b></p>
+    <p class="en" style="font-size:15px">So tiny that you can't feel it! Gravity only becomes large when at least one mass is huge (like a planet).</p>
+    <p class="zh" style="font-size:15px">小到完全感觉不到！只有当其中一个质量非常大（例如行星）时，引力才会变大。</p></div>
+  <div class="ex"><div class="q">2. <span class="en">Earth (5.97 × 10²⁴ kg) and Moon (7.35 × 10²² kg) are 3.84 × 10⁸ m apart. Find the force between them.</span><span class="zh">地球（5.97 × 10²⁴ kg）与月球（7.35 × 10²² kg）相距 3.84 × 10⁸ m，求两者之间的引力。</span></div>
+    <p><i>F</i> = (6.67 × 10⁻¹¹)(5.97 × 10²⁴)(7.35 × 10²²) ÷ (3.84 × 10⁸)² = <b>1.98 × 10²⁰ N</b></p>
+    <p class="en" style="font-size:15px">Calculator tip: put brackets around (3.84 × 10⁸)² and use the EXP / ×10ˣ key.</p>
+    <p class="zh" style="font-size:15px">计算机提示：(3.84 × 10⁸)² 要加括号，用 EXP / ×10ˣ 键。</p></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">2</span> Gravitational Acceleration <i>g</i> and the Constant <i>G</i> <span class="zh nodot">重力加速度 g 与常数 G</span></h2>
+  <div class="box warn"><div class="lbl">Don't confuse · 别搞混</div>
+    <p class="en"><b>Small <i>g</i></b> = gravitational acceleration (≈ 9.81 m s⁻² on Earth's surface; changes from place to place).<br><b>Big <i>G</i></b> = universal gravitational constant (6.67 × 10⁻¹¹ N m² kg⁻²; the same everywhere in the universe).</p>
+    <p class="zh"><b>小写 <i>g</i></b> = 重力加速度（地面约 9.81 m s⁻²，不同地方会不同）。<br><b>大写 <i>G</i></b> = 万有引力常数（6.67 × 10⁻¹¹ N m² kg⁻²，宇宙中处处相同）。</p>
+  </div>
+  <div class="grid g2">
+    <div>
+      <p class="en">For an object of mass <i>m</i> on Earth's surface, its weight <i>mg</i> = the gravitational force <i>GMm</i>/<i>R</i>². Cancel <i>m</i>:</p>
+      <p class="zh">质量 <i>m</i> 的物体在地面上，它的重量 <i>mg</i> = 万有引力 <i>GMm</i>/<i>R</i>²。约掉 <i>m</i>：</p>
+      <div class="formula" style="font-size:26px">g = <span class="frac"><span>GM</span><span>R²</span></span></div>
+      <p style="font-size:15px"><i>M</i> = <span class="en">mass of Earth</span><span class="zh">地球质量</span> (5.97 × 10²⁴ kg) · <i>R</i> = <span class="en">radius of Earth</span><span class="zh">地球半径</span> (6.37 × 10⁶ m)</p>
+      <p class="en" style="font-size:15px">Check: 6.67 × 10⁻¹¹ × 5.97 × 10²⁴ ÷ (6.37 × 10⁶)² = <b>9.81 m s⁻²</b> ✓. Notice <i>g</i> doesn't depend on the object's own mass.</p>
+      <p class="zh" style="font-size:15px">核对：= <b>9.81 m s⁻²</b> ✓。注意 <i>g</i> 与物体本身的质量无关。</p>
+      <p class="en">At height <i>h</i> above the surface: <b><i>g</i> = <i>GM</i>/(<i>R</i> + <i>h</i>)²</b></p>
+      <p class="zh">在离地面高度 <i>h</i> 处：<b><i>g</i> = <i>GM</i>/(<i>R</i> + <i>h</i>)²</b></p>
+    </div>
+    <div>
+      <svg viewBox="0 0 300 210" width="100%" style="max-width:360px;display:block;margin:auto">
+        <rect x="40" y="20" width="60" height="160" fill="#fce9f2"/>
+        <path d="M40 180 H285 M40 180 V12" stroke="#1d2433" stroke-width="2"/>
+        <path d="M40 180 L100 50" stroke="#2f6fde" stroke-width="3" fill="none"/>
+        <path id="gc" stroke="#2f6fde" stroke-width="3" fill="none"/>
+        <path d="M100 50 H40 M100 50 V180" stroke="#d94141" stroke-dasharray="4 3"/>
+        <text x="94" y="196" font-size="12">R</text><text x="155" y="196" font-size="12">2R</text><text x="215" y="196" font-size="12">3R</text><text x="275" y="196" font-size="12">r</text>
+        <text x="34" y="196" font-size="12">0</text><text x="16" y="14" font-size="13" font-style="italic">g</text><text x="2" y="54" font-size="11">9.81</text>
+        <text x="44" y="34" font-size="10" fill="#c8327a">inside Earth</text><text x="160" y="80" font-size="10" fill="#2f6fde">g ∝ 1/r²</text><text x="54" y="150" font-size="10" fill="#2f6fde">g ∝ r</text>
+      </svg>
+      <ul style="font-size:15px">
+        <li><span class="en"><b>Inside Earth</b> (<i>r</i> &lt; <i>R</i>): <i>g</i> ∝ <i>r</i> — zero at the centre, rising to the maximum at the surface.</span><span class="zh"><b>地球内部</b>（<i>r</i> &lt; <i>R</i>）：<i>g</i> ∝ <i>r</i> — 地心为零，到地面达到最大。</span></li>
+        <li><span class="en"><b>Outside Earth</b> (<i>r</i> ≥ <i>R</i>): <i>g</i> ∝ 1/<i>r</i>² — at 2<i>R</i>, <i>g</i> is ¼ × 9.81 = 2.45 m s⁻².</span><span class="zh"><b>地球外部</b>（<i>r</i> ≥ <i>R</i>）：<i>g</i> ∝ 1/<i>r</i>² — 在 2<i>R</i> 处，<i>g</i> = ¼ × 9.81 = 2.45 m s⁻²。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">3</span> Centripetal Force <span class="zh nodot">向心力</span></h2>
+  <div class="grid g2">
+    <div>
+      <svg viewBox="0 0 260 220" width="100%" style="max-width:320px;display:block;margin:auto">
+        <circle cx="130" cy="110" r="80" fill="none" stroke="#c8327a" stroke-dasharray="5 4"/>
+        <circle cx="130" cy="110" r="4" fill="#1d2433"/>
+        <defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#2f6fde"/></marker>
+        <marker id="r2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#d94141"/></marker></defs>
+        <g>
+          <circle cx="210" cy="110" r="8" fill="#8a5a3c"/><line x1="210" y1="110" x2="210" y2="50" stroke="#2f6fde" stroke-width="3" marker-end="url(#b)"/><line x1="202" y1="110" x2="160" y2="110" stroke="#d94141" stroke-width="3" marker-end="url(#r2)"/>
+          <circle cx="130" cy="30" r="8" fill="#8a5a3c"/><line x1="130" y1="30" x2="70" y2="30" stroke="#2f6fde" stroke-width="3" marker-end="url(#b)"/><line x1="130" y1="38" x2="130" y2="80" stroke="#d94141" stroke-width="3" marker-end="url(#r2)"/>
+          <circle cx="50" cy="110" r="8" fill="#8a5a3c"/><line x1="50" y1="110" x2="50" y2="170" stroke="#2f6fde" stroke-width="3" marker-end="url(#b)"/><line x1="58" y1="110" x2="100" y2="110" stroke="#d94141" stroke-width="3" marker-end="url(#r2)"/>
+        </g>
+        <text x="214" y="48" font-size="13" fill="#2f6fde" font-style="italic">v</text><text x="168" y="104" font-size="13" fill="#d94141" font-style="italic">F</text>
+        <text x="138" y="122" font-size="11">centre</text>
+        <text x="10" y="212" font-size="11" fill="#2f6fde">v = velocity (along tangent)</text><text x="160" y="212" font-size="11" fill="#d94141">F → centre</text>
+      </svg>
+    </div>
+    <div>
+      <div class="box def" style="margin-top:0"><div class="lbl">Uniform circular motion · 匀速圆周运动</div>
+        <p class="en">The object moves in a circle at <b>constant speed</b>, but its <b>direction keeps changing</b>. A changing direction means the velocity is changing → it is <b>accelerating</b>. So a force is needed.</p>
+        <p class="zh">物体以<b>不变的速率</b>做圆周运动，但<b>方向一直在改变</b>。方向改变 = 速度改变 → 物体在<b>加速</b>，所以需要一个力。</p>
+      </div>
+      <div class="box note"><div class="lbl">Centripetal force · 向心力</div>
+        <p class="en">The force that keeps an object moving in a circle. It always points <b>towards the centre</b> of the circle.</p>
+        <p class="zh">使物体保持圆周运动的力，方向永远<b>指向圆心</b>。</p>
+        <div class="formula">F = <span class="frac"><span>mv²</span><span>r</span></span> &nbsp;&nbsp; a = <span class="frac"><span>v²</span><span>r</span></span></div>
+        <p style="font-size:15px;text-align:center"><i>m</i> = mass, <i>v</i> = linear speed, <i>r</i> = radius</p>
+      </div>
+    </div>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>Situation 情况</th><th>What provides the centripetal force? 谁提供向心力？</th></tr>
+    <tr><td><span class="en">Rubber stopper whirled on a string</span><span class="zh">用绳子甩动的橡皮塞</span></td><td><span class="en"><b>Tension</b> in the string</span><span class="zh">绳子的<b>张力</b></span></td></tr>
+    <tr><td><span class="en">Moon around Earth, satellite around Earth</span><span class="zh">月球绕地球、卫星绕地球</span></td><td><span class="en"><b>Gravitational force</b> of the Earth</span><span class="zh">地球的<b>万有引力</b></span></td></tr>
+    <tr><td><span class="en">Planets around the Sun</span><span class="zh">行星绕太阳</span></td><td><span class="en"><b>Gravitational force</b> of the Sun</span><span class="zh">太阳的<b>万有引力</b></span></td></tr>
+    <tr><td><span class="en">Car going round a bend</span><span class="zh">汽车转弯</span></td><td><span class="en"><b>Friction</b> between tyres and road</span><span class="zh">轮胎与路面的<b>摩擦力</b></span></td></tr>
+  </table></div>
+  <div class="box tip"><div class="lbl">If the string breaks… · 如果绳子断了……</div>
+    <p class="en">No more centripetal force → the object flies off in a <b>straight line along the tangent</b> (inertia!), not outward from the centre.</p>
+    <p class="zh">没有向心力 → 物体沿<b>切线方向直线飞出</b>（惯性！），而不是从圆心向外飞。</p>
+  </div>
+  <div class="ex"><div class="q"><span class="en">Example: a 0.05 kg stopper moves in a circle of radius 0.5 m at 4 m s⁻¹. Find the tension in the string.</span><span class="zh">例题：0.05 kg 的橡皮塞以 4 m s⁻¹ 在半径 0.5 m 的圆上运动，求绳子的张力。</span></div>
+    <p><i>F</i> = <i>mv</i>²/<i>r</i> = 0.05 × 4² ÷ 0.5 = <b>1.6 N</b></p>
+    <p class="en" style="font-size:15px">Double the speed → force × 4 (because of v²). Double the radius → force halves.</p>
+    <p class="zh" style="font-size:15px">速度加倍 → 力 × 4（因为 v²）。半径加倍 → 力减半。</p></div>
+
+  <h3><span class="en">Newton's cannon: why satellites don't fall down</span><span class="zh">牛顿大炮：为什么卫星不会掉下来</span></h3>
+  <div class="grid g2">
+    <svg viewBox="0 0 240 220" width="100%" style="max-width:300px;display:block;margin:auto">
+      <circle cx="120" cy="125" r="70" fill="#4a7fd1"/><path d="M95 60 L120 40 L145 60Z" fill="#8a6a4a"/>
+      <path d="M120 40 Q170 40 175 95" stroke="#7a4bd1" stroke-width="2.5" fill="none" stroke-dasharray="5 3"/>
+      <circle cx="120" cy="125" r="85" fill="none" stroke="#d94141" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="172" y="88" font-size="13" fill="#7a4bd1" font-weight="700">①</text><text x="200" y="125" font-size="13" fill="#d94141" font-weight="700">②</text>
+      <text x="102" y="130" font-size="14" fill="#fff" font-weight="700">Earth</text>
+    </svg>
+    <div>
+      <p class="en">Imagine firing a ball sideways from a very high mountain:</p>
+      <p class="zh">想象在非常高的山顶上，把球水平射出：</p>
+      <ul>
+        <li><span class="en"><b>① Low speed</b>: gravity pulls it down and it lands on Earth.</span><span class="zh"><b>① 速度低</b>：重力把它拉下，落到地面。</span></li>
+        <li><span class="en"><b>② High enough speed</b>: it keeps falling, but the Earth's surface curves away just as fast. It falls <b>around</b> the Earth forever → it is in <b>orbit</b>.</span><span class="zh"><b>② 速度够高</b>：它一直在下落，但地面也以同样快的速度弯下去。它<b>绕着</b>地球一直落 → 进入<b>轨道</b>。</span></li>
+      </ul>
+      <p class="en">A satellite is in free fall all the time. Gravity = the centripetal force.</p>
+      <p class="zh">卫星一直处于自由落体状态。万有引力 = 向心力。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">4</span> Calculating the Mass of the Earth and the Sun <span class="zh nodot">计算地球和太阳的质量</span></h2>
+  <p class="en">For anything in a circular orbit: <b>centripetal force = gravitational force</b>. Using <i>v</i> = 2π<i>r</i>/<i>T</i> (one full circle in time <i>T</i>):</p>
+  <p class="zh">做圆周轨道运动时：<b>向心力 = 万有引力</b>。用 <i>v</i> = 2π<i>r</i>/<i>T</i>（周期 <i>T</i> 内走一圈）：</p>
+  <div class="formula"><span class="frac"><span>mv²</span><span>r</span></span> = <span class="frac"><span>GMm</span><span>r²</span></span> &nbsp;⟹&nbsp; <b>M = <span class="frac"><span>4π²r³</span><span>GT²</span></span></b></div>
+  <div class="tablewrap"><table>
+    <tr><th>To find 求</th><th>Data needed 需要的数据</th></tr>
+    <tr><td><b>Mass of Earth</b> 地球质量</td><td><span class="en">orbit radius and period of the Moon (or any satellite)</span><span class="zh">月球（或任何卫星）的轨道半径和周期</span></td></tr>
+    <tr><td><b>Mass of Sun</b> 太阳质量</td><td><span class="en">orbit radius and period of any planet</span><span class="zh">任何行星的轨道半径和周期</span></td></tr>
+  </table></div>
+  <div class="ex"><div class="q"><span class="en">Example: the Moon orbits at r = 3.84 × 10⁸ m with T = 27.3 days. Find the mass of the Earth.</span><span class="zh">例题：月球轨道半径 3.84 × 10⁸ m，周期 27.3 天。求地球质量。</span></div>
+    <p><i>T</i> = 27.3 × 24 × 3600 = 2.36 × 10⁶ s <span class="en">(must be in seconds!)</span><span class="zh">（必须换成秒！）</span><br>
+    <i>M</i> = 4π² (3.84 × 10⁸)³ ÷ [6.67 × 10⁻¹¹ × (2.36 × 10⁶)²] = <b>6.0 × 10²⁴ kg</b> ✓</p></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">5</span> Kepler's Laws <span class="zh nodot">开普勒定律</span></h2>
+
+  <h3><span class="en">First Law — Law of Orbits</span><span class="zh">第一定律 — 轨道定律</span></h3>
+  <div class="grid g2">
+    <div>
+      <div class="box note" style="margin-top:0"><p class="en"><b>All planets move in elliptical orbits with the Sun at one focus.</b></p><p class="zh"><b>所有行星都沿椭圆轨道运动，太阳位于椭圆的一个焦点上。</b></p></div>
+      <ul style="font-size:15px">
+        <li><span class="en">Ellipse: major axis longer than minor axis.</span><span class="zh">椭圆：长轴比短轴长。</span></li>
+        <li><span class="en">Most planets' orbits are <b>almost circular</b> (major ≈ minor axis), so in calculations we treat them as circles.</span><span class="zh">大多数行星的轨道<b>接近圆形</b>（长轴 ≈ 短轴），所以计算时当作圆形。</span></li>
+        <li><span class="en"><b>Radius of orbit</b> = average distance between the planet and the Sun.</span><span class="zh"><b>轨道半径</b> = 行星与太阳之间的平均距离。</span></li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 280 170" width="100%" style="max-width:340px;display:block;margin:auto">
+      <ellipse cx="140" cy="85" rx="120" ry="70" fill="none" stroke="#d97a2b" stroke-width="2"/>
+      <line x1="10" y1="85" x2="270" y2="85" stroke="#2f6fde"/><line x1="140" y1="10" x2="140" y2="160" stroke="#2f6fde"/>
+      <circle cx="42.5" cy="85" r="12" fill="#f5b72e"/><circle cx="225" cy="130" r="7" fill="#3a8f8f"/>
+      <text x="36" y="112" font-size="11">Sun (focus)</text><text x="220" y="152" font-size="11">Planet</text>
+      <text x="215" y="80" font-size="10" fill="#2f6fde">major axis</text><text x="144" y="20" font-size="10" fill="#2f6fde">minor axis</text>
+    </svg>
+  </div>
+
+  <h3><span class="en">Second Law — Law of Areas</span><span class="zh">第二定律 — 面积定律</span></h3>
+  <div class="grid g2">
+    <div>
+      <div class="box note" style="margin-top:0"><p class="en"><b>The line joining a planet to the Sun sweeps out equal areas in equal times.</b></p><p class="zh"><b>行星与太阳的连线在相同时间内扫过相同的面积。</b></p></div>
+      <p class="en" style="font-size:15px">Near the Sun the line is short, so to cover the same area the planet must travel a longer arc → it moves <b>faster near the Sun</b> and <b>slower far from the Sun</b>.</p>
+      <p class="zh" style="font-size:15px">靠近太阳时连线短，要扫过相同面积就要走更长的弧 → 行星<b>近太阳时较快</b>，<b>远太阳时较慢</b>。</p>
+    </div>
+    <svg viewBox="0 0 280 170" width="100%" style="max-width:340px;display:block;margin:auto">
+      <ellipse cx="140" cy="85" rx="120" ry="70" fill="none" stroke="#c8327a" stroke-dasharray="5 4"/>
+      <path d="M42.5 85 L36.1 50 A120 70 0 0 0 36.1 120 Z" fill="#8fd0f0" opacity=".8"/>
+      <path d="M42.5 85 L258.8 75.3 A120 70 0 0 1 258.8 94.7 Z" fill="#8fd0f0" opacity=".8"/>
+      <circle cx="42.5" cy="85" r="9" fill="#f5b72e"/>
+      <text x="14" y="42" font-size="12" font-weight="700">B</text><text x="14" y="138" font-size="12" font-weight="700">A</text>
+      <text x="258" y="66" font-size="12" font-weight="700">C</text><text x="258" y="112" font-size="12" font-weight="700">D</text>
+      <text x="60" y="160" font-size="11">A→B fast 快</text><text x="170" y="160" font-size="11">C→D slow 慢</text>
+    </svg>
+  </div>
+
+  <h3><span class="en">Third Law — Law of Periods</span><span class="zh">第三定律 — 周期定律</span></h3>
+  <div class="box note"><p class="en"><b>The square of a planet's orbital period is directly proportional to the cube of its orbit radius.</b></p><p class="zh"><b>行星公转周期的平方与其轨道半径的立方成正比。</b></p>
+    <div class="formula" style="font-size:24px">T² ∝ r³ &nbsp;&nbsp;&nbsp; <span class="frac"><span>T₁²</span><span>T₂²</span></span> = <span class="frac"><span>r₁³</span><span>r₂³</span></span> &nbsp;&nbsp;&nbsp; T² = <span class="frac"><span>4π²</span><span>GM</span></span> r³</div></div>
+  <p class="en">The farther a planet is from the Sun, the longer it takes to go round once.</p>
+  <p class="zh">行星离太阳越远，绕一圈所需的时间越长。</p>
+  <div class="ex"><div class="q"><span class="en">Example: Earth: r = 1.50 × 10¹¹ m, T = 1 year. Mars: r = 2.28 × 10¹¹ m. Find Mars's period.</span><span class="zh">例题：地球 r = 1.50 × 10¹¹ m，T = 1 年。火星 r = 2.28 × 10¹¹ m。求火星的周期。</span></div>
+    <p><i>T</i>₂² / 1² = (2.28)³ / (1.50)³ <span class="en">(the 10¹¹ cancels)</span><span class="zh">（10¹¹ 可约掉）</span><br>
+    <i>T</i>₂² = 3.51 → <i>T</i>₂ = <b>1.87 years</b></p>
+    <p class="en" style="font-size:15px">Tip: with the ratio form, any units work as long as both planets use the <b>same</b> units.</p>
+    <p class="zh" style="font-size:15px">提示：用比例式时，只要两个行星用<b>相同</b>单位，什么单位都可以。</p></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">6</span> Man-made Satellites <span class="zh nodot">人造卫星</span></h2>
+  <div class="grid g2">
+    <div>
+      <p class="en">Centripetal force = gravitational force:</p>
+      <p class="zh">向心力 = 万有引力：</p>
+      <div class="formula"><span class="frac"><span>mv²</span><span>r</span></span> = <span class="frac"><span>GMm</span><span>r²</span></span> &nbsp;⟹&nbsp; <b>v = √(GM / r)</b></div>
+      <div class="formula" style="font-size:18px">r = R + h</div>
+      <p class="en" style="font-size:15px"><i>R</i> = Earth's radius, <i>h</i> = height above the surface. The speed depends <b>only on the orbit radius</b>, not on the satellite's mass. Lower orbit → faster.</p>
+      <p class="zh" style="font-size:15px"><i>R</i> = 地球半径，<i>h</i> = 离地高度。速度<b>只取决于轨道半径</b>，与卫星质量无关。轨道越低 → 越快。</p>
+    </div>
+    <div class="ex" style="margin-top:0"><div class="q"><span class="en">Example: the ISS orbits 400 km above Earth. Find its speed.</span><span class="zh">例题：国际空间站在离地 400 km 的轨道上运行，求它的速度。</span></div>
+      <p><i>r</i> = 6.37 × 10⁶ + 4.0 × 10⁵ = 6.77 × 10⁶ m <span class="en">(km → m!)</span><span class="zh">（km 换成 m！）</span><br>
+      <i>v</i> = √(6.67 × 10⁻¹¹ × 5.97 × 10²⁴ ÷ 6.77 × 10⁶) = <b>7 670 m s⁻¹</b> (≈ 27 600 km/h)</p></div>
+  </div>
+
+  <h3><span class="en">Geostationary vs non-geostationary</span><span class="zh">同步卫星与非同步卫星</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Geostationary 地球同步卫星</th><th>Non-geostationary 非同步卫星</th></tr>
+    <tr><td><b>Orbit</b> 轨道</td><td><span class="en">Special orbit above the equator, about <b>35 800 km</b> high</span><span class="zh">赤道上空的特定轨道，约 <b>35 800 km</b> 高</span></td><td><span class="en">Lower or higher than that</span><span class="zh">比它低或高</span></td></tr>
+    <tr><td><b>Direction</b> 方向</td><td><span class="en">Same as Earth's rotation (west → east)</span><span class="zh">与地球自转方向相同（西 → 东）</span></td><td><span class="en">Any direction</span><span class="zh">不一定相同</span></td></tr>
+    <tr><td><b>Period</b> 周期</td><td><b>24 hours</b></td><td><span class="en">Shorter or longer than 24 h</span><span class="zh">短于或长于 24 小时</span></td></tr>
+    <tr><td><b>Position</b> 位置</td><td><span class="en">Always above the <b>same spot</b> on Earth</span><span class="zh">永远在地面<b>同一点</b>上空</span></td><td><span class="en">Above different spots at different times</span><span class="zh">不同时间在不同地点上空</span></td></tr>
+    <tr><td><b>Uses</b> 用途</td><td><span class="en">Communication, TV broadcasting</span><span class="zh">通讯、电视广播</span></td><td><span class="en">Earth imaging, GPS, weather</span><span class="zh">地球摄影、GPS、天气预报</span></td></tr>
+    <tr><td><b>Examples</b> 例子</td><td>MEASAT</td><td>TiungSAT, RazakSAT, ISS, Pipit</td></tr>
+  </table></div>
+
+  <h3><span class="en">🛰️ Orbit calculator</span><span class="zh">🛰️ 轨道计算器</span></h3>
+  <p class="en" style="font-size:15px">Type a height above Earth (km), or tap an example. It uses v = √(GM/r), T = 2πr/v and g = GM/r².</p>
+  <p class="zh" style="font-size:15px">输入离地高度（km），或点选例子。使用 v = √(GM/r)、T = 2πr/v 和 g = GM/r²。</p>
+  <div class="tool">
+    <label>h (km) <input id="oh" type="number" value="400" step="any"></label>
+    <button class="ob" data-h="400">ISS</button><button class="ob" data-h="20200">GPS</button><button class="ob" data-h="35786">Geostationary 同步</button><button class="ob" data-h="378000">Moon 月球</button>
+  </div>
+  <div id="oout" class="result" style="font-size:16px"></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">7</span> Escape Velocity <span class="zh nodot">逃逸速度</span></h2>
+  <div class="box def"><div class="lbl">Definition · 定义</div>
+    <p class="en">The <b>minimum speed</b> an object on Earth's surface needs to overcome the gravitational force and <b>escape to outer space</b>.</p>
+    <p class="zh">地面上的物体要克服引力、<b>逃到外太空</b>所需的<b>最低速度</b>。</p>
+  </div>
+  <div class="grid g2">
+    <div>
+      <p class="en">The kinetic energy given must cancel the (negative) gravitational potential energy:</p>
+      <p class="zh">给物体的动能必须抵消（负的）引力势能：</p>
+      <div class="formula" style="font-size:18px">½mv² + (−<span class="frac"><span>GMm</span><span>r</span></span>) = 0</div>
+      <div class="formula" style="font-size:26px">v = √<span style="border-top:2px solid currentColor;padding:0 4px"><span class="frac"><span>2GM</span><span>r</span></span></span></div>
+      <p class="en" style="text-align:center">Earth: <b>v ≈ 11 200 m s⁻¹</b> (≈ 40 300 km/h)</p>
+      <p class="zh" style="text-align:center">地球：<b>v ≈ 11 200 m s⁻¹</b>（约 40 300 km/h）</p>
+    </div>
+    <div>
+      <ul>
+        <li><span class="en">Depends on the planet's mass <i>M</i> and the distance <i>r</i> from its centre.</span><span class="zh">取决于行星质量 <i>M</i> 和离行星中心的距离 <i>r</i>。</span></li>
+        <li><span class="en"><b>Does NOT depend on the mass of the object</b> — a pebble and a rocket need the same escape speed.</span><span class="zh"><b>与物体本身的质量无关</b> — 小石子和火箭需要相同的逃逸速度。</span></li>
+        <li><span class="en">Escape velocity = √2 × orbital speed at the same height (11.2 ≈ 1.41 × 7.9 km/s).</span><span class="zh">逃逸速度 = √2 × 同高度的轨道速度（11.2 ≈ 1.41 × 7.9 km/s）。</span></li>
+      </ul>
+    </div>
+  </div>
+  <h3><span class="en">Why it matters</span><span class="zh">逃逸速度的意义</span></h3>
+  <div class="grid g3">
+    <div class="card"><h4>🌍 <span class="en">Keeps our atmosphere</span><span class="zh">保留大气层</span></h4><p class="en" style="font-size:15px">Air molecules move fast, but not faster than 11.2 km/s, so they can't escape. (The Moon has low escape velocity, so it has no air.)</p><p class="zh" style="font-size:15px">空气分子虽然很快，但没超过 11.2 km/s，所以逃不掉。（月球逃逸速度低，所以没有大气。）</p></div>
+    <div class="card"><h4>✈️ <span class="en">Planes stay in the sky</span><span class="zh">飞机不会飞走</span></h4><p class="en" style="font-size:15px">Aircraft and fighter jets fly far below escape velocity, so they can fly high without escaping into space.</p><p class="zh" style="font-size:15px">飞机和战斗机的速度远低于逃逸速度，所以能飞得很高也不会飞到太空。</p></div>
+    <div class="card"><h4>🚀 <span class="en">Rockets need lots of fuel</span><span class="zh">火箭需要大量燃料</span></h4><p class="en" style="font-size:15px">To reach escape velocity, rockets burn huge amounts of fuel to produce a large thrust.</p><p class="zh" style="font-size:15px">为了达到逃逸速度，火箭要燃烧大量燃料，产生巨大的推力。</p></div>
+  </div>
+</section>
+
+<!-- ============ Book notes ============ -->
+<section>
+  <h2>📘 <span class="en">Notes for parents (book errors)</span><span class="zh nodot">给家长的提醒（参考书小错误）</span></h2>
+  <ul>
+    <li><span class="en">p.50: escape velocity is printed as √(2GM/<b>r²</b>). The correct formula is <b>√(2GM/r)</b>, which also follows from the book's own energy equation on the same page.</span><span class="zh">第50页：逃逸速度印成 √(2GM/<b>r²</b>)，正确是 <b>√(2GM/r)</b>，这也可以从同页的能量方程推出。</span></li>
+    <li><span class="en">p.42: "tensity of string" should be <b>tension</b> in the string.</span><span class="zh">第42页："tensity of string" 应为绳子的<b>张力 (tension)</b>。</span></li>
+    <li><span class="en">p.43: "sufficiently high linear speed (centripetal acceleration)" — speed and centripetal acceleration are different things; the object needs a high enough <b>speed</b>.</span><span class="zh">第43页："sufficiently high linear speed (centripetal acceleration)" — 速度和向心加速度是不同的量，这里需要的是足够高的<b>速度</b>。</span></li>
+    <li><span class="en">p.48 "Satellit" and p.50 "atau" (Malay for "or") are typos.</span><span class="zh">第48页 "Satellit"、第50页 "atau"（马来文"或"）是排版错误。</span></li>
+  </ul>
+</section>
+
+<!-- ============ Mistakes ============ -->
+<section id="mist">
+  <h2>⚠ Common Mistakes <span class="zh nodot">常见错误</span></h2>
+  <ul>
+    <li><span class="en">Forgetting to <b>square</b> the distance in F = Gm₁m₂/r².</span><span class="zh">在 F = Gm₁m₂/r² 中忘记把距离<b>平方</b>。</span></li>
+    <li><span class="en">Using the height <i>h</i> instead of <b>r = R + h</b> (distance from the <b>centre</b>).</span><span class="zh">用高度 <i>h</i> 代替 <b>r = R + h</b>（到<b>中心</b>的距离）。</span></li>
+    <li><span class="en">Not converting km → m, or days/hours → seconds.</span><span class="zh">没把 km 换成 m，或没把天/小时换成秒。</span></li>
+    <li><span class="en">Mixing up <i>g</i> (9.81, changes) and <i>G</i> (6.67 × 10⁻¹¹, constant).</span><span class="zh">搞混 <i>g</i>（9.81，会变）和 <i>G</i>（6.67 × 10⁻¹¹，不变）。</span></li>
+    <li><span class="en">Saying centripetal force points outward. It always points <b>inward</b> to the centre.</span><span class="zh">说向心力向外。向心力永远<b>指向圆心</b>。</span></li>
+    <li><span class="en">Thinking satellites need an engine to stay up. Gravity provides the centripetal force; they keep moving by inertia.</span><span class="zh">以为卫星需要引擎才能留在天上。是引力提供向心力，卫星靠惯性继续运动。</span></li>
+    <li><span class="en">Thinking a heavier satellite needs a different speed. Orbit speed and escape velocity don't depend on its mass.</span><span class="zh">以为较重的卫星需要不同速度。轨道速度和逃逸速度都与卫星质量无关。</span></li>
+  </ul>
+</section>
+
+<!-- ============ Quiz ============ -->
+<section id="quiz">
+  <h2>✎ Quick Quiz <span class="zh nodot">小测验</span></h2>
+  <p class="en" style="color:var(--muted)">Think of your answer first, then tap to check.</p>
+  <p class="zh" style="color:var(--muted)">先想好答案，再点开核对。</p>
+  <details><summary>1. <span class="en">State Newton's Universal Law of Gravitation.</span><span class="zh">写出牛顿万有引力定律。</span></summary>
+    <div class="a"><span class="en">The gravitational force between two bodies is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centres.</span><span class="zh">两物体之间的引力与它们质量的乘积成正比，与它们中心之间距离的平方成反比。</span></div></details>
+  <details><summary>2. <span class="en">The distance between two bodies is tripled. What happens to the force?</span><span class="zh">两物体的距离变成三倍，引力怎样变化？</span></summary>
+    <div class="a"><span class="en">It becomes ⅑ of the original (1/3²).</span><span class="zh">变成原来的 ⅑（1/3²）。</span></div></details>
+  <details><summary>3. <span class="en">Both masses are doubled and the distance is doubled. New force?</span><span class="zh">两个质量都加倍，距离也加倍，新的引力是多少？</span></summary>
+    <div class="a">(2 × 2) ÷ 2² = <b>1 × F</b> <span class="en">(unchanged)</span><span class="zh">（不变）</span></div></details>
+  <details><summary>4. <span class="en">Find <i>g</i> at a height equal to Earth's radius (r = 2R).</span><span class="zh">求离地面高度等于地球半径处（r = 2R）的 <i>g</i>。</span></summary>
+    <div class="a"><i>g</i> = 9.81 ÷ 2² = <b>2.45 m s⁻²</b></div></details>
+  <details><summary>5. <span class="en">An object moves in a circle at constant speed. Why is it accelerating?</span><span class="zh">物体以不变的速率做圆周运动，为什么说它在加速？</span></summary>
+    <div class="a"><span class="en">Its direction keeps changing, so its velocity (a vector) changes → it has acceleration towards the centre.</span><span class="zh">它的方向一直在变，所以速度（矢量）在变 → 有指向圆心的加速度。</span></div></details>
+  <details><summary>6. <span class="en">A 1 000 kg car goes round a bend of radius 50 m at 10 m s⁻¹. Find the centripetal force. What provides it?</span><span class="zh">1 000 kg 汽车以 10 m s⁻¹ 通过半径 50 m 的弯道，求向心力。由什么提供？</span></summary>
+    <div class="a"><i>F</i> = 1000 × 10² ÷ 50 = <b>2 000 N</b>; <span class="en">provided by friction between tyres and road.</span><span class="zh">由轮胎与路面的摩擦力提供。</span></div></details>
+  <details><summary>7. <span class="en">State Kepler's Second Law. Where does a planet move fastest?</span><span class="zh">写出开普勒第二定律。行星在哪里运动最快？</span></summary>
+    <div class="a"><span class="en">The line joining a planet and the Sun sweeps equal areas in equal times. It moves fastest when it is closest to the Sun.</span><span class="zh">行星与太阳的连线在相同时间内扫过相同面积。离太阳最近时运动最快。</span></div></details>
+  <details><summary>8. <span class="en">Planet X is 4 times as far from the Sun as Earth. How many Earth-years is its period?</span><span class="zh">行星 X 离太阳的距离是地球的 4 倍，它的周期是多少地球年？</span></summary>
+    <div class="a"><i>T</i>² = 4³ = 64 → <i>T</i> = <b>8 years</b></div></details>
+  <details><summary>9. <span class="en">Give three differences between geostationary and non-geostationary satellites.</span><span class="zh">写出同步卫星与非同步卫星的三个不同点。</span></summary>
+    <div class="a"><span class="en">Geostationary: period 24 h, stays above the same spot, moves in the same direction as Earth's rotation (at ~35 800 km). Non-geostationary: period not 24 h, moves over different spots, direction can differ.</span><span class="zh">同步卫星：周期 24 小时，永远在同一点上空，方向与地球自转相同（约 35 800 km）。非同步卫星：周期不是 24 小时，经过不同地点上空，方向可以不同。</span></div></details>
+  <details><summary>10. <span class="en">Why does satellite mass not appear in v = √(GM/r)?</span><span class="zh">为什么 v = √(GM/r) 中没有卫星的质量？</span></summary>
+    <div class="a"><span class="en">The satellite's mass <i>m</i> is on both sides of mv²/r = GMm/r², so it cancels.</span><span class="zh">卫星质量 <i>m</i> 在 mv²/r = GMm/r² 的两边都有，所以约掉了。</span></div></details>
+  <details><summary>11. <span class="en">Calculate Earth's escape velocity (M = 5.97 × 10²⁴ kg, R = 6.37 × 10⁶ m).</span><span class="zh">计算地球的逃逸速度（M = 5.97 × 10²⁴ kg，R = 6.37 × 10⁶ m）。</span></summary>
+    <div class="a"><i>v</i> = √(2 × 6.67 × 10⁻¹¹ × 5.97 × 10²⁴ ÷ 6.37 × 10⁶) = <b>1.12 × 10⁴ m s⁻¹</b></div></details>
+  <details><summary>12. <span class="en">Why does the Moon have no atmosphere?</span><span class="zh">为什么月球没有大气层？</span></summary>
+    <div class="a"><span class="en">Its escape velocity is low (about 2.4 km/s), so gas molecules can reach it and escape into space.</span><span class="zh">月球的逃逸速度很低（约 2.4 km/s），气体分子能达到这个速度而逃到太空。</span></div></details>
+</section>
+
+<!-- ============ Summary ============ -->
+<section id="sum">
+  <h2>★ One-page Summary <span class="zh nodot">重点总结</span></h2>
+  <ul class="summary">
+    <li><b>Newton's law 万有引力定律</b>: F = Gm₁m₂/r², G = 6.67 × 10⁻¹¹ N m² kg⁻² — <span class="en">mass ×2 → F ×2; distance ×2 → F ÷4</span><span class="zh">质量 ×2 → F ×2；距离 ×2 → F ÷4</span></li>
+    <li><b>g</b> = GM/R² ≈ 9.81 m s⁻²; <span class="en">at height h: g = GM/(R + h)²; inside Earth g ∝ r, outside g ∝ 1/r²</span><span class="zh">高度 h 处：g = GM/(R + h)²；地内 g ∝ r，地外 g ∝ 1/r²</span></li>
+    <li><b>Centripetal force 向心力</b>: F = mv²/r, a = v²/r — <span class="en">always towards the centre</span><span class="zh">永远指向圆心</span></li>
+    <li><b>Mass of Earth/Sun 地球/太阳质量</b>: M = 4π²r³/(GT²)</li>
+    <li><b>Kepler 1</b>: <span class="en">elliptical orbits, Sun at a focus</span><span class="zh">椭圆轨道，太阳在焦点</span> · <b>Kepler 2</b>: <span class="en">equal areas in equal times</span><span class="zh">相同时间扫过相同面积</span> · <b>Kepler 3</b>: T² ∝ r³</li>
+    <li><b>Satellite speed 卫星速度</b>: v = √(GM/r), r = R + h</li>
+    <li><b>Geostationary 同步卫星</b>: T = 24 h, ~35 800 km, <span class="en">same spot, same direction as Earth</span><span class="zh">同一点上空，与地球自转同向</span></li>
+    <li><b>Escape velocity 逃逸速度</b>: v = √(2GM/r) ≈ 11.2 km s⁻¹ — <span class="en">independent of the object's mass</span><span class="zh">与物体质量无关</span></li>
+  </ul>
+</section>
+
+<footer>Form 4 Physics (KSSM) · Chapter 3 Gravitation · <span class="en">study notes</span><span class="zh">学习笔记</span></footer>
+</main>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.langbtns button');
+  function set(l){document.body.className='lang-'+l;btns.forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    try{localStorage.setItem('f4phy-lang',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+  try{var s=localStorage.getItem('f4phy-lang');if(s)set(s)}catch(e){}
+})();
+// g vs r curve outside Earth
+(function(){
+  var R=60,x0=40,y0=180,gs=130,d='';
+  for(var r=1;r<=4.05;r+=0.05){var x=x0+r*R,y=y0-gs/(r*r);d+=(d?' L':'M')+x+' '+y}
+  document.getElementById('gc').setAttribute('d',d);
+})();
+// orbit calculator
+(function(){
+  var GM=6.67e-11*5.97e24,R=6.37e6,inp=document.getElementById('oh'),out=document.getElementById('oout');
+  function f(x,n){return x.toLocaleString('en-US',{maximumFractionDigits:n})}
+  function run(){
+    var h=parseFloat(inp.value);if(isNaN(h)||h<0){out.textContent='';return}
+    var r=R+h*1000,v=Math.sqrt(GM/r),T=2*Math.PI*r/v,g=GM/(r*r),ve=Math.sqrt(2*GM/r);
+    var Ttxt=T<86400*2?f(T/3600,2)+' h':f(T/86400,1)+' days 天';
+    out.innerHTML='r = R + h = '+(r/1e6).toFixed(2)+' × 10⁶ m<br>speed 速度 v = <b>'+f(v,0)+' m s⁻¹</b> ('+f(v*3.6,0)+' km/h)<br>period 周期 T = <b>'+Ttxt+'</b><br>g there 该处 g = <b>'+g.toFixed(2)+' m s⁻²</b><br>escape velocity 逃逸速度 = '+f(ve,0)+' m s⁻¹';
+  }
+  inp.addEventListener('input',run);
+  document.querySelectorAll('.ob').forEach(function(b){b.style.cssText='font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid #c5cce0;background:#fff;cursor:pointer';b.onclick=function(){inp.value=b.dataset.h;run()}});
+  run();
+})();
+</script>
+
+</body>
+</html>
