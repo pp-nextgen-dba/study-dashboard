@@ -1,4 +1,4 @@
-const CACHE = "study-dashboard-v87";
+const CACHE = "study-dashboard-v88";
 
 const STATIC_ASSETS = [
     "index.html",
@@ -68,6 +68,7 @@ const STATIC_ASSETS = [
     "physics/t4-ch2-force_motion-note1.html",
     "physics/t4-ch2-force-and-motion-note2.html",
     "physics/t4-ch3-gravitation.html",
+    "physics/t4-ch4-heat.html",
     "chemistry/t4_chapter1.html",
     "biology/biology_chapter8.html",
     "biology/Form4_Biology_Chapter1_Bilingual.html",

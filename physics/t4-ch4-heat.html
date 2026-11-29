@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form 4 Physics · Chapter 4 Heat 热</title>
+<style>
+:root{
+  --ink:#1d2433; --muted:#5b6478; --bg:#f6f7fb; --card:#fff; --line:#e3e6ef;
+  --blue:#2f6fde; --blue-bg:#e9f0fd; --green:#1f9d63; --green-bg:#e6f6ee;
+  --red:#d94141; --red-bg:#fdeceb; --amber:#c98a06; --amber-bg:#fff5dc;
+  --purple:#7a4bd1; --purple-bg:#f1ebfc; --pink:#c8327a; --pink-bg:#fce9f2;
+  --zh:#8a3b12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+/* language modes */
+body.lang-en .zh{display:none!important}
+body.lang-zh .en{display:none!important}
+body.lang-both .zh{color:var(--zh)}
+body.lang-both p.zh,body.lang-both li .zh.block,body.lang-both div.zh{margin-top:2px}
+body.lang-both span.zh::before{content:" · "}
+body.lang-both span.zh.nodot::before{content:""}
+.term{font-weight:700}
+.term .t-zh{color:var(--zh);font-weight:600;margin-left:4px}
+body.lang-en .term .t-zh{display:inline} /* key terms always show both */
+
+header.top{position:sticky;top:0;z-index:10;background:#1d2b55;color:#fff;
+  padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top .title{font-weight:700;font-size:16px;flex:1;min-width:180px}
+header.top a{color:#cfe0ff;text-decoration:none;font-size:14px}
+.langbtns{display:flex;background:#2b3d72;border-radius:999px;padding:3px}
+.langbtns button{border:0;background:transparent;color:#cfd8f0;padding:6px 12px;border-radius:999px;
+  font-size:14px;cursor:pointer;font-family:inherit}
+.langbtns button.on{background:#fff;color:#1d2b55;font-weight:700}
+
+nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;margin:2px 4px;padding:5px 11px;border-radius:999px;background:var(--blue-bg);
+  color:var(--blue);text-decoration:none;font-size:14px;font-weight:600}
+
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.hero{background:linear-gradient(135deg,#2f6fde,#7a4bd1);color:#fff;border-radius:18px;padding:22px 22px 18px;margin-bottom:22px}
+.hero h1{margin:0 0 4px;font-size:28px}
+.hero .sub{opacity:.92}
+.hero .zh{color:#ffe7b8!important}
+
+section{background:var(--card);border-radius:16px;padding:20px 20px 16px;margin:0 0 22px;
+  box-shadow:0 1px 3px rgba(20,30,60,.06);border:1px solid var(--line);scroll-margin-top:110px}
+h2{margin:0 0 12px;font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .num{background:var(--blue);color:#fff;border-radius:10px;padding:2px 10px;font-size:16px}
+h3{margin:18px 0 8px;font-size:18px}
+p{margin:6px 0}
+ul{margin:6px 0;padding-left:22px}
+li{margin:4px 0}
+
+.box{border-radius:12px;padding:12px 14px;margin:12px 0;border-left:5px solid}
+.box.def{background:var(--blue-bg);border-color:var(--blue)}
+.box.tip{background:var(--green-bg);border-color:var(--green)}
+.box.warn{background:var(--red-bg);border-color:var(--red)}
+.box.note{background:var(--amber-bg);border-color:var(--amber)}
+.box .lbl{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.box.def .lbl{color:var(--blue)} .box.tip .lbl{color:var(--green)} .box.warn .lbl{color:var(--red)} .box.note .lbl{color:var(--amber)}
+
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:middle}
+th{background:#f0f3fa}
+.tablewrap{overflow-x:auto}
+.c{text-align:center}
+.mono{font-family:Consolas,"Courier New",monospace}
+
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fcfdff}
+.card svg{max-width:240px;display:block;margin:0 auto}
+.card h4{margin:0 0 6px;font-size:16px}
+
+.bq{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;background:#fcfdff;border:1px solid var(--line)}
+.bq .ico{font-size:28px;width:40px;text-align:center}
+.bq .u{font-size:14px;color:var(--muted)}
+
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;margin:3px;font-weight:600;font-size:15px}
+.chip.s{background:var(--green-bg);color:var(--green)}
+.chip.v{background:var(--purple-bg);color:var(--purple)}
+
+.formula{font-size:20px;text-align:center;margin:10px 0;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:8px 10px 8px 52px;margin:8px 0;background:#fcfdff;border:1px solid var(--line);border-radius:12px}
+.steps>li::before{content:counter(s);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;
+  background:var(--purple);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+.ex{background:#fbfbfe;border:1px dashed #b8c2dc;border-radius:12px;padding:12px 14px;margin:12px 0}
+.ex .q{font-weight:700}
+.ex .ans{margin-top:6px}
+
+details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fcfdff}
+details summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▶";display:inline-block;margin-right:8px;color:var(--blue);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+details .a{padding:0 14px 12px 34px;border-top:1px dashed var(--line);padding-top:10px}
+.qa-ok{color:var(--green);font-weight:800}
+
+.svgcap{text-align:center;font-weight:700;margin-top:4px}
+svg text{font-family:inherit}
+.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tool input,.tool select{font-size:16px;padding:6px 8px;border:1px solid #c5cce0;border-radius:8px;font-family:inherit}
+.tool input{width:120px}
+.result{font-size:18px;font-weight:700;color:var(--blue);margin-top:6px}
+
+.summary li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:20px}
+@media print{header.top,nav.toc,.tool{display:none} section{break-inside:avoid;box-shadow:none} details{border:none} details .a{display:block}}
+@media (max-width:520px){body{font-size:16px} .hero h1{font-size:23px} section{padding:16px 14px}}
+</style>
+</head>
+<body class="lang-both">
+
+<header class="top">
+  <a href="../index.html">⌂ <span class="en">Home</span><span class="zh nodot">主页</span></a>
+  <div class="title">F4 Physics · Ch 4 Heat <span style="color:#ffd58a">热</span></div>
+  <div class="langbtns" role="group" aria-label="Language">
+    <button data-l="en">EN</button><button data-l="zh">中文</button><button data-l="both" class="on">EN + 中文</button>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1">1 Thermal equilibrium 热平衡</a>
+  <a href="#s2">2 Thermometer 温度计</a>
+  <a href="#s3">3 Specific heat capacity 比热容</a>
+  <a href="#s4">4 Latent heat 比潜热</a>
+  <a href="#s5">5 Gas laws 气体定律</a>
+  <a href="#mist">⚠ Mistakes 常见错误</a>
+  <a href="#quiz">✎ Quiz 小测</a>
+  <a href="#sum">★ Summary 总结</a>
+</nav>
+
+<main>
+<div class="hero">
+  <h1>Chapter 4 · Heat <span class="zh nodot" style="margin-left:6px">第4章 · 热</span></h1>
+  <div class="sub">
+    <span class="en">Why hot things cool down, why the sea warms up slowly, why ice keeps fish fresh, and how gases change when we squeeze or heat them.</span>
+    <div class="zh">为什么热的东西会变冷、为什么海水升温慢、为什么冰块能保鲜鱼，以及气体被压缩或加热时会怎样变化。</div>
+  </div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">1</span> Thermal Equilibrium <span class="zh nodot">热平衡</span></h2>
+  <h3><span class="en">Temperature vs heat</span><span class="zh">温度与热</span></h3>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Temperature 温度</th><th>Heat 热</th></tr>
+    <tr><td><b>Meaning</b> 意思</td><td><span class="en">Degree of hotness of an object</span><span class="zh">物体的冷热程度</span></td><td><span class="en">A form of <b>energy</b> that flows from hot to cold</span><span class="zh">从热流向冷的一种<b>能量</b></span></td></tr>
+    <tr><td><b>Quantity</b> 物理量</td><td><span class="en">Base quantity</span><span class="zh">基本量</span></td><td><span class="en">Derived quantity</span><span class="zh">导出量</span></td></tr>
+    <tr><td><b>Unit</b> 单位</td><td>kelvin (K) / °C</td><td>joule (J)</td></tr>
+  </table></div>
+  <div class="box tip"><div class="lbl">Easy picture · 简单比喻</div>
+    <p class="en">A cup of boiling water and a bathtub of warm water: the cup has the higher <b>temperature</b>, but the bathtub holds much more <b>heat</b> energy because it has far more water.</p>
+    <p class="zh">一杯开水和一缸温水：杯子的<b>温度</b>较高，但浴缸里的水多得多，所以储存的<b>热</b>能更多。</p>
+  </div>
+
+  <div class="grid g2">
+    <div>
+      <svg viewBox="0 0 300 130" width="100%" style="max-width:360px;display:block;margin:auto">
+        <rect x="10" y="20" width="135" height="90" fill="#fde3d9" stroke="#d94141"/><rect x="155" y="20" width="135" height="90" fill="#dce8fb" stroke="#2f6fde"/>
+        <text x="55" y="14" font-size="12" font-weight="700" fill="#d94141">P hot 热</text><text x="195" y="14" font-size="12" font-weight="700" fill="#2f6fde">Q cold 冷</text>
+        <path d="M95 50 H210" stroke="#e8a317" stroke-width="10"/><path d="M210 40 l18 10 -18 10z" fill="#e8a317"/>
+        <path d="M205 85 H125" stroke="#1f9d63" stroke-width="5"/><path d="M125 79 l-12 6 12 6z" fill="#1f9d63"/>
+        <text x="110" y="122" font-size="11">big flow → · small flow ←</text>
+      </svg>
+      <p class="svgcap" style="font-size:14px"><span class="en">Not yet in equilibrium</span><span class="zh">未达热平衡</span></p>
+      <p class="en" style="font-size:15px">Energy flows both ways, but much faster from hot to cold → <b>net heat flow</b> from P to Q.</p>
+      <p class="zh" style="font-size:15px">能量双向流动，但从热到冷快得多 → <b>净热量</b>从 P 流向 Q。</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 300 130" width="100%" style="max-width:360px;display:block;margin:auto">
+        <rect x="10" y="20" width="135" height="90" fill="#fdeedd" stroke="#e8a317"/><rect x="155" y="20" width="135" height="90" fill="#fdeedd" stroke="#e8a317"/>
+        <text x="65" y="14" font-size="12" font-weight="700">P</text><text x="220" y="14" font-size="12" font-weight="700">Q</text>
+        <path d="M100 50 H200" stroke="#c8327a" stroke-width="6"/><path d="M200 43 l14 7 -14 7z" fill="#c8327a"/>
+        <path d="M200 85 H100" stroke="#c8327a" stroke-width="6"/><path d="M100 78 l-14 7 14 7z" fill="#c8327a"/>
+        <text x="96" y="122" font-size="11">equal flow both ways</text>
+      </svg>
+      <p class="svgcap" style="font-size:14px"><span class="en">Thermal equilibrium</span><span class="zh">热平衡</span></p>
+      <p class="en" style="font-size:15px">Same temperature, energy flows equally both ways → <b>net heat flow = 0</b>.</p>
+      <p class="zh" style="font-size:15px">温度相同，双向能量相等 → <b>净热流 = 0</b>。</p>
+    </div>
+  </div>
+  <div class="box def"><div class="lbl">Definition · 定义</div>
+    <p class="en"><b>Thermal equilibrium</b> is reached when two objects in thermal contact have the <b>same temperature</b> and there is <b>no net heat flow</b> between them.</p>
+    <p class="zh">两个热接触的物体达到<b>相同温度</b>、彼此之间<b>没有净热流</b>时，就达到了<b>热平衡</b>。</p>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h4>🌡️ <span class="en">Clinical thermometer</span><span class="zh">体温计</span></h4><p class="en" style="font-size:15px">Heat flows from the patient's tongue into the thermometer bulb until they reach equilibrium. Then the thermometer's temperature = body temperature, so we can read it.</p><p class="zh" style="font-size:15px">热从病人舌头流入温度计的玻璃泡，直到达到热平衡。这时温度计的温度 = 体温，就可以读数了。</p></div>
+    <div class="card"><h4>🧊 <span class="en">Refrigerator</span><span class="zh">冰箱</span></h4><p class="en" style="font-size:15px">Heat flows from the food into the cold air in the fridge until the food is as cold as the fridge. Cold food stays fresh longer.</p><p class="zh" style="font-size:15px">热从食物流到冰箱里的冷空气，直到食物和冰箱一样冷。冷的食物能保鲜更久。</p></div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">2</span> Calibrating a Thermometer <span class="zh nodot">温度计的校准</span></h2>
+  <p class="en">A liquid-in-glass thermometer works because mercury (or alcohol) <b>expands when heated</b> and <b>contracts when cooled</b>. To put a scale on a blank thermometer we use two fixed points.</p>
+  <p class="zh">液体温度计的原理：水银（或酒精）<b>受热膨胀、遇冷收缩</b>。要给没有刻度的温度计标上刻度，需要两个固定点。</p>
+  <div class="grid g2">
+    <div class="card"><h4>❄️ <span class="en">Lower fixed point: ice point (0 °C)</span><span class="zh">下固定点：冰点（0 °C）</span></h4>
+      <p class="en" style="font-size:15px">Put the bulb in <b>melting ice</b>. Wait for thermal equilibrium (mercury stops moving). Mark it and measure the column length <b><i>l</i>₀</b>.</p>
+      <p class="zh" style="font-size:15px">把玻璃泡放进<b>正在熔化的冰</b>中，等达到热平衡（水银柱不再移动），做记号并量出长度 <b><i>l</i>₀</b>。</p></div>
+    <div class="card"><h4>♨️ <span class="en">Upper fixed point: steam point (100 °C)</span><span class="zh">上固定点：蒸汽点（100 °C）</span></h4>
+      <p class="en" style="font-size:15px">Hold the bulb in the <b>steam above boiling water</b> (in a distillation flask). Wait for equilibrium, mark it and measure <b><i>l</i>₁₀₀</b>.</p>
+      <p class="zh" style="font-size:15px">把玻璃泡放在<b>沸水上方的蒸汽</b>中（用蒸馏瓶），等热平衡后做记号，量出 <b><i>l</i>₁₀₀</b>。</p></div>
+  </div>
+  <div class="grid g2">
+    <svg viewBox="0 0 300 120" width="100%" style="max-width:360px;display:block;margin:auto">
+      <rect x="20" y="45" width="250" height="16" rx="8" fill="#e9f2fb" stroke="#7aa6d6"/><circle cx="20" cy="53" r="14" fill="#c0392b"/>
+      <rect x="20" y="49" width="150" height="8" fill="#c0392b"/>
+      <path d="M70 40 V66 M240 40 V66 M170 36 V70" stroke="#1d2433" stroke-dasharray="3 2"/>
+      <text x="58" y="34" font-size="11">0 °C</text><text x="225" y="34" font-size="11">100 °C</text><text x="160" y="30" font-size="11" fill="#c0392b">θ ?</text>
+      <path d="M20 85 H70" stroke="#2f6fde"/><text x="35" y="98" font-size="11" fill="#2f6fde">l₀</text>
+      <path d="M20 105 H170" stroke="#c0392b"/><text x="90" y="117" font-size="11" fill="#c0392b">l_θ</text>
+      <path d="M20 75 H240" stroke="#1f9d63"/><text x="200" y="72" font-size="11" fill="#1f9d63">l₁₀₀</text>
+    </svg>
+    <div class="box def" style="margin:0"><div class="lbl">Formula · 公式</div>
+      <div class="formula">θ = <span class="frac"><span><i>l</i><sub>θ</sub> − <i>l</i>₀</span><span><i>l</i>₁₀₀ − <i>l</i>₀</span></span> × 100 °C</div>
+      <p class="en" style="font-size:15px"><i>l</i><sub>θ</sub> = length of mercury column at the unknown temperature θ.</p>
+      <p class="zh" style="font-size:15px"><i>l</i><sub>θ</sub> = 未知温度 θ 时的水银柱长度。</p></div>
+  </div>
+  <div class="ex"><div class="q"><span class="en">Example: l₀ = 3.0 cm, l₁₀₀ = 23.0 cm. In a liquid the column is 12.0 cm. Find the temperature.</span><span class="zh">例题：l₀ = 3.0 cm，l₁₀₀ = 23.0 cm。放入某液体时水银柱长 12.0 cm，求温度。</span></div>
+    <p>θ = (12.0 − 3.0) ÷ (23.0 − 3.0) × 100 = 9 ÷ 20 × 100 = <b>45 °C</b></p></div>
+  <h3><span class="en">Why mercury?</span><span class="zh">为什么用水银？</span></h3>
+  <ul>
+    <li><span class="en">Good conductor of heat → reaches equilibrium quickly</span><span class="zh">导热性好 → 很快达到热平衡</span></li>
+    <li><span class="en">Expands uniformly → the scale is even</span><span class="zh">均匀膨胀 → 刻度均匀</span></li>
+    <li><span class="en">High boiling point (357 °C) → measures high temperatures</span><span class="zh">沸点高（357 °C）→ 可测高温</span></li>
+    <li><span class="en">Opaque and shiny → easy to see</span><span class="zh">不透明、有光泽 → 容易看见</span></li>
+    <li><span class="en">Doesn't stick to the glass</span><span class="zh">不会黏在玻璃上</span></li>
+  </ul>
+  <p class="en" style="font-size:15px;color:var(--muted)">To make it more sensitive: thinner capillary tube, thinner bulb wall. (Mercury is toxic, so many thermometers today use alcohol or are digital.)</p>
+  <p class="zh" style="font-size:15px;color:var(--muted)">提高灵敏度：毛细管更细、玻璃泡壁更薄。（水银有毒，所以现在很多温度计改用酒精或电子式。）</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">3</span> Specific Heat Capacity <span class="zh nodot">比热容</span></h2>
+  <div class="box def"><div class="lbl">Definitions · 定义</div>
+    <p class="en"><b>Heat capacity, <i>C</i></b>: heat needed to raise the temperature of an object by 1 °C. Unit J °C⁻¹. (Bigger mass → bigger heat capacity.)</p>
+    <p class="zh"><b>热容量 <i>C</i></b>：使物体温度升高 1 °C 所需的热量。单位 J °C⁻¹。（质量越大，热容量越大。）</p>
+    <p class="en"><b>Specific heat capacity, <i>c</i></b>: heat needed to raise the temperature of <b>1 kg</b> of a substance by <b>1 °C</b> (or 1 K).</p>
+    <p class="zh"><b>比热容 <i>c</i></b>：使 <b>1 kg</b> 物质温度升高 <b>1 °C</b>（或 1 K）所需的热量。</p>
+    <div class="formula" style="font-size:28px">Q = mcθ</div>
+    <p style="text-align:center;font-size:15px"><i>Q</i> = heat (J) · <i>m</i> = mass (kg) · <i>c</i> = J kg⁻¹ °C⁻¹ · θ = <span class="en">change in temperature</span><span class="zh">温度变化</span> (°C)</p>
+  </div>
+  <div class="grid g2">
+    <div class="tablewrap"><table>
+      <tr><th>Substance 物质</th><th class="c"><i>c</i> (J kg⁻¹ °C⁻¹)</th></tr>
+      <tr><td>Water 水</td><td class="c"><b>4 200</b></td></tr>
+      <tr><td>Ice 冰</td><td class="c">2 100</td></tr>
+      <tr><td>Aluminium 铝</td><td class="c">900</td></tr>
+      <tr><td>Iron 铁</td><td class="c">450–500</td></tr>
+      <tr><td>Copper 铜</td><td class="c">390</td></tr>
+      <tr><td>Sand / land 沙/陆地</td><td class="c">≈ 800</td></tr>
+    </table></div>
+    <div class="box tip" style="margin:0"><div class="lbl">What it means · 意思</div>
+      <p class="en"><b>High <i>c</i></b> (like water): heats up slowly and cools down slowly; stores a lot of heat.</p>
+      <p class="zh"><b>比热容高</b>（例如水）：升温慢、降温也慢，能储存很多热。</p>
+      <p class="en"><b>Low <i>c</i></b> (like metals): heats up and cools down quickly.</p>
+      <p class="zh"><b>比热容低</b>（例如金属）：升温快、降温也快。</p>
+      <p class="en">Water's <i>c</i> is very high — that's why it's used to cool engines.</p>
+      <p class="zh">水的比热容非常高 — 所以用来冷却引擎。</p>
+    </div>
+  </div>
+
+  <h3><span class="en">🧮 Q = mcθ calculator</span><span class="zh">🧮 Q = mcθ 计算器</span></h3>
+  <div class="tool">
+    <label>m (kg) <input id="hm" type="number" value="0.5" step="any" style="width:80px"></label>
+    <label>c <select id="hc"><option value="4200">water 水 4200</option><option value="2100">ice 冰 2100</option><option value="900">aluminium 铝 900</option><option value="500" selected>iron 铁 500</option><option value="390">copper 铜 390</option></select></label>
+    <label>θ₁ (°C) <input id="h1" type="number" value="25" step="any" style="width:70px"></label>
+    <label>θ₂ (°C) <input id="h2" type="number" value="45" step="any" style="width:70px"></label>
+  </div>
+  <div id="hout" class="result" style="font-size:16px"></div>
+
+  <h3><span class="en">Worked examples</span><span class="zh">例题</span></h3>
+  <div class="ex"><div class="q">1. <span class="en">How much heat raises 0.5 kg of iron from 25 °C to 45 °C? (c = 500 J kg⁻¹ °C⁻¹)</span><span class="zh">把 0.5 kg 的铁从 25 °C 加热到 45 °C 需要多少热？（c = 500 J kg⁻¹ °C⁻¹）</span></div>
+    <p><i>Q</i> = 0.5 × 500 × (45 − 25) = <b>5 000 J = 5 kJ</b></p></div>
+  <div class="ex"><div class="q">2. <span class="en">Electrical → heat: a 50 W heater warms a 0.5 kg aluminium block from 25 °C to 49 °C in 4 minutes. Find <i>c</i> of aluminium.</span><span class="zh">电能 → 热能：50 W 电热器在 4 分钟内把 0.5 kg 铝块从 25 °C 加热到 49 °C，求铝的比热容。</span></div>
+    <p><span class="en">Electrical energy = <b><i>Pt</i></b>. Assume no heat is lost:</span><span class="zh">电能 = <b><i>Pt</i></b>。假设没有热量散失：</span><br>
+    <i>Pt</i> = <i>mc</i>θ → 50 × 240 = 0.5 × <i>c</i> × 24 → <i>c</i> = 12 000 ÷ 12 = <b>1 000 J kg⁻¹ °C⁻¹</b></p>
+    <p class="en" style="font-size:15px">(Real value ≈ 900. The experiment gives a higher value because some heat escapes to the surroundings.)</p>
+    <p class="zh" style="font-size:15px">（实际约 900。实验值偏高，因为有些热散失到周围。）</p></div>
+  <div class="ex"><div class="q">3. <span class="en">Potential → heat: water falls 600 m. If all the potential energy becomes heat, how much does the water's temperature rise? (g = 10, c = 4 200)</span><span class="zh">势能 → 热能：水从 600 m 高落下，若全部势能变成热能，水温升高多少？（g = 10，c = 4 200）</span></div>
+    <p><i>mgh</i> = <i>mc</i>θ → <i>m</i> cancels → 10 × 600 = 4 200θ → θ = <b>1.43 °C</b></p></div>
+  <div class="ex"><div class="q">4. <span class="en">Kinetic → heat: a bullet at 400 m s⁻¹ stops in a sandbag. 30% of its kinetic energy heats the bullet (c = 180). Temperature rise?</span><span class="zh">动能 → 热能：子弹以 400 m s⁻¹ 射入沙袋停下，30% 的动能使子弹升温（c = 180）。求升温。</span></div>
+    <p>0.30 × ½<i>m</i>(400)² = <i>m</i> × 180 × θ → 24 000 = 180θ → θ = <b>133 °C</b></p></div>
+
+  <h3><span class="en">Applications</span><span class="zh">应用</span></h3>
+  <div class="grid g2">
+    <div class="card"><h4>🚗 <span class="en">Car radiator</span><span class="zh">汽车散热器</span></h4>
+      <ul style="font-size:15px">
+        <li><span class="en">A pump pushes water through narrow passages in the engine block; the water absorbs heat.</span><span class="zh">水泵把水压进引擎内的细小通道，水吸收热量。</span></li>
+        <li><span class="en">Hot water goes to the radiator; cooling fins (large surface area) and a fan release the heat to the air.</span><span class="zh">热水流到散热器，散热片（表面积大）和风扇把热散到空气中。</span></li>
+        <li><span class="en">Water is used because it has a <b>high specific heat capacity</b>, a fairly high boiling point, and is cheap and plentiful.</span><span class="zh">用水是因为<b>比热容高</b>、沸点较高、便宜又容易得到。</span></li>
+      </ul></div>
+    <div class="card"><h4>🍳 <span class="en">Cooking pots</span><span class="zh">煮食锅</span></h4>
+      <ul style="font-size:15px">
+        <li><span class="en">The pot body is metal (low <i>c</i>) → heats up quickly to cook food.</span><span class="zh">锅身用金属（比热容低）→ 很快变热来煮食物。</span></li>
+        <li><span class="en">The handle is wood or plastic (high <i>c</i>, poor conductor) → stays cool to hold.</span><span class="zh">锅柄用木或塑料（比热容高、导热差）→ 拿着不烫手。</span></li>
+      </ul></div>
+  </div>
+
+  <h3><span class="en">Sea breeze and land breeze</span><span class="zh">海风与陆风</span></h3>
+  <div class="grid g2">
+    <div class="card" style="background:#fff8e8">
+      <svg viewBox="0 0 280 140" width="100%"><rect x="0" y="105" width="130" height="35" fill="#4a90d9"/><path d="M130 140 L130 105 Q200 95 280 100 V140Z" fill="#8bc34a"/>
+        <circle cx="30" cy="25" r="14" fill="#f5b72e"/>
+        <path d="M200 90 V40 Q140 10 80 40" stroke="#e67e22" stroke-width="4" fill="none"/><path d="M80 40 Q60 70 70 95 L190 95" stroke="#7a4bd1" stroke-width="4" fill="none"/>
+        <path d="M182 89 l10 6 -10 6" stroke="#7a4bd1" stroke-width="3" fill="none"/>
+        <text x="165" y="125" font-size="11" fill="#fff" font-weight="700">warm land</text><text x="20" y="125" font-size="11" fill="#fff" font-weight="700">cool sea</text>
+        <text x="100" y="88" font-size="11" fill="#7a4bd1" font-weight="700">sea breeze →</text></svg>
+      <h4>☀️ <span class="en">Day: sea breeze</span><span class="zh">白天：海风</span></h4>
+      <p class="en" style="font-size:15px">Land has low <i>c</i> → heats up faster than the sea. Warm air over the land rises; cooler air from the sea moves in to replace it.</p>
+      <p class="zh" style="font-size:15px">陆地比热容低 → 比海水升温快。陆地上的热空气上升，海上较冷的空气吹向陆地补充。</p>
+    </div>
+    <div class="card" style="background:#eef0fb">
+      <svg viewBox="0 0 280 140" width="100%"><rect x="0" y="0" width="280" height="140" fill="#1f2b4f"/><rect x="0" y="105" width="130" height="35" fill="#4a90d9"/><path d="M130 140 L130 105 Q200 95 280 100 V140Z" fill="#5d8a3a"/>
+        <path d="M240 25 a12 12 0 1 0 8 20 a9 9 0 1 1 -8 -20" fill="#f5e17a"/>
+        <path d="M70 90 V40 Q140 10 200 40" stroke="#e67e22" stroke-width="4" fill="none"/><path d="M200 40 Q220 70 210 95 L90 95" stroke="#b39ddb" stroke-width="4" fill="none"/>
+        <path d="M98 89 l-10 6 10 6" stroke="#b39ddb" stroke-width="3" fill="none"/>
+        <text x="165" y="125" font-size="11" fill="#fff" font-weight="700">cool land</text><text x="20" y="125" font-size="11" fill="#fff" font-weight="700">warm sea</text>
+        <text x="105" y="88" font-size="11" fill="#d7ccf5" font-weight="700">← land breeze</text></svg>
+      <h4>🌙 <span class="en">Night: land breeze</span><span class="zh">夜晚：陆风</span></h4>
+      <p class="en" style="font-size:15px">Land loses heat faster and becomes cooler than the sea. Warm air over the sea rises; cooler air from the land moves out to replace it.</p>
+      <p class="zh" style="font-size:15px">陆地散热快，比海水冷。海上的热空气上升，陆地上较冷的空气吹向海面补充。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">4</span> Specific Latent Heat <span class="zh nodot">比潜热</span></h2>
+  <p class="en">When a substance <b>changes state</b> (melts, boils, freezes, condenses), it absorbs or releases heat <b>without any change in temperature</b>. This hidden heat is called <b>latent heat</b>.</p>
+  <p class="zh">物质<b>改变状态</b>（熔化、沸腾、凝固、凝结）时，会吸收或释放热量，但<b>温度不变</b>。这种"隐藏"的热叫<b>潜热</b>。</p>
+  <div class="box def"><div class="lbl">Definitions · 定义</div>
+    <p class="en"><b>Specific latent heat, <i>l</i></b>: heat needed to change the state of <b>1 kg</b> of a substance at <b>constant temperature</b>.</p>
+    <p class="zh"><b>比潜热 <i>l</i></b>：在<b>温度不变</b>下，使 <b>1 kg</b> 物质改变状态所需的热量。</p>
+    <div class="formula" style="font-size:26px">Q = ml &nbsp;&nbsp;&nbsp; <span style="font-size:18px">unit: J kg⁻¹</span></div>
+    <ul>
+      <li><span class="en"><b>Latent heat of fusion, <i>l</i><sub>f</sub></b>: solid ⇄ liquid (melting / freezing). Water: 3.34 × 10⁵ J kg⁻¹</span><span class="zh"><b>熔化比潜热 <i>l</i><sub>f</sub></b>：固体 ⇄ 液体（熔化/凝固）。水：3.34 × 10⁵ J kg⁻¹</span></li>
+      <li><span class="en"><b>Latent heat of vaporisation, <i>l</i><sub>v</sub></b>: liquid ⇄ gas (boiling / condensing). Water: 2.26 × 10⁶ J kg⁻¹</span><span class="zh"><b>汽化比潜热 <i>l</i><sub>v</sub></b>：液体 ⇄ 气体（沸腾/凝结）。水：2.26 × 10⁶ J kg⁻¹</span></li>
+    </ul>
+  </div>
+
+  <h3><span class="en">Heating curve</span><span class="zh">加热曲线</span></h3>
+  <svg id="hcurve" viewBox="0 0 520 260" width="100%" style="max-width:620px;display:block;margin:auto"></svg>
+  <div class="tablewrap"><table>
+    <tr><th>Part 部分</th><th>State 状态</th><th>What happens 发生什么</th></tr>
+    <tr><td>A→B</td><td><span class="en">solid</span><span class="zh">固体</span></td><td><span class="en">Particles vibrate faster, temperature rises.</span><span class="zh">粒子振动加快，温度上升。</span></td></tr>
+    <tr><td><b>B→C</b></td><td><span class="en">solid + liquid</span><span class="zh">固体 + 液体</span></td><td><span class="en"><b>Melting.</b> Latent heat of fusion is absorbed to break the bonds between particles. <b>Temperature stays at the melting point.</b></span><span class="zh"><b>熔化。</b>吸收熔化潜热来打破粒子间的键。<b>温度保持在熔点。</b></span></td></tr>
+    <tr><td>C→D</td><td><span class="en">liquid</span><span class="zh">液体</span></td><td><span class="en">Particles gain kinetic energy and move faster, temperature rises.</span><span class="zh">粒子动能增加、运动更快，温度上升。</span></td></tr>
+    <tr><td><b>D→E</b></td><td><span class="en">liquid + gas</span><span class="zh">液体 + 气体</span></td><td><span class="en"><b>Boiling.</b> Latent heat of vaporisation is absorbed to overcome the attraction between particles so they become a gas. <b>Temperature stays at the boiling point.</b></span><span class="zh"><b>沸腾。</b>吸收汽化潜热来克服粒子间的吸引力，变成气体。<b>温度保持在沸点。</b></span></td></tr>
+    <tr><td>E→F</td><td><span class="en">gas</span><span class="zh">气体</span></td><td><span class="en">Particles move freely and faster, temperature rises.</span><span class="zh">粒子自由运动、越来越快，温度上升。</span></td></tr>
+  </table></div>
+  <div class="box tip"><div class="lbl">Cooling curve · 冷却曲线</div>
+    <p class="en">The cooling curve is the heating curve in reverse: gas cools → <b>condenses</b> (flat, latent heat of vaporisation <b>released</b>) → liquid cools → <b>freezes</b> (flat, latent heat of fusion <b>released</b>) → solid cools. The flat parts are where bonds <b>form</b>, releasing heat, so the temperature doesn't drop.</p>
+    <p class="zh">冷却曲线就是加热曲线倒过来：气体冷却 → <b>凝结</b>（平线，<b>释放</b>汽化潜热）→ 液体冷却 → <b>凝固</b>（平线，<b>释放</b>熔化潜热）→ 固体冷却。平线部分是粒子间<b>形成</b>键而释放热量，所以温度不下降。</p>
+  </div>
+  <div class="box warn"><div class="lbl">Why is the boiling line longer? · 为什么沸腾的平线比较长？</div>
+    <p class="en">Turning liquid into gas needs much more energy (2 260 kJ kg⁻¹) than melting (334 kJ kg⁻¹), because the particles must be pulled completely apart.</p>
+    <p class="zh">把液体变成气体所需的能量（2 260 kJ kg⁻¹）比熔化（334 kJ kg⁻¹）多得多，因为粒子必须完全分开。</p>
+  </div>
+
+  <h3><span class="en">Worked examples</span><span class="zh">例题</span></h3>
+  <div class="ex"><div class="q">1. <span class="en">A 100 W heater in ice at 0 °C runs for 5 minutes and melts 0.10 kg of ice. Find <i>l</i><sub>f</sub>.</span><span class="zh">100 W 电热器放在 0 °C 的冰中 5 分钟，熔化了 0.10 kg 冰。求熔化比潜热。</span></div>
+    <p><i>Pt</i> = <i>ml</i> → <i>l</i> = 100 × 300 ÷ 0.10 = <b>300 000 J kg⁻¹</b> (3.0 × 10⁵)</p></div>
+  <div class="ex"><div class="q">2. <span class="en">A 100 W heater in boiling water runs for 500 s; the mass of water drops by 0.02 kg. Find <i>l</i><sub>v</sub>.</span><span class="zh">100 W 电热器放在沸水中 500 s，水的质量减少 0.02 kg。求汽化比潜热。</span></div>
+    <p><span class="en">Mass of steam = mass of water lost.</span><span class="zh">蒸汽质量 = 失去的水质量。</span><br><i>l</i> = 100 × 500 ÷ 0.02 = <b>2 500 000 J kg⁻¹</b> (2.5 × 10⁶)</p>
+    <p class="en" style="font-size:15px">Both are a bit different from the real values because heat is lost to (or gained from) the surroundings.</p>
+    <p class="zh" style="font-size:15px">两个答案都和实际值有些差距，因为与周围环境有热交换。</p></div>
+  <div class="ex"><div class="q">3. <span class="en">How much heat turns 0.2 kg of ice at 0 °C into water at 30 °C?</span><span class="zh">把 0.2 kg、0 °C 的冰变成 30 °C 的水需要多少热？</span></div>
+    <p><span class="en">Two steps — melt first, then heat:</span><span class="zh">两个步骤 — 先熔化，再加热：</span><br>
+    Q₁ = <i>ml</i> = 0.2 × 3.34 × 10⁵ = 66 800 J<br>
+    Q₂ = <i>mc</i>θ = 0.2 × 4 200 × 30 = 25 200 J<br>
+    Total = <b>92 000 J</b></p></div>
+
+  <h3><span class="en">Applications</span><span class="zh">应用</span></h3>
+  <div class="grid g2">
+    <div class="card"><h4>❄️ <span class="en">Refrigerator</span><span class="zh">冰箱</span></h4>
+      <ol style="font-size:15px">
+        <li><span class="en">Liquid refrigerant passes the expansion valve and <b>evaporates</b> in the freezer pipes, <b>absorbing latent heat</b> from inside → cooling.</span><span class="zh">液态冷媒经过膨胀阀，在冷冻室管道中<b>蒸发</b>，<b>吸收</b>里面的潜热 → 制冷。</span></li>
+        <li><span class="en">The compressor squeezes the vapour back into a hot liquid.</span><span class="zh">压缩机把蒸气压回热的液体。</span></li>
+        <li><span class="en">The cooling fins at the back <b>release</b> the heat to the room.</span><span class="zh">背后的散热片把热<b>释放</b>到房间。</span></li>
+        <li><span class="en">The liquid flows back and the cycle repeats.</span><span class="zh">液体流回，循环重复。</span></li>
+      </ol>
+      <p class="en" style="font-size:14px;color:var(--muted)">The book says "Freon"; old CFC refrigerants are now banned because they damage the ozone layer.</p>
+      <p class="zh" style="font-size:14px;color:var(--muted)">书中写"氟利昂"；旧的 CFC 冷媒破坏臭氧层，现在已被禁用。</p></div>
+    <div class="card"><h4>🥟 <span class="en">Steaming food</span><span class="zh">蒸食物</span></h4>
+      <p class="en" style="font-size:15px">Steam condenses on the food and releases a large amount of latent heat → food cooks quickly. (This is also why a steam burn is worse than a burn from boiling water.)</p>
+      <p class="zh" style="font-size:15px">蒸汽在食物上凝结，释放大量潜热 → 食物很快煮熟。（这也是为什么被蒸汽烫伤比被开水烫伤更严重。）</p>
+      <h4>🐟 <span class="en">Keeping fish on ice</span><span class="zh">用冰保鲜鱼</span></h4>
+      <p class="en" style="font-size:15px">Melting ice absorbs a lot of latent heat from the fish, keeping it cold and fresh.</p>
+      <p class="zh" style="font-size:15px">冰熔化时从鱼身上吸收大量潜热，使鱼保持冰冷新鲜。</p>
+      <h4>🏥 <span class="en">Autoclave</span><span class="zh">高压灭菌器</span></h4>
+      <p class="en" style="font-size:15px">Hot steam releases lots of heat to kill germs on surgical tools.</p>
+      <p class="zh" style="font-size:15px">高温蒸汽释放大量热量，杀死手术工具上的细菌。</p></div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">5</span> Gas Laws <span class="zh nodot">气体定律</span></h2>
+  <p class="en">A fixed mass of gas is described by three quantities. The kinetic theory explains them:</p>
+  <p class="zh">一定质量的气体由三个量来描述。用分子动力论来解释：</p>
+  <div class="tablewrap"><table>
+    <tr><th>Quantity 物理量</th><th>Kinetic theory meaning 动力论解释</th><th>Unit 单位</th></tr>
+    <tr><td><b>Pressure, <i>P</i></b> 压强</td><td><span class="en">Caused by gas molecules <b>hitting the walls</b> of the container. More hits or harder hits → higher pressure.</span><span class="zh">由气体分子<b>撞击容器壁</b>造成。撞得越多或越用力 → 压强越大。</span></td><td>Pa, N m⁻²</td></tr>
+    <tr><td><b>Volume, <i>V</i></b> 体积</td><td><span class="en">The space the gas fills (= volume of its container).</span><span class="zh">气体占据的空间（= 容器的体积）。</span></td><td>m³, cm³</td></tr>
+    <tr><td><b>Temperature, <i>T</i></b> 温度</td><td><span class="en">Measures the <b>average kinetic energy</b> of the molecules. Hotter → molecules move faster.</span><span class="zh">表示分子的<b>平均动能</b>。越热 → 分子越快。</span></td><td><b>K</b></td></tr>
+  </table></div>
+  <div class="box warn"><div class="lbl">Always use kelvin! · 一定要用开尔文！</div>
+    <div class="formula">T (K) = θ (°C) + 273</div>
+    <p class="en"><b>Absolute zero</b> = 0 K = −273 °C, the lowest possible temperature (molecules have the least kinetic energy). In gas law calculations, <b>convert °C to K first</b>, and convert back at the end if the question asks for °C.</p>
+    <p class="zh"><b>绝对零度</b> = 0 K = −273 °C，是最低的温度（分子动能最小）。做气体定律计算时，<b>先把 °C 换成 K</b>，题目要 °C 的话最后再换回来。</p>
+  </div>
+
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Boyle's Law 波义耳定律</th><th>Charles' Law 查理定律</th><th>Pressure Law 压强定律</th></tr>
+    <tr><td><b>Kept constant</b> 不变</td><td><span class="en">temperature</span><span class="zh">温度</span></td><td><span class="en">pressure</span><span class="zh">压强</span></td><td><span class="en">volume</span><span class="zh">体积</span></td></tr>
+    <tr><td><b>Law</b> 定律</td><td><span class="en">P is inversely proportional to V</span><span class="zh">P 与 V 成反比</span></td><td><span class="en">V is directly proportional to T (in K)</span><span class="zh">V 与 T（K）成正比</span></td><td><span class="en">P is directly proportional to T (in K)</span><span class="zh">P 与 T（K）成正比</span></td></tr>
+    <tr><td><b>Formula</b> 公式</td><td><b>P₁V₁ = P₂V₂</b></td><td><b>V₁/T₁ = V₂/T₂</b></td><td><b>P₁/T₁ = P₂/T₂</b></td></tr>
+    <tr><td><b>Graph</b> 图</td>
+      <td><svg class="ax" data-y="P" data-x="V" data-p="M38 14 Q50 98 155 102"></svg><svg class="ax" data-y="P" data-x="1/V" data-p="M25 115 L145 25"></svg></td>
+      <td><svg class="ax" data-y="V" data-x="T(K)" data-p="M25 115 L145 25"></svg></td>
+      <td><svg class="ax" data-y="P" data-x="T(K)" data-p="M25 115 L145 25"></svg></td></tr>
+    <tr><td><b>Kinetic theory</b> 动力论</td>
+      <td><span class="en">Smaller volume → molecules hit the walls more often → pressure rises.</span><span class="zh">体积变小 → 分子撞壁更频繁 → 压强增加。</span></td>
+      <td><span class="en">Hotter → molecules faster and hit harder; the gas expands so the hit rate (pressure) stays the same.</span><span class="zh">温度升高 → 分子更快、撞得更用力；气体膨胀，使压强保持不变。</span></td>
+      <td><span class="en">Hotter → molecules faster → hit walls more often and harder in the same space → pressure rises.</span><span class="zh">温度升高 → 分子更快 → 在相同空间内撞壁更频繁、更用力 → 压强增加。</span></td></tr>
+    <tr><td><b>Example</b> 例子</td><td><span class="en">Bicycle pump; bubbles grow as they rise in water</span><span class="zh">打气筒；气泡上升时变大</span></td><td><span class="en">Hot air balloon; balloon expands when warmed</span><span class="zh">热气球；气球受热膨胀</span></td><td><span class="en">Car tyres firmer after a long drive</span><span class="zh">长途驾驶后轮胎变硬</span></td></tr>
+  </table></div>
+  <p class="en" style="font-size:15px">On a graph against <b>°C</b>, the Charles' and Pressure Law lines don't pass through 0 — if you extend them back (extrapolate), they cut the axis at <b>−273 °C</b> (absolute zero).</p>
+  <p class="zh" style="font-size:15px">如果横轴用 <b>°C</b>，查理定律和压强定律的直线不经过 0 — 把直线往回延长（外推），会与轴相交于 <b>−273 °C</b>（绝对零度）。</p>
+  <div class="box note"><div class="lbl">Combined gas law · 综合气体定律</div>
+    <div class="formula" style="font-size:24px"><span class="frac"><span>P₁V₁</span><span>T₁</span></span> = <span class="frac"><span>P₂V₂</span><span>T₂</span></span></div>
+    <p class="en">All three laws in one. If something stays constant, it just cancels out.</p>
+    <p class="zh">三个定律合成一条。哪个量不变，就把它约掉。</p>
+  </div>
+
+  <h3><span class="en">Worked examples</span><span class="zh">例题</span></h3>
+  <div class="ex"><div class="q">1. <span class="en">(Boyle) A fish releases a 0.5 cm³ bubble where the water pressure is 3 000 Pa. At the surface the pressure is 500 Pa. Bubble volume at the top?</span><span class="zh">（波义耳）鱼在水压 3 000 Pa 处吐出 0.5 cm³ 的气泡，水面压强 500 Pa。到水面时气泡体积多大？</span></div>
+    <p>3 000 × 0.5 = 500 × <i>V</i>₂ → <i>V</i>₂ = <b>3 cm³</b> <span class="en">(the bubble grows as pressure drops)</span><span class="zh">（压强减小，气泡变大）</span></p></div>
+  <div class="ex"><div class="q">2. <span class="en">(Charles) An upside-down container traps 100 cm³ of air at 45 °C. When the volume is 90 cm³, what is the temperature? (pressure constant)</span><span class="zh">（查理）倒置的容器在 45 °C 时困住 100 cm³ 空气。当体积变成 90 cm³ 时，温度是多少？（压强不变）</span></div>
+    <p><i>T</i>₁ = 45 + 273 = 318 K<br><i>T</i>₂ = 90 × 318 ÷ 100 = 286.2 K → 286.2 − 273 = <b>13.2 °C</b></p></div>
+  <div class="ex"><div class="q">3. <span class="en">(Charles) A 10 cm³ balloon taken out of a fridge at 2 °C warms to 27 °C. New volume?</span><span class="zh">（查理）10 cm³ 的气球从 2 °C 的冰箱拿出，回暖到 27 °C。新体积？</span></div>
+    <p><i>T</i>₁ = 275 K, <i>T</i>₂ = 300 K → <i>V</i>₂ = 10 × 300 ÷ 275 = <b>10.91 cm³</b></p></div>
+  <div class="ex"><div class="q">4. <span class="en">(Pressure law) A tyre at 20 °C has pressure 2.5 × 10⁵ Pa. After a long drive the pressure rises by 0.2 × 10⁵ Pa. Find the new air temperature.</span><span class="zh">（压强定律）轮胎在 20 °C 时压强 2.5 × 10⁵ Pa，长途驾驶后压强增加 0.2 × 10⁵ Pa。求新的空气温度。</span></div>
+    <p><i>P</i>₂ = 2.7 × 10⁵ Pa, <i>T</i>₁ = 293 K<br><i>T</i>₂ = 2.7 × 293 ÷ 2.5 = 316.4 K → <b>43.4 °C</b></p>
+    <p class="en" style="font-size:15px">Why: friction and squashing of the tyre heat the air; at constant volume, higher temperature → higher pressure.</p>
+    <p class="zh" style="font-size:15px">原因：摩擦和轮胎不断被压缩使空气变热；体积不变时，温度越高 → 压强越大。</p></div>
+
+  <h3><span class="en">🧮 Gas law calculator</span><span class="zh">🧮 气体定律计算器</span></h3>
+  <p class="en" style="font-size:15px">Uses P₁V₁/T₁ = P₂V₂/T₂. Fill <b>5 boxes</b>, leave the one you want empty. If something is constant, type the same value on both sides. Temperatures in <b>°C</b> — the calculator converts to K for you.</p>
+  <p class="zh" style="font-size:15px">使用 P₁V₁/T₁ = P₂V₂/T₂。填 <b>5 个格子</b>，要求的那个留空。不变的量两边填一样。温度用 <b>°C</b> 输入，计算器会自动换成 K。</p>
+  <div class="tool" id="gas">
+    <label>P₁ <input data-k="P1"></label><label>V₁ <input data-k="V1"></label><label>θ₁ °C <input data-k="T1"></label>
+  </div>
+  <div class="tool">
+    <label>P₂ <input data-k="P2" class="gas2"></label><label>V₂ <input data-k="V2" class="gas2"></label><label>θ₂ °C <input data-k="T2" class="gas2"></label>
+    <button id="g-go" style="font-size:16px;padding:6px 14px;border-radius:8px;border:0;background:var(--blue);color:#fff;cursor:pointer">Solve 计算</button>
+    <button id="g-clr" style="font-size:16px;padding:6px 14px;border-radius:8px;border:1px solid #c5cce0;background:#fff;cursor:pointer">Clear 清除</button>
+  </div>
+  <div id="g-out" style="font-size:16px"></div>
+</section>
+
+<!-- ============ Book notes ============ -->
+<section>
+  <h2>📘 <span class="en">Notes for parents (book wording)</span><span class="zh nodot">给家长的提醒（参考书用词）</span></h2>
+  <ul>
+    <li><span class="en">p.56: "Heat capacity depends on mass, amount of heat supplied, type of substance." Heat capacity depends only on the <b>mass</b> and the <b>type of substance</b> (<i>C</i> = <i>mc</i>), not on how much heat you supply.</span><span class="zh">第56页："热容量取决于质量、供应的热量、物质种类。"热容量只取决于<b>质量</b>和<b>物质种类</b>（<i>C</i> = <i>mc</i>），与供应多少热量无关。</span></li>
+    <li><span class="en">p.66: "Temperature depends on the average velocity of the molecules" — KSSM says temperature relates to the <b>average kinetic energy</b>. "Volume depends on the average distance moved" — simpler to say volume is the space the gas occupies.</span><span class="zh">第66页："温度取决于分子的平均速度" — KSSM 的说法是温度与<b>平均动能</b>有关。"体积取决于分子移动的平均距离" — 更简单的说法是体积就是气体占据的空间。</span></li>
+    <li><span class="en">p.57 examples assume <b>no heat is lost</b> to the surroundings; it's worth saying so in exam answers.</span><span class="zh">第57页的例题都假设<b>没有热量散失</b>；考试作答时最好写明这个假设。</span></li>
+    <li><span class="en">p.77 calls the tyre example "Gay-Lussac's Law" — that is the same as the <b>Pressure Law</b>.</span><span class="zh">第77页把轮胎例子称为"盖-吕萨克定律"— 那就是<b>压强定律</b>。</span></li>
+  </ul>
+</section>
+
+<!-- ============ Mistakes ============ -->
+<section id="mist">
+  <h2>⚠ Common Mistakes <span class="zh nodot">常见错误</span></h2>
+  <ul>
+    <li><span class="en">Using °C in gas law formulas. <b>Always convert to K</b> (+273).</span><span class="zh">在气体定律公式里用 °C。<b>一定要换成 K</b>（+273）。</span></li>
+    <li><span class="en">In Q = mcθ, θ is the <b>change</b> in temperature (θ₂ − θ₁), not the final temperature.</span><span class="zh">Q = mcθ 中的 θ 是温度的<b>变化</b>（θ₂ − θ₁），不是最终温度。</span></li>
+    <li><span class="en">Mass in grams instead of kg (250 g = 0.25 kg).</span><span class="zh">质量用克而不是 kg（250 g = 0.25 kg）。</span></li>
+    <li><span class="en">Saying temperature rises during melting or boiling. It stays <b>constant</b> — the heat breaks bonds instead.</span><span class="zh">说熔化或沸腾时温度上升。温度保持<b>不变</b> — 热量用来打破粒子间的键。</span></li>
+    <li><span class="en">Using Q = mcθ when the state changes. Change of state → Q = ml; temperature change → Q = mcθ; both → add them.</span><span class="zh">状态改变时还用 Q = mcθ。状态改变 → Q = ml；温度改变 → Q = mcθ；两者都有 → 相加。</span></li>
+    <li><span class="en">Mixing up heat and temperature.</span><span class="zh">把热和温度搞混。</span></li>
+    <li><span class="en">Mixing up sea breeze (day, from sea) and land breeze (night, from land).</span><span class="zh">搞混海风（白天，从海吹来）和陆风（夜晚，从陆地吹去）。</span></li>
+  </ul>
+</section>
+
+<!-- ============ Quiz ============ -->
+<section id="quiz">
+  <h2>✎ Quick Quiz <span class="zh nodot">小测验</span></h2>
+  <p class="en" style="color:var(--muted)">Think of your answer first, then tap to check.</p>
+  <p class="zh" style="color:var(--muted)">先想好答案，再点开核对。</p>
+  <details><summary>1. <span class="en">What is thermal equilibrium?</span><span class="zh">什么是热平衡？</span></summary>
+    <div class="a"><span class="en">Two objects in thermal contact are at the same temperature and there is no net heat flow between them.</span><span class="zh">两个热接触的物体温度相同，彼此之间没有净热流。</span></div></details>
+  <details><summary>2. <span class="en">l₀ = 4 cm, l₁₀₀ = 24 cm, l<sub>θ</sub> = 17 cm. Find θ.</span><span class="zh">l₀ = 4 cm，l₁₀₀ = 24 cm，l<sub>θ</sub> = 17 cm，求 θ。</span></summary>
+    <div class="a">θ = (17 − 4)/(24 − 4) × 100 = <b>65 °C</b></div></details>
+  <details><summary>3. <span class="en">How much heat is needed to raise 2 kg of water from 30 °C to 80 °C?</span><span class="zh">把 2 kg 的水从 30 °C 加热到 80 °C 需要多少热？</span></summary>
+    <div class="a">Q = 2 × 4200 × 50 = <b>420 000 J</b></div></details>
+  <details><summary>4. <span class="en">Why is water used as a coolant in car radiators?</span><span class="zh">为什么用水作汽车散热器的冷却剂？</span></summary>
+    <div class="a"><span class="en">High specific heat capacity (absorbs lots of heat with a small temperature rise), fairly high boiling point, cheap and easy to get.</span><span class="zh">比热容高（吸收大量热而温度升得不多）、沸点较高、便宜又容易得到。</span></div></details>
+  <details><summary>5. <span class="en">Explain the sea breeze.</span><span class="zh">解释海风的形成。</span></summary>
+    <div class="a"><span class="en">In the day, land (low c) heats up faster than the sea (high c). Warm air over the land rises, and cooler air from the sea moves in to replace it.</span><span class="zh">白天陆地（比热容低）比海水（比热容高）升温快。陆地上的热空气上升，海上的冷空气吹来补充。</span></div></details>
+  <details><summary>6. <span class="en">Why does the temperature stay constant while ice melts, even though heat is supplied?</span><span class="zh">为什么冰熔化时一直加热，温度却不变？</span></summary>
+    <div class="a"><span class="en">The heat (latent heat of fusion) is used to break the bonds between the particles, not to increase their kinetic energy.</span><span class="zh">热量（熔化潜热）用来打破粒子之间的键，而不是增加粒子的动能。</span></div></details>
+  <details><summary>7. <span class="en">How much heat changes 0.5 kg of water at 100 °C into steam? (l<sub>v</sub> = 2.26 × 10⁶ J kg⁻¹)</span><span class="zh">把 0.5 kg、100 °C 的水变成蒸汽需要多少热？（l<sub>v</sub> = 2.26 × 10⁶ J kg⁻¹）</span></summary>
+    <div class="a">Q = 0.5 × 2.26 × 10⁶ = <b>1.13 × 10⁶ J</b></div></details>
+  <details><summary>8. <span class="en">Why does steam at 100 °C burn worse than water at 100 °C?</span><span class="zh">为什么 100 °C 的蒸汽比 100 °C 的水烫伤更严重？</span></summary>
+    <div class="a"><span class="en">When steam condenses on the skin it releases a large amount of latent heat of vaporisation, on top of the heat from cooling.</span><span class="zh">蒸汽在皮肤上凝结时，除了冷却放出的热，还会释放大量汽化潜热。</span></div></details>
+  <details><summary>9. <span class="en">Convert 27 °C and −73 °C to kelvin.</span><span class="zh">把 27 °C 和 −73 °C 换成开尔文。</span></summary>
+    <div class="a"><b>300 K</b> and <b>200 K</b></div></details>
+  <details><summary>10. <span class="en">A gas has 200 cm³ at 100 kPa. It is compressed to 50 cm³ at constant temperature. New pressure?</span><span class="zh">气体在 100 kPa 时体积 200 cm³，在温度不变下压缩到 50 cm³。新压强？</span></summary>
+    <div class="a">100 × 200 = P₂ × 50 → P₂ = <b>400 kPa</b> (Boyle's Law)</div></details>
+  <details><summary>11. <span class="en">Use kinetic theory to explain why the pressure in a tyre rises on a hot day.</span><span class="zh">用分子动力论解释为什么热天轮胎压强会增加。</span></summary>
+    <div class="a"><span class="en">Temperature rises → air molecules gain kinetic energy and move faster → they hit the tyre walls more often and harder → pressure increases (volume about constant: Pressure Law).</span><span class="zh">温度上升 → 空气分子动能增加、运动更快 → 更频繁、更用力地撞击轮胎壁 → 压强增加（体积约不变：压强定律）。</span></div></details>
+  <details><summary>12. <span class="en">Which gas law explains a hot air balloon? Explain.</span><span class="zh">哪个气体定律解释热气球？请说明。</span></summary>
+    <div class="a"><span class="en">Charles' Law: heating the air at constant (atmospheric) pressure makes it expand, so it becomes less dense than the surrounding air. The buoyant force becomes bigger than the weight and the balloon rises.</span><span class="zh">查理定律：在不变的（大气）压强下加热空气，空气膨胀，密度比周围空气小。浮力大于重量，气球上升。</span></div></details>
+</section>
+
+<!-- ============ Summary ============ -->
+<section id="sum">
+  <h2>★ One-page Summary <span class="zh nodot">重点总结</span></h2>
+  <ul class="summary">
+    <li><b>Thermal equilibrium 热平衡</b>: <span class="en">same temperature, net heat flow = 0</span><span class="zh">温度相同，净热流 = 0</span></li>
+    <li><b>Calibration 校准</b>: θ = (l<sub>θ</sub> − l₀)/(l₁₀₀ − l₀) × 100 °C; <span class="en">ice point 0 °C, steam point 100 °C</span><span class="zh">冰点 0 °C，蒸汽点 100 °C</span></li>
+    <li><b>Specific heat capacity 比热容</b>: Q = mcθ, <span class="en">water c = 4 200 J kg⁻¹ °C⁻¹ (high)</span><span class="zh">水 c = 4 200 J kg⁻¹ °C⁻¹（高）</span></li>
+    <li><b>Energy conversion 能量转换</b>: Pt = mcθ · mgh = mcθ · ½mv² = mcθ</li>
+    <li><b>Sea breeze 海风</b> (day): <span class="en">sea → land</span><span class="zh">海 → 陆</span> · <b>Land breeze 陆风</b> (night): <span class="en">land → sea</span><span class="zh">陆 → 海</span></li>
+    <li><b>Specific latent heat 比潜热</b>: Q = ml (J kg⁻¹); <span class="en">fusion (melt/freeze), vaporisation (boil/condense); temperature constant during change of state</span><span class="zh">熔化（熔化/凝固）、汽化（沸腾/凝结）；状态改变时温度不变</span></li>
+    <li><b>Gas laws 气体定律</b>: <span class="en">Boyle P₁V₁ = P₂V₂ (T const) · Charles V₁/T₁ = V₂/T₂ (P const) · Pressure P₁/T₁ = P₂/T₂ (V const)</span><span class="zh">波义耳 P₁V₁ = P₂V₂（T 不变）· 查理 V₁/T₁ = V₂/T₂（P 不变）· 压强 P₁/T₁ = P₂/T₂（V 不变）</span></li>
+    <li><b>Kelvin 开尔文</b>: T = θ + 273; <span class="en">absolute zero = −273 °C</span><span class="zh">绝对零度 = −273 °C</span></li>
+  </ul>
+</section>
+
+<footer>Form 4 Physics (KSSM) · Chapter 4 Heat · <span class="en">study notes</span><span class="zh">学习笔记</span></footer>
+</main>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.langbtns button');
+  function set(l){document.body.className='lang-'+l;btns.forEach(function(b){b.classList.toggle('on',b.dataset.l===l)});
+    try{localStorage.setItem('f4phy-lang',l)}catch(e){}}
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+  try{var s=localStorage.getItem('f4phy-lang');if(s)set(s)}catch(e){}
+})();
+var NS='http://www.w3.org/2000/svg';
+function mk(svg,n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e}
+document.querySelectorAll('svg.ax').forEach(function(svg){
+  svg.setAttribute('viewBox','0 0 170 130');svg.setAttribute('width','100%');svg.style.maxWidth='170px';svg.style.display='block';svg.style.margin='0 auto';
+  mk(svg,'path',{d:'M25 115 H160 M25 120 V10',stroke:'#1d2b55','stroke-width':2,fill:'none'});
+  mk(svg,'path',{d:svg.dataset.p,stroke:'#d94141','stroke-width':3,fill:'none'});
+  mk(svg,'text',{x:6,y:14,'font-size':13,'font-style':'italic'},svg.dataset.y);
+  mk(svg,'text',{x:120,y:128,'font-size':12,'font-style':'italic'},svg.dataset.x);
+});
+// heating curve
+(function(){
+  var svg=document.getElementById('hcurve');
+  var pts=[[40,215],[100,170],[190,170],[260,90],[400,90],[470,30]];
+  var cols=['#f6d27a','#f3b7d3','#a8d8a0','#a9d0f0','#f6e58d'];
+  var labs=[['solid','固体'],['melting','熔化'],['liquid','液体'],['boiling','沸腾'],['gas','气体']];
+  for(var i=0;i<5;i++){var a=pts[i],b=pts[i+1];
+    mk(svg,'path',{d:'M'+a[0]+' 230 L'+a[0]+' '+a[1]+' L'+b[0]+' '+b[1]+' L'+b[0]+' 230Z',fill:cols[i],opacity:.6});
+    mk(svg,'text',{x:(a[0]+b[0])/2,y:248,'font-size':11,'text-anchor':'middle'},labs[i][0]+' '+labs[i][1]);}
+  var d='M'+pts.map(function(p){return p.join(' ')}).join(' L');
+  mk(svg,'path',{d:d,stroke:'#1d2b55','stroke-width':3,fill:'none'});
+  mk(svg,'path',{d:'M40 230 H505 M40 230 V10',stroke:'#1d2433','stroke-width':2,fill:'none'});
+  mk(svg,'path',{d:'M40 170 H100 M40 90 H260',stroke:'#d94141','stroke-dasharray':'4 3'});
+  mk(svg,'text',{x:2,y:165,'font-size':10,fill:'#7a4bd1'},'melting');mk(svg,'text',{x:2,y:177,'font-size':10,fill:'#7a4bd1'},'point');
+  mk(svg,'text',{x:2,y:85,'font-size':10,fill:'#d94141'},'boiling');mk(svg,'text',{x:2,y:97,'font-size':10,fill:'#d94141'},'point');
+  'ABCDEF'.split('').forEach(function(L,i){mk(svg,'text',{x:pts[i][0]-4,y:pts[i][1]-8,'font-size':13,'font-weight':700},L)});
+  mk(svg,'text',{x:45,y:14,'font-size':12,'font-weight':700},'Temperature / °C');mk(svg,'text',{x:470,y:222,'font-size':11},'time');
+  mk(svg,'text',{x:110,y:162,'font-size':10,fill:'#c8327a'},'flat: latent heat');mk(svg,'text',{x:290,y:82,'font-size':10,fill:'#2f6fde'},'flat: latent heat');
+})();
+// Q = mc theta
+(function(){
+  var m=document.getElementById('hm'),c=document.getElementById('hc'),a=document.getElementById('h1'),b=document.getElementById('h2'),o=document.getElementById('hout');
+  function run(){var M=+m.value,C=+c.value,t=(+b.value)-(+a.value);if(isNaN(M)||isNaN(t)){o.textContent='';return}
+    var Q=M*C*t;o.innerHTML='Q = '+M+' × '+C+' × ('+b.value+' − '+a.value+') = <b>'+Q.toLocaleString('en-US',{maximumFractionDigits:2})+' J</b>'+(Q<0?' <span style="font-size:14px;color:#5b6478">(negative = heat released 放出热量)</span>':'');}
+  [m,c,a,b].forEach(function(e){e.addEventListener('input',run)});run();
+})();
+// gas law solver
+(function(){
+  var ins={};document.querySelectorAll('#gas input, .gas2').forEach(function(i){ins[i.dataset.k]=i;i.inputMode='decimal';i.style.width='75px'});
+  var out=document.getElementById('g-out');
+  function r(x){return Math.round(x*1000)/1000}
+  document.getElementById('g-clr').onclick=function(){for(var k in ins){ins[k].value='';ins[k].style.background=''}out.innerHTML=''};
+  document.getElementById('g-go').onclick=function(){
+    var v={},miss=[];for(var k in ins){ins[k].style.background='';var s=ins[k].value.trim();if(s===''||isNaN(+s))miss.push(k);else v[k]=+s}
+    if(miss.length!==1){out.innerHTML='<span style="color:#d94141">Fill exactly 5 boxes. 请刚好填 5 个格子。</span>';return}
+    var K1=v.T1!==undefined?v.T1+273:null,K2=v.T2!==undefined?v.T2+273:null,x=miss[0],ans,txt;
+    if((K1!==null&&K1<=0)||(K2!==null&&K2<=0)){out.innerHTML='<span style="color:#d94141">Temperature must be above −273 °C. 温度必须高于 −273 °C。</span>';return}
+    var steps='T₁ = '+(K1!==null?r(K1)+' K':'?')+', T₂ = '+(K2!==null?r(K2)+' K':'?')+'<br>';
+    if(x==='P1')ans=v.P2*v.V2*K1/(K2*v.V1);
+    if(x==='V1')ans=v.P2*v.V2*K1/(K2*v.P1);
+    if(x==='P2')ans=v.P1*v.V1*K2/(K1*v.V2);
+    if(x==='V2')ans=v.P1*v.V1*K2/(K1*v.P2);
+    if(x==='T1'){var k=v.P1*v.V1*K2/(v.P2*v.V2);ans=k-273;steps+='T₁ = '+r(k)+' K → ';}
+    if(x==='T2'){var k2=v.P2*v.V2*K1/(v.P1*v.V1);ans=k2-273;steps+='T₂ = '+r(k2)+' K → ';}
+    if(!isFinite(ans)){out.innerHTML='<span style="color:#d94141">Check your numbers (no zeros). 请检查数据（不能为零）。</span>';return}
+    ins[x].value=r(ans);ins[x].style.background='#e6f6ee';
+    var name={P1:'P₁',V1:'V₁',T1:'θ₁',P2:'P₂',V2:'V₂',T2:'θ₂'}[x];
+    out.innerHTML='<div class="result" style="font-size:16px">'+steps+'<b>'+name+' = '+r(ans)+(x[0]==='T'?' °C':'')+'</b></div><div style="color:#5b6478;font-size:14px">P and V answers use the same units you typed. P 和 V 的答案单位与你输入的相同。</div>';
+  };
+})();
+</script>
+
+</body>
+</html>

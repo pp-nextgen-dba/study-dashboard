@@ -832,7 +832,8 @@ export const physicsData = {
             chinese:"热学",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-20"
+            last_updated:"2026-11-29",
+            resourceUrl:"../physics/t4-ch4-heat.html"
         },
 
         {
