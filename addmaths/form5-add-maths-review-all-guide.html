@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 5 KSSM Add Maths — Review Guide</title>
+<meta name="claude:search" content="Interactive bilingual (English and Chinese) revision guide for Form 5 KSSM Additional Mathematics. Eight chapter tabs, each with key formulas, worked examples, common mistakes and tap-to-reveal quick questions, plus a reviewed tracker. Dark navy look with one accent colour per chapter.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1020;--panel:#131a33;--panel2:#1a2347;--line:#27315c;--text:#e8ecff;--muted:#97a0c8;--c:#38bdf8;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans','Noto Sans SC',sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#1d2a63 0%,transparent 60%),var(--bg);color:var(--text);line-height:1.65;min-height:100vh}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
+.cn{font-family:'Noto Sans SC','DM Sans',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top-nav" style="background:#fff;padding:10px 16px;border-bottom:2px solid #e5e7eb;position:sticky;top:0;z-index:120">
+  <a class="dashboard-link" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;text-decoration:none">&larr; Back to Dashboard</a>
+</div>
+
+<header id="top">
+<style>
+#top{padding:36px 20px 20px;max-width:1040px;margin:0 auto}
+#top .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+#top h1{font-size:clamp(30px,6vw,52px);font-weight:800;margin:8px 0 6px}
+#top h1 span{background:linear-gradient(90deg,#38bdf8,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+#top p{color:var(--muted);max-width:640px}
+.meter{display:flex;align-items:center;gap:12px;margin-top:18px}
+.meter .bar{flex:1;max-width:320px;height:10px;border-radius:99px;background:var(--panel2);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#e879f9);transition:width .4s}
+.meter b{font-size:13px;color:var(--muted);font-weight:700}
+</style>
+<div class="kicker">KSSM · Tingkatan 5 · 高中二</div>
+<h1>Additional Mathematics <span>Review Guide</span></h1>
+<p>All 8 chapters in one place — formulas, worked examples, traps to avoid, and quick-fire questions. 八个章节：公式、例题、易错点与快问快答。</p>
+<div class="meter"><div class="bar"><i id="barfill"></i></div><b id="bartxt">0 / 8 reviewed</b></div>
+</header>
+
+<nav id="tabs">
+<style>
+#tabs{position:sticky;top:59px;z-index:20;background:rgba(11,16,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#tabs .row{max-width:1040px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+#tabs .row::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 14px;border-radius:99px;font:700 13px 'DM Sans',sans-serif;cursor:pointer;display:flex;gap:7px;align-items:center;transition:.2s}
+.tab:hover{color:var(--text)}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.tab.on{background:var(--tc);color:#0b1020;border-color:var(--tc)}
+.tab.on .dot{background:#0b1020}
+.tab.done::after{content:"✓";font-size:12px}
+</style>
+<div class="row" id="tabrow"></div>
+</nav>
+
+<main id="app">
+<style>
+#app{max-width:1040px;margin:0 auto;padding:24px 16px 80px}
+.view[hidden]{display:none}
+.grid{display:grid;gap:14px}
+.ov{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.ovcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:18px;cursor:pointer;transition:.2s;text-align:left;color:var(--text);font:inherit}
+.ovcard:hover{transform:translateY(-3px);background:var(--panel2)}
+.ovcard .n{font:800 34px 'Bricolage Grotesque';color:var(--c);opacity:.9}
+.ovcard h3{font-size:18px;margin:2px 0}
+.ovcard small{color:var(--muted);display:block}
+.ovcard .st{margin-top:10px;font-size:12px;font-weight:700;color:var(--muted)}
+.ovcard.done .st{color:var(--c)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:14px}
+.box h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:12px}
+.box ul{padding-left:20px}.box li{margin:5px 0}
+</style>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+<script>
+const R = String.raw;
+const CH = [
+{id:'ch1',n:1,t:'Circular Measure',cn:'弧度制',c:'#38bdf8',
+ topics:['1.1 Radian','1.2 Arc length of a circle','1.3 Area of sector of a circle','1.4 Application of circular measures'],
+ big:[R`A <b>radian</b> is the angle at the centre when the arc length equals the radius. Use <b>radians</b> in $s=r\theta$ and $A=\tfrac12r^2\theta$ — never degrees.`,
+      R`<b>1 弧度</b>是弧长等于半径时所对的圆心角。使用弧长与扇形面积公式时，角度必须用<b>弧度</b>。`],
+ terms:[['Radian','弧度'],['Arc length','弧长'],['Sector','扇形'],['Segment','弓形'],['Chord','弦'],['Subtend','所对']],
+ formulas:[
+  ['Degrees ↔ radians',R`$$\pi\text{ rad}=180^\circ,\quad 1\text{ rad}=\frac{180^\circ}{\pi}\approx57.3^\circ$$`],
+  ['Arc length',R`$$s=r\theta$$`],
+  ['Area of sector',R`$$A=\tfrac12r^2\theta=\tfrac12rs$$`],
+  ['Perimeter of sector',R`$$P=2r+r\theta$$`],
+  ['Area of segment',R`$$A=\tfrac12r^2(\theta-\sin\theta)$$`],
+  ['Chord length',R`$$AB=2r\sin\frac{\theta}{2}$$`]],
+ examples:[
+  {q:R`Convert $135^\circ$ to radians.`,s:[R`$135\times\dfrac{\pi}{180}=\dfrac{3\pi}{4}$ rad`]},
+  {q:R`A sector has radius 8 cm and angle $0.75$ rad. Find its arc length, area and perimeter.`,s:[R`Arc length $s=8(0.75)=6$ cm`,R`Area $=\tfrac12(8)^2(0.75)=24$ cm²`,R`Perimeter $=2(8)+6=22$ cm`]}],
+ mistakes:['Calculator not in RADIAN mode when θ is in radians.','Forgetting the two radii when finding the perimeter of a sector.','Segment area = sector − triangle (not just the sector).','Using the formulas with θ in degrees.'],
+ quiz:[[R`Convert $60^\circ$ to radians.`,R`$\dfrac{\pi}{3}$`],[R`$r=5$ cm, $\theta=2$ rad. Arc length?`,R`$s=5\times2=10$ cm`],[R`$r=4$ cm, $\theta=1.5$ rad. Sector area?`,R`$\tfrac12(16)(1.5)=12$ cm²`]]},
+
+{id:'ch2',n:2,t:'Differentiation',cn:'微分',c:'#a78bfa',
+ topics:['2.1 Limit and its relation to differentiation','2.2 The first derivative','2.3 The second derivative','2.4 Application of differentiation'],
+ big:[R`The derivative $\dfrac{dy}{dx}$ is the <b>gradient of the curve</b> at a point and the <b>rate of change</b> of $y$ with respect to $x$. Zero gradient means a turning (stationary) point.`,
+      R`导数 $\dfrac{dy}{dx}$ 表示曲线在某点的<b>切线斜率</b>，也是 $y$ 相对 $x$ 的<b>变化率</b>。斜率为零即为<b>驻点</b>。`],
+ terms:[['Limit','极限'],['Derivative','导数'],['Gradient','斜率'],['Tangent','切线'],['Normal','法线'],['Stationary point','驻点'],['Maximum / Minimum','极大 / 极小']],
+ formulas:[
+  ['First principles',R`$$\frac{dy}{dx}=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$`],
+  ['Power rule',R`$$\frac{d}{dx}(ax^n)=anx^{n-1}$$`],
+  ['Chain rule',R`$$\frac{dy}{dx}=\frac{dy}{du}\times\frac{du}{dx},\quad \frac{d}{dx}(ax+b)^n=na(ax+b)^{n-1}$$`],
+  ['Product rule',R`$$\frac{d}{dx}(uv)=u\frac{dv}{dx}+v\frac{du}{dx}$$`],
+  ['Quotient rule',R`$$\frac{d}{dx}\!\left(\frac uv\right)=\frac{v\frac{du}{dx}-u\frac{dv}{dx}}{v^2}$$`],
+  ['Tangent & normal',R`$$m_T=\frac{dy}{dx},\quad m_N=-\frac1{m_T},\quad y-y_1=m(x-x_1)$$`],
+  ['Nature of stationary point',R`$$\frac{dy}{dx}=0;\quad \frac{d^2y}{dx^2}>0\Rightarrow\min,\ \ \frac{d^2y}{dx^2}<0\Rightarrow\max$$`],
+  ['Related rates & small change',R`$$\frac{dy}{dt}=\frac{dy}{dx}\times\frac{dx}{dt},\qquad \delta y\approx\frac{dy}{dx}\,\delta x$$`]],
+ examples:[
+  {q:R`Find and classify the stationary points of $y=x^3-3x^2+2$.`,s:[R`$\dfrac{dy}{dx}=3x^2-6x=3x(x-2)=0\Rightarrow x=0,\ 2$`,R`$\dfrac{d^2y}{dx^2}=6x-6$`,R`$x=0$: $-6<0\Rightarrow$ <b>maximum</b>, $y=2$ → $(0,2)$`,R`$x=2$: $6>0\Rightarrow$ <b>minimum</b>, $y=-2$ → $(2,-2)$`]},
+  {q:R`Differentiate $y=(2x+1)(x^2-3)$.`,s:[R`$u=2x+1,\ v=x^2-3$`,R`$\dfrac{dy}{dx}=(2x+1)(2x)+(x^2-3)(2)=6x^2+2x-6$`]},
+  {q:R`A circle's radius grows at $0.5$ cm/s. Find the rate of change of its area when $r=4$ cm.`,s:[R`$A=\pi r^2\Rightarrow\dfrac{dA}{dr}=2\pi r$`,R`$\dfrac{dA}{dt}=2\pi(4)(0.5)=4\pi\approx12.57$ cm²/s`]}],
+ mistakes:[R`Forgetting the inner derivative in the chain rule: $\dfrac{d}{dx}(3x-2)^4=12(3x-2)^3$, not $4(3x-2)^3$.`,'Normal gradient is the NEGATIVE RECIPROCAL.','Writing "max" or "min" without showing the sign of $\\frac{d^2y}{dx^2}$.','Not substituting back to get the y-coordinate of the turning point.'],
+ quiz:[[R`$\dfrac{d}{dx}(5x^3)$`,R`$15x^2$`],[R`$\dfrac{d}{dx}(3x-2)^4$`,R`$12(3x-2)^3$`],[R`Gradient of tangent to $y=x^2$ at $x=3$?`,R`$\dfrac{dy}{dx}=2x=6$`],[R`If $\dfrac{d^2y}{dx^2}<0$ at a stationary point, it is a…`,R`Maximum point`]]},
+
+{id:'ch3',n:3,t:'Integration',cn:'积分',c:'#34d399',
+ topics:['3.1 Integration as the inverse of differentiation','3.2 Indefinite integral','3.3 Definite integral','3.4 Application of integration'],
+ big:[R`Integration <b>reverses</b> differentiation. An indefinite integral needs <b>+ c</b>; a definite integral gives a number and is used for <b>areas</b> and <b>volumes of revolution</b>.`,
+      R`积分是微分的<b>逆运算</b>。不定积分必须加 <b>+ c</b>；定积分得到一个数值，用于求<b>面积</b>与<b>旋转体体积</b>。`],
+ terms:[['Integration','积分'],['Indefinite integral','不定积分'],['Definite integral','定积分'],['Constant of integration','积分常数'],['Volume of revolution','旋转体体积'],['Limits','上下限']],
+ formulas:[
+  ['Power rule',R`$$\int ax^n\,dx=\frac{ax^{n+1}}{n+1}+c,\quad n\neq-1$$`],
+  ['Linear bracket',R`$$\int(ax+b)^n\,dx=\frac{(ax+b)^{n+1}}{a(n+1)}+c$$`],
+  ['Definite integral',R`$$\int_a^b f(x)\,dx=F(b)-F(a)$$`],
+  ['Area under a curve',R`$$A=\int_a^b y\,dx\quad\text{or}\quad A=\int_a^b x\,dy$$`],
+  ['Area between two curves',R`$$A=\int_a^b\left(y_{\text{top}}-y_{\text{bottom}}\right)dx$$`],
+  ['Volume of revolution',R`$$V=\pi\int_a^b y^2\,dx\ \ (x\text{-axis}),\qquad V=\pi\int_a^b x^2\,dy\ \ (y\text{-axis})$$`],
+  ['Finding the curve',R`$$y=\int\frac{dy}{dx}\,dx\ \Rightarrow\ \text{use a given point to find }c$$`]],
+ examples:[
+  {q:R`A curve has $\dfrac{dy}{dx}=6x-4$ and passes through $(1,3)$. Find its equation.`,s:[R`$y=3x^2-4x+c$`,R`Sub $(1,3)$: $3=3-4+c\Rightarrow c=4$`,R`$y=3x^2-4x+4$`]},
+  {q:R`Evaluate $\displaystyle\int_1^3(2x+1)\,dx$.`,s:[R`$\big[x^2+x\big]_1^3=(9+3)-(1+1)=10$`]},
+  {q:R`The region under $y=x^2$ from $x=0$ to $x=2$ is rotated $360^\circ$ about the $x$-axis. Find the volume.`,s:[R`$V=\pi\displaystyle\int_0^2x^4\,dx=\pi\Big[\frac{x^5}{5}\Big]_0^2=\frac{32\pi}{5}$ units³`]}],
+ mistakes:['Forgetting <b>+ c</b> in indefinite integrals.','Forgetting to divide by $a$ for $(ax+b)^n$.','Area below the x-axis comes out negative — take the positive value.','Volume: square the whole $y$ first, and don\'t forget $\\pi$.'],
+ quiz:[[R`$\displaystyle\int4x^3\,dx$`,R`$x^4+c$`],[R`$\displaystyle\int(2x+1)^3\,dx$`,R`$\dfrac{(2x+1)^4}{8}+c$`],[R`$\displaystyle\int_0^2 3x^2\,dx$`,R`$[x^3]_0^2=8$`]]},
+
+{id:'ch4',n:4,t:'Permutation and Combination',cn:'排列与组合',c:'#fb7185',
+ topics:['4.1 Permutation','4.2 Combination'],
+ big:[R`<b>Permutation</b> = order matters (arranging). <b>Combination</b> = order does not matter (choosing). Ask yourself first: <i>"Does swapping two items give a different result?"</i>`,
+      R`<b>排列</b>：顺序有关（排队、排位）。<b>组合</b>：顺序无关（选人、选物）。先问自己：<i>“交换两个对象，结果不同吗？”</i>`],
+ terms:[['Permutation','排列'],['Combination','组合'],['Factorial','阶乘'],['Arrangement','排列方式'],['Identical objects','相同物件'],['At least','至少']],
+ formulas:[
+  ['Factorial',R`$$n!=n(n-1)\cdots2\cdot1,\quad 0!=1$$`],
+  ['Permutation',R`$$^nP_r=\frac{n!}{(n-r)!}$$`],
+  ['Combination',R`$$^nC_r=\frac{n!}{r!\,(n-r)!},\qquad ^nC_r={}^nC_{n-r}$$`],
+  ['Identical objects',R`$$\frac{n!}{p!\,q!\,r!}\quad(p,q,r\text{ identical of each kind})$$`],
+  ['Multiplication / addition rule',R`$$\text{AND}\to\times,\qquad\text{OR}\to+$$`],
+  ['Conditions',R`$$\text{Together: block}\times\text{inside};\quad\text{Not together}=\text{Total}-\text{Together}$$`]],
+ examples:[
+  {q:R`How many ways can 3 of 5 people be arranged in a row?`,s:[R`$^5P_3=\dfrac{5!}{2!}=60$`]},
+  {q:R`How many arrangements of the letters of BANANA?`,s:[R`6 letters; A appears 3×, N appears 2×`,R`$\dfrac{6!}{3!\,2!}=60$`]},
+  {q:R`A committee of 3 is chosen from 5 men and 4 women, with at least 1 woman. How many ways?`,s:[R`Total $=\,^9C_3=84$`,R`No women $=\,^5C_3=10$`,R`At least 1 woman $=84-10=74$`]},
+  {q:R`5 students sit in a row. A and B must sit together. How many ways?`,s:[R`Treat A,B as one block → $4!$ arrangements`,R`A,B can swap inside → $2!$`,R`Total $=4!\times2!=48$`]}],
+ mistakes:['Using P when order does not matter (or C when it does).','"At least" → use the complement (Total − None).','Forgetting arrangements <i>inside</i> a block.','Not dividing by $p!$ when letters repeat.'],
+ quiz:[[R`$^6P_2$`,R`$6\times5=30$`],[R`$^7C_2$`,R`$\dfrac{7\times6}{2}=21$`],[R`Arrangements of the letters in MOM?`,R`$\dfrac{3!}{2!}=3$`],[R`Value of $0!$?`,R`$1$`]]},
+
+{id:'ch5',n:5,t:'Probability Distribution',cn:'概率分布',c:'#fbbf24',
+ topics:['5.1 Random variable','5.2 Binomial distribution','5.3 Normal distribution'],
+ big:[R`A <b>random variable</b> turns outcomes into numbers. Discrete: counted values (binomial). Continuous: measured values (normal) — here $P(X=x)=0$, so we only find <b>areas</b> under the curve.`,
+      R`<b>随机变量</b>把结果变成数值。离散型：可数（二项分布）。连续型：可测量（正态分布）——此时 $P(X=x)=0$，只能求曲线下的<b>面积</b>。`],
+ terms:[['Random variable','随机变量'],['Mean / Expectation','均值 / 期望'],['Variance','方差'],['Standard deviation','标准差'],['Binomial','二项'],['Normal','正态'],['Standardise','标准化']],
+ formulas:[
+  ['Discrete distribution',R`$$\sum P(X=x)=1$$`],
+  ['Mean & variance',R`$$\mu=E(X)=\sum xP(X=x),\qquad \sigma^2=\sum x^2P(X=x)-\mu^2$$`],
+  [R`Binomial  $X\sim B(n,p)$`,R`$$P(X=r)={}^nC_r\,p^r\,q^{\,n-r},\quad q=1-p,\ r=0,1,\dots,n$$`],
+  ['Binomial mean & variance',R`$$\mu=np,\qquad \sigma^2=npq,\qquad \sigma=\sqrt{npq}$$`],
+  [R`Normal  $X\sim N(\mu,\sigma^2)$`,R`$$Z=\frac{X-\mu}{\sigma},\qquad Z\sim N(0,1)$$`],
+  ['Using the Z-table',R`$$P(Z>k)=1-P(Z<k),\quad P(Z<-k)=P(Z>k),\quad P(a<Z<b)=P(Z<b)-P(Z<a)$$`]],
+ examples:[
+  {q:R`$X$ takes values 1, 2, 3 with $P=0.2,\ 0.5,\ 0.3$. Find the mean and variance.`,s:[R`$\mu=1(0.2)+2(0.5)+3(0.3)=2.1$`,R`$\sum x^2P=0.2+2.0+2.7=4.9$`,R`$\sigma^2=4.9-2.1^2=0.49$`]},
+  {q:R`$X\sim B(5,0.3)$. Find $P(X=2)$.`,s:[R`$^5C_2(0.3)^2(0.7)^3=10\times0.09\times0.343=0.3087$`]},
+  {q:R`$X\sim N(50,16)$. Find $P(X>54)$.`,s:[R`$\sigma^2=16\Rightarrow\sigma=4$`,R`$Z=\dfrac{54-50}{4}=1$`,R`$P(Z>1)=1-0.8413=0.1587$`]}],
+ mistakes:['$N(\\mu,\\sigma^2)$ gives the <b>variance</b> — take the square root for σ.','Forgetting to standardise before using the Z-table.','"At least 1" in binomial → $1-P(X=0)$.','Binomial needs: fixed n, two outcomes, independent trials, constant p.'],
+ quiz:[[R`$X\sim B(10,0.5)$: mean and variance?`,R`Mean $=5$, variance $=2.5$`],[R`$X\sim N(60,25)$. Z-score for $X=70$?`,R`$Z=\dfrac{70-60}{5}=2$`],[R`$P(Z<0)=$ ?`,R`$0.5$ (symmetry)`]]},
+
+{id:'ch6',n:6,t:'Trigonometric Functions',cn:'三角函数',c:'#f97316',
+ topics:['6.1 Positive & negative angles','6.2 Trigonometric ratios of any angle','6.3 Graphs of sine, cosine, tangent','6.4 Basic identities','6.5 Addition & double angle formulae','6.6 Application of trigonometric functions'],
+ big:[R`Angles can be any size and sign. Use the <b>ASTC</b> quadrant rule and a <b>reference angle</b> to find ratios, then use identities and formulae to simplify and solve equations. Always list <b>all</b> solutions in the given range.`,
+      R`角度可以是任意大小与正负。用 <b>ASTC</b> 象限规则和<b>参考角</b>求三角比，再用恒等式与公式化简、解方程。务必写出范围内的<b>所有</b>解。`],
+ terms:[['Quadrant','象限'],['Reference angle','参考角'],['Amplitude','振幅'],['Period','周期'],['Identity','恒等式'],['Double angle','倍角']],
+ formulas:[
+  ['Quadrants (ASTC)',R`$$\text{Q1: All}\ +,\quad\text{Q2: }\sin+,\quad\text{Q3: }\tan+,\quad\text{Q4: }\cos+$$`],
+  ['Reciprocals',R`$$\sec\theta=\frac1{\cos\theta},\quad\operatorname{cosec}\theta=\frac1{\sin\theta},\quad\cot\theta=\frac1{\tan\theta}$$`],
+  ['Negative angles',R`$$\sin(-\theta)=-\sin\theta,\quad\cos(-\theta)=\cos\theta,\quad\tan(-\theta)=-\tan\theta$$`],
+  [R`Graphs  $y=a\sin bx+c$`,R`$$\text{amplitude}=|a|,\quad\text{period}=\frac{360^\circ}{b}\ (\tan:\ \tfrac{180^\circ}{b}),\quad\text{shift}=c$$`],
+  ['Basic identities',R`$$\sin^2\theta+\cos^2\theta=1,\quad1+\tan^2\theta=\sec^2\theta,\quad1+\cot^2\theta=\operatorname{cosec}^2\theta$$`],
+  ['Addition formulae',R`$$\sin(A\pm B)=\sin A\cos B\pm\cos A\sin B$$$$\cos(A\pm B)=\cos A\cos B\mp\sin A\sin B$$$$\tan(A\pm B)=\frac{\tan A\pm\tan B}{1\mp\tan A\tan B}$$`],
+  ['Double angle formulae',R`$$\sin2A=2\sin A\cos A,\quad\tan2A=\frac{2\tan A}{1-\tan^2A}$$$$\cos2A=\cos^2A-\sin^2A=2\cos^2A-1=1-2\sin^2A$$`],
+  ['Special angles',R`$$\sin30^\circ=\tfrac12,\ \sin45^\circ=\tfrac{\sqrt2}{2},\ \sin60^\circ=\tfrac{\sqrt3}{2};\quad\tan45^\circ=1$$`]],
+ examples:[
+  {q:R`Solve $2\sin\theta=1$ for $0^\circ\le\theta\le360^\circ$.`,s:[R`$\sin\theta=\tfrac12$, reference angle $30^\circ$`,R`Sine positive in Q1 and Q2: $\theta=30^\circ,\ 150^\circ$`]},
+  {q:R`Solve $\sin2\theta=\cos\theta$ for $0^\circ\le\theta\le360^\circ$.`,s:[R`$2\sin\theta\cos\theta-\cos\theta=0$`,R`$\cos\theta(2\sin\theta-1)=0$`,R`$\cos\theta=0\Rightarrow\theta=90^\circ,270^\circ$`,R`$\sin\theta=\tfrac12\Rightarrow\theta=30^\circ,150^\circ$`]},
+  {q:R`$\sin A=\tfrac35$ and $\cos B=\tfrac5{13}$ ($A,B$ acute). Find $\sin(A+B)$.`,s:[R`$\cos A=\tfrac45,\ \sin B=\tfrac{12}{13}$`,R`$\sin(A+B)=\tfrac35\cdot\tfrac5{13}+\tfrac45\cdot\tfrac{12}{13}=\tfrac{63}{65}$`]}],
+ mistakes:['Dividing both sides by $\\cos\\theta$ — this <b>loses solutions</b>; factorise instead.','Missing solutions in other quadrants.','Wrong period for $\\tan$: it is $180^\\circ$, not $360^\\circ$.','Choosing the wrong form of $\\cos2A$ — pick the one that matches the other terms.'],
+ quiz:[[R`Period of $y=\sin3x$?`,R`$\dfrac{360^\circ}{3}=120^\circ$`],[R`Amplitude of $y=4\cos x$?`,R`$4$`],[R`$\sin A=\tfrac35$ (acute). $\sin2A=$ ?`,R`$2\cdot\tfrac35\cdot\tfrac45=\tfrac{24}{25}$`],[R`$1+\tan^2\theta=$ ?`,R`$\sec^2\theta$`]]},
+
+{id:'ch7',n:7,t:'Linear Programming',cn:'线性规划',c:'#22d3ee',
+ topics:['7.1 Linear programming model','7.2 Application of linear programming'],
+ big:[R`Turn a word problem into <b>inequalities</b> (constraints) and an <b>objective function</b>. Graph the constraints; the best answer is always at a <b>vertex</b> of the feasible region.`,
+      R`把应用题转成<b>不等式</b>（约束条件）和<b>目标函数</b>。画图找出可行域，最优解一定在可行域的<b>顶点</b>。`],
+ terms:[['Constraint','约束条件'],['Objective function','目标函数'],['Feasible region','可行域'],['Vertex','顶点'],['Maximise / Minimise','最大化 / 最小化'],['Optimal solution','最优解']],
+ formulas:[
+  ['Line types',R`$$\le,\ \ge:\ \text{solid line};\qquad <,\ >:\ \text{dashed line}$$`],
+  ['Typical translations',R`$$\text{at most }\to\le;\ \text{at least }\to\ge;\ x\text{ at most twice }y\to x\le2y$$`],
+  ['Objective function',R`$$\text{Max profit }P=ax+by\qquad\text{Min cost }C=ax+by$$`],
+  ['Basic constraints',R`$$x\ge0,\qquad y\ge0$$`]],
+ steps:['Define the variables $x$ and $y$.','Write every constraint as an inequality.','Draw the lines; shade the correct side (test with $(0,0)$).','Find the vertices of the feasible region (solve pairs of equations).','Substitute each vertex into the objective function — pick the largest / smallest.'],
+ examples:[
+  {q:R`Maximise $P=3x+2y$ subject to $x+y\le6$, $x\le4$, $x\ge0$, $y\ge0$.`,s:[R`Vertices: $(0,0),\ (4,0),\ (4,2),\ (0,6)$`,R`$P$: $0,\ 12,\ 16,\ 12$`,R`Maximum $P=16$ at $(4,2)$`]},
+  {q:R`Write as inequalities: total at most 50; $x$ at least 3 times $y$.`,s:[R`$x+y\le50$`,R`$x\ge3y$`]}],
+ mistakes:['Shading the wrong side of a line — always test a point.','Dashed vs solid line mixed up.','Ratio sentences: "x is at most twice y" is $x\\le2y$, not $y\\le2x$.','Checking only some vertices — test <b>all</b> of them.'],
+ quiz:[[R`"$x$ is at least 3 times $y$" →`,R`$x\ge3y$`],[R`Where is the optimal point found?`,R`At a vertex of the feasible region`],[R`Which inequality uses a dashed line?`,R`$<$ and $>$`]]},
+
+{id:'ch8',n:8,t:'Kinematics of Linear Motion',cn:'直线运动学',c:'#e879f9',
+ topics:['8.1 Displacement, velocity & acceleration as a function of time','8.2 Differentiation in kinematics','8.3 Integration in kinematics','8.4 Application of kinematics'],
+ big:[R`$s\xrightarrow{\ d/dt\ }v\xrightarrow{\ d/dt\ }a$ and back by integration. Direction matters: <b>displacement</b> and <b>velocity</b> can be negative, <b>distance</b> and <b>speed</b> cannot.`,
+      R`$s\to v\to a$ 用微分，反过来用积分。注意方向：<b>位移</b>与<b>速度</b>可为负，<b>路程</b>与<b>速率</b>不能为负。`],
+ terms:[['Displacement','位移'],['Distance','路程'],['Velocity','速度'],['Speed','速率'],['Acceleration','加速度'],['At rest','静止'],['Initial','初始']],
+ formulas:[
+  ['Differentiate',R`$$v=\frac{ds}{dt},\qquad a=\frac{dv}{dt}=\frac{d^2s}{dt^2}$$`],
+  ['Integrate',R`$$v=\int a\,dt,\qquad s=\int v\,dt\quad(\text{use initial conditions to find }c)$$`],
+  ['Displacement in a time interval',R`$$\text{displacement}=\int_{t_1}^{t_2}v\,dt=s(t_2)-s(t_1)$$`],
+  ['Total distance',R`$$\text{Split where }v=0\text{, then add the }|\text{displacements}|\text{ of each part}$$`],
+  ['Key conditions',R`$$v=0:\text{ at rest / turns};\quad a=0:\ v\text{ max or min};\quad s=0:\text{ at origin}$$`]],
+ examples:[
+  {q:R`$s=t^3-6t^2+9t$ (metres). Find when the particle is at rest, and the total distance travelled in the first 4 s.`,s:[R`$v=3t^2-12t+9=3(t-1)(t-3)=0\Rightarrow t=1,\ 3$`,R`$s(0)=0,\ s(1)=4,\ s(3)=0,\ s(4)=4$`,R`Distance $=4+4+4=12$ m`]},
+  {q:R`$a=2t-6$ m/s², and $v=4$ when $t=0$. Find $v$ at $t=5$.`,s:[R`$v=t^2-6t+c$; $t=0,v=4\Rightarrow c=4$`,R`$v=t^2-6t+4\Rightarrow v(5)=25-30+4=-1$ m/s`,R`(negative → moving in the negative direction)`]}],
+ mistakes:['Distance ≠ displacement — check if the particle turns (v changes sign).','Forgetting $+c$; use the initial condition given.','Using SUVAT when acceleration is not constant — use calculus here.','Ignoring the sign of $v$ (direction).'],
+ quiz:[[R`$s=t^2-4t$. Find $v$ when $t=3$.`,R`$v=2t-4=2$ m/s`],[R`For the same $s$, when is the particle at rest?`,R`$2t-4=0\Rightarrow t=2$ s`],[R`Maximum velocity occurs when…`,R`$a=0$`]]}
+];
+
+const K='f5-addmaths-done';
+let done={};
+const $=s=>document.querySelector(s);
+const esc=s=>s;
+
+function persist(){
+  try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}
+  try{window.claude?.hot?.snapshot(()=>({done}))}catch(e){}
+}
+function updateMeter(){
+  const k=CH.filter(c=>done[c.id]).length;
+  $('#barfill').style.width=(k/CH.length*100)+'%';
+  $('#bartxt').textContent=k+' / '+CH.length+' reviewed';
+  document.querySelectorAll('.tab[data-id]').forEach(t=>t.classList.toggle('done',!!done[t.dataset.id]));
+  document.querySelectorAll('.ovcard').forEach(o=>{o.classList.toggle('done',!!done[o.dataset.id]);o.querySelector('.st').textContent=done[o.dataset.id]?'✓ Reviewed':'Tap to open'});
+  document.querySelectorAll('.markbtn').forEach(b=>{const d=!!done[b.dataset.id];b.textContent=d?'✓ Reviewed — tap to undo':'Mark this chapter as reviewed';b.classList.toggle('is',d)});
+}
+
+function chapterHTML(c){
+  const f=c.formulas.map(x=>`<div class="fcard"><div class="fl">${x[0]}</div><div class="fm">${x[1]}</div></div>`).join('');
+  const ex=c.examples.map((e,i)=>`<div class="ex"><div class="exq"><span class="exn">Example ${i+1}</span>${e.q}</div><details><summary>Show solution · 查看解答</summary><ol>${e.s.map(s=>`<li>${s}</li>`).join('')}</ol></details></div>`).join('');
+  const qz=c.quiz.map(q=>`<button class="qz" type="button"><span class="qq">${q[0]}</span><span class="qa">${q[1]}</span><span class="hint">tap to reveal · 点击看答案</span></button>`).join('');
+  const steps=c.steps?`<div class="box"><h3>Method · 步骤</h3><ol>${c.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`:'';
+  const pos=CH.indexOf(c),prev=CH[pos-1],next=CH[pos+1];
+  return `<section class="view chap" id="v-${c.id}" data-id="${c.id}" style="--c:${c.c}" hidden>
+  <div class="chead"><div class="cnum">${String(c.n).padStart(2,'0')}</div><div><h2>${c.t}</h2><div class="cn ccn">${c.cn}</div></div></div>
+  <div class="chips">${c.topics.map(t=>`<span>${t}</span>`).join('')}</div>
+  <div class="box"><h3>Big idea · 核心概念</h3><div class="two"><p>${c.big[0]}</p><p class="cn">${c.big[1]}</p></div></div>
+  <div class="box"><h3>Key terms · 关键词</h3><div class="terms">${c.terms.map(t=>`<span><b>${t[0]}</b><i class="cn">${t[1]}</i></span>`).join('')}</div></div>
+  <div class="box"><h3>Formulas · 公式</h3><div class="fgrid">${f}</div></div>
+  ${steps}
+  <div class="box"><h3>Worked examples · 例题</h3>${ex}</div>
+  <div class="box warn"><h3>Common mistakes · 易错点</h3><ul>${c.mistakes.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+  <div class="box"><h3>Quick-fire check · 快问快答</h3><div class="qgrid">${qz}</div></div>
+  <div class="foot"><button class="markbtn" data-id="${c.id}" type="button"></button>
+  <div class="pn">${prev?`<button class="nb" data-go="${prev.id}" type="button">← ${prev.t}</button>`:'<span></span>'}${next?`<button class="nb" data-go="${next.id}" type="button">${next.t} →</button>`:''}</div></div>
+  </section>`;
+}
+
+function overviewHTML(){
+  const cards=CH.map(c=>`<button class="ovcard" data-id="${c.id}" data-go="${c.id}" type="button" style="--c:${c.c}"><div class="n">${String(c.n).padStart(2,'0')}</div><h3>${c.t}</h3><small class="cn">${c.cn}</small><div class="st">Tap to open</div></button>`).join('');
+  return `<section class="view" id="v-overview"><div class="grid ov">${cards}</div>
+  <div class="box" style="--c:#38bdf8"><h3>Before you start any paper · 考试前检查</h3><ul>
+  <li>Calculator mode: <b>RADIAN</b> for Circular Measure, kinematics; <b>DEGREE</b> when angles are in °.</li>
+  <li>Show every step; write the final answer clearly with units where needed.</li>
+  <li>Differentiation / integration: check the chain rule, +c and the limits.</li>
+  <li>Trigonometric equations: list <b>all</b> solutions in the range.</li>
+  <li>Probability: standardise first, then use the Z-table.</li>
+  <li>Linear programming: test all vertices of the feasible region.</li></ul></div>
+  <div class="box" style="--c:#a78bfa"><h3>How to use this guide · 使用方法</h3><ul>
+  <li>Pick a chapter tab → read the big idea → cover the formulas and try recalling them.</li>
+  <li>Try each example before opening the solution, then tap the quick-fire cards.</li>
+  <li>Mark the chapter as reviewed when it feels solid.</li></ul></div>
+  <div class="box" style="--c:#fbbf24"><p class="note">Based on the KSSM Form 5 Additional Mathematics contents page. Please cross-check details with your textbook and teacher's notes, especially the sub-topics covered in each chapter.</p></div></section>`;
+}
+
+const style=document.createElement('style');
+style.textContent=`
+.chap{--c:#38bdf8}
+.chead{display:flex;gap:18px;align-items:center;padding:6px 0 14px}
+.cnum{font:800 clamp(52px,12vw,92px) 'Bricolage Grotesque';color:var(--c);opacity:.9;line-height:.9}
+.chead h2{font-size:clamp(24px,5vw,38px);font-weight:800}
+.ccn{color:var(--c);font-size:18px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:12px;border:1px solid var(--line);color:var(--muted);padding:4px 10px;border-radius:99px;background:var(--panel)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two .cn{color:#c9cffa}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.terms span{display:flex;flex-direction:column;background:var(--panel2);border-left:3px solid var(--c);padding:6px 12px;border-radius:8px;font-size:14px}
+.terms i{font-style:normal;color:var(--muted);font-size:13px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.fcard{background:#0e1530;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto}
+.fl{font-size:12px;font-weight:700;color:var(--c);letter-spacing:.06em;text-transform:uppercase}
+.fm{font-size:15px;overflow-x:auto}
+.fm .katex-display{margin:.5em 0}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#0e1530}
+.exn{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--c);color:#0b1020;padding:2px 8px;border-radius:6px;margin-right:8px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--c);font-weight:700;font-size:14px}
+details ol{margin:10px 0 0 22px}details li{margin:6px 0}
+.warn{border-color:#5a3b22;background:#1d1713}
+.warn h3{color:#fbbf24}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.qz{position:relative;text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:14px;padding:14px;font:inherit;cursor:pointer;min-height:110px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.qz:hover{border-color:var(--c)}
+.qa{display:none;color:#0b1020;background:var(--c);padding:8px 10px;border-radius:8px;font-weight:700}
+.qz.open .qa{display:block}.qz.open .hint{display:none}
+.hint{font-size:11px;color:var(--muted);margin-top:auto}
+.foot{margin-top:20px;display:flex;flex-direction:column;gap:14px}
+.markbtn{align-self:flex-start;border:2px solid var(--c);color:var(--c);background:transparent;padding:10px 18px;border-radius:12px;font:700 14px 'DM Sans';cursor:pointer;transition:.2s}
+.markbtn.is,.markbtn:hover{background:var(--c);color:#0b1020}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nb{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:10px;font:600 14px 'DM Sans';cursor:pointer}
+.nb:hover{background:var(--panel2)}
+.note{color:var(--muted);font-size:14px}
+@media(max-width:680px){.two{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+`;
+document.head.appendChild(style);
+
+function typeset(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.getElementById('app'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+  }
+}
+
+function show(id){
+  const ids=['overview',...CH.map(c=>c.id)];
+  if(!ids.includes(id))id='overview';
+  document.querySelectorAll('.view').forEach(v=>v.hidden=(v.id!=='v-'+id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id===id||(id==='overview'&&t.dataset.id==='overview')));
+  const on=document.querySelector('.tab.on');on&&on.scrollIntoView({inline:'center',block:'nearest'});
+  window.scrollTo({top:0});
+}
+function go(id){history.replaceState(null,'','#'+id);show(id)}
+
+function build(){
+  const row=$('#tabrow');
+  row.innerHTML=`<button class="tab" data-id="overview" style="--tc:#e8ecff" type="button">Overview</button>`+CH.map(c=>`<button class="tab" data-id="${c.id}" style="--tc:${c.c}" type="button"><span class="dot"></span>${c.n}. ${c.t.split(' ')[0]}</button>`).join('');
+  $('#app').insertAdjacentHTML('beforeend',overviewHTML()+CH.map(chapterHTML).join(''));
+  document.addEventListener('click',e=>{
+    const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+    const t=e.target.closest('.tab');if(t){go(t.dataset.id);return}
+    const q=e.target.closest('.qz');if(q){q.classList.toggle('open');return}
+    const m=e.target.closest('.markbtn');if(m){done[m.dataset.id]=!done[m.dataset.id];persist();updateMeter()}
+  });
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  typeset();
+  window.addEventListener('load',typeset);
+  updateMeter();
+  show(location.hash.slice(1)||'overview');
+}
+
+function start(data){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  done=(data&&data.done)||saved||{};
+  build();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

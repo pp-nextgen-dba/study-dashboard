@@ -4620,6 +4620,18 @@ export const addMathsData = {
             status:"Not Started",
             confidence:0,
             last_updated:"2026-05-17"
+        },
+
+        {
+            form:"T5",
+            globalNum: 19,
+            chapterNum: 54,
+            chapter:"Review All Chapters",
+            chinese:"全部章节总复习",
+            status:"Not Started",
+            confidence:0,
+            last_updated:"2026-12-23",
+            resourceUrl:"../addmaths/form5-add-maths-review-all-guide.html"
         }
 
     ]

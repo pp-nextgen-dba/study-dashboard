@@ -15,7 +15,7 @@ content="width=device-width, initial-scale=1.0">
 <title>Additional Maths Dashboard</title>
 
 <link rel="stylesheet"
-href="../css/style.css?v=34">
+href="../css/style.css?v=35">
 
 <style>
 
@@ -391,7 +391,7 @@ import {
     addMathsData
 }
 from
-"../js/subject.js?v=19";
+"../js/subject.js?v=21";
 
 import { requireAuth } from "../js/auth.js";
 await requireAuth("../index.html");
@@ -469,6 +469,11 @@ async function addMissingChineseLabels(){
         if(seed.last_updated!==undefined && ch.last_updated===undefined){
             ch.last_updated = seed.last_updated;
         }
+    });
+
+    // Add chapters appended to the seed since the saved copy was created
+    addMathsData.chapters.slice(data.chapters.length).forEach(seed=>{
+        data.chapters.push(structuredClone(seed));
     });
 
     await saveData();
