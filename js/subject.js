@@ -4328,7 +4328,8 @@ export const mathsData = {
             chinese:"变分",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-12-24",
+            resourceUrl:"../maths/Form5_Chapter1_Variation.html"
         },
 
         {
@@ -4339,7 +4340,8 @@ export const mathsData = {
             chinese:"矩阵",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-12-24",
+            resourceUrl:"../maths/Form5_Chapter2_Matrices_Bilingual.html"
         },
 
         {
@@ -4350,7 +4352,8 @@ export const mathsData = {
             chinese:"消费数学：保险",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-12-24",
+            resourceUrl:"../maths/Form5_Chapter3_Insurance_Bilingual.html"
         },
 
         {
@@ -4361,7 +4364,8 @@ export const mathsData = {
             chinese:"消费数学：税务",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-12-24",
+            resourceUrl:"../maths/Form5_Chapter4_Taxation_Bilingual.html"
         },
 
         {
@@ -4372,7 +4376,8 @@ export const mathsData = {
             chinese:"全等",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-12-24",
+            resourceUrl:"../maths/Form5_Chapter5_Transformations_Bilingual.html"
         },
 
         {
@@ -4383,7 +4388,8 @@ export const mathsData = {
             chinese:"比率与三角函数",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-12-24",
+            resourceUrl:"../maths/Form5_Chapter6_Trigonometry_Bilingual.html"
         },
 
         {
