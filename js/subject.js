@@ -4412,7 +4412,8 @@ export const mathsData = {
             chinese:"数学建模",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2026-12-25",
+            resourceUrl:"../maths/T5_Maths_Chapter_8.html"
         }
 
     ]
