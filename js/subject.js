@@ -1779,7 +1779,8 @@ export const rekaBentukData = {
             chinese:"产品开发",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-22"
+            last_updated:"2026-12-27",
+            resourceUrl:"../rbt/RBT_Form3_Bab2_Trilingual.html"
         },
 
         {
