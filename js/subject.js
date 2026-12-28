@@ -2890,6 +2890,32 @@ export const chineseData = {
             status:"Not Started",
             confidence:0,
             last_updated:"2026-05-22"
+        },
+
+        {
+            form:"T3",
+            globalNum: 63,
+            chapterCode:"zh_038",
+            chapterNum: 59,
+            chapter:"单元2",
+            chinese:"诗韵之美",
+            resourceUrl:"../chinese/form3_chinese_unit2.html",
+            status:"Not Started",
+            confidence:0,
+            last_updated:"2026-12-28"
+        },
+
+        {
+            form:"T3",
+            globalNum: 64,
+            chapterCode:"zh_039",
+            chapterNum: 60,
+            chapter:"单元3",
+            chinese:"生命颂歌",
+            resourceUrl:"../chinese/Form3_Chinese_Unit3.html",
+            status:"Not Started",
+            confidence:0,
+            last_updated:"2026-12-28"
         }
 
     ]

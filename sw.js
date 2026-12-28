@@ -1,4 +1,4 @@
-const CACHE = "study-dashboard-v96";
+const CACHE = "study-dashboard-v97";
 
 const STATIC_ASSETS = [
     "index.html",
@@ -95,6 +95,8 @@ const STATIC_ASSETS = [
     "chinese/t2-古诗-过零丁洋.html",
     "chinese/t2-古诗-池上二绝·其一.html",
     "chinese/t2-古诗-暮江吟.html",
+    "chinese/form3_chinese_unit2.html",
+    "chinese/Form3_Chinese_Unit3.html",
     "science/Form3_Science_Chapter1_Complete_Bilingual_v1_1.html",
     "science/t3_chapter2_respiration_study.html",
     "science/Form3_Science_Chapter3_Transportation.html",
