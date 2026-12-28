@@ -1762,17 +1762,6 @@ export const rekaBentukData = {
 
         {
             form:"T3",
-            globalNum: 10,
-            chapterNum: 32,
-            chapter:"Reka Bentuk Mekatronik",
-            chinese:"机电一体化设计",
-            status:"Not Started",
-            confidence:0,
-            last_updated:"2026-05-22"
-        },
-
-        {
-            form:"T3",
             globalNum: 11,
             chapterNum: 33,
             chapter:"Pembangunan Produk",

@@ -1,4 +1,4 @@
-const CACHE = "study-dashboard-v95";
+const CACHE = "study-dashboard-v96";
 
 const STATIC_ASSETS = [
     "index.html",

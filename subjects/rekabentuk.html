@@ -398,7 +398,7 @@ import {
     rekaBentukData
 }
 from
-"../js/subject.js?v=38";
+"../js/subject.js?v=39";
 
 import { requireAuth } from "../js/auth.js";
 await requireAuth("../index.html");
@@ -524,8 +524,11 @@ function mergeSeedChapters(subjectData){
 // =========================================================
 
 async function addMissingChineseLabels(){
-    data.chapters.forEach((ch, idx)=>{
-        const seed = rekaBentukData.chapters[idx];
+    // match by form + name, not position, so removing a chapter can't shift links
+    const seeds = new Map(rekaBentukData.chapters.map(c => [`${c.form}|${c.chapter}`, c]));
+    data.chapters.forEach(ch=>{
+        const seed = seeds.get(`${ch.form}|${ch.chapter}`);
+        if(!seed){ return; }
         if(seed.resourceUrl && !ch.resourceUrl){
             ch.resourceUrl = seed.resourceUrl;
         }
