@@ -3632,6 +3632,18 @@ export const malayData = {
             status:"Not Started",
             confidence:0,
             last_updated:"2026-05-22"
+        },
+
+        {
+            form:"Form 3",
+            globalNum: 64,
+            chapterCode:"my_064",
+            chapter:"Tema 1: Suluh Masa Depan",
+            chinese:"照亮未来",
+            status:"Not Started",
+            confidence:0,
+            last_updated:"2026-12-28",
+            resourceUrl:"../malay/form3_BM_Tema1.html"
         }
 
     ]
