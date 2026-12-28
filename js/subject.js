@@ -3644,6 +3644,18 @@ export const malayData = {
             confidence:0,
             last_updated:"2026-12-28",
             resourceUrl:"../malay/form3_BM_Tema1.html"
+        },
+
+        {
+            form:"Form 3",
+            globalNum: 65,
+            chapterCode:"my_065",
+            chapter:"Tema 2: Bersih Selalu, Sihat Sentiasa",
+            chinese:"时刻保持清洁与健康",
+            status:"Not Started",
+            confidence:0,
+            last_updated:"2026-12-28",
+            resourceUrl:"../malay/BM_Tingkatan3_Tema2.html"
         }
 
     ]

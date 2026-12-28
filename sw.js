@@ -1,4 +1,4 @@
-const CACHE = "study-dashboard-v98";
+const CACHE = "study-dashboard-v99";
 
 const STATIC_ASSETS = [
     "index.html",
@@ -51,6 +51,7 @@ const STATIC_ASSETS = [
     "malay/t2-pantun-nasihat_trilingual_exam.html",
     "malay/t2-pantun_kasih_sayang_trilingual_exam.html",
     "malay/form3_BM_Tema1.html",
+    "malay/BM_Tingkatan3_Tema2.html",
     "rbt/KSSM_Form2_RBT_Teknologi_Pembuatan_Final_Exam.html",
     "rbt/t2_akuaponik.html",
     "rbt/t2_elektronik.html",
