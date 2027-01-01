@@ -1,4 +1,4 @@
-const CACHE = "study-dashboard-v99";
+const CACHE = "study-dashboard-v100";
 
 const STATIC_ASSETS = [
     "index.html",
@@ -68,6 +68,7 @@ const STATIC_ASSETS = [
     "addmaths/form4-chapter3-system-of-equations.html",
     "addmaths/form4-chapter4-indices-surds-logs.html",
     "addmaths/form5-add-maths-review-all-guide.html",
+    "addmaths/Form5_AddMaths_Chapter1_Pelangi.html",
     "maths/Form4_Mathematics_Chapter4.html",
     "maths/Form4_Mathematics_Chapter5.html",
     "maths/Form5_Chapter1_Variation.html",

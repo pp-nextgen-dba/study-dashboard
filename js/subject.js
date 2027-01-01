@@ -4592,7 +4592,8 @@ export const addMathsData = {
             chinese:"弧度制",
             status:"Not Started",
             confidence:0,
-            last_updated:"2026-05-17"
+            last_updated:"2027-01-01",
+            resourceUrl:"../addmaths/Form5_AddMaths_Chapter1_Pelangi.html"
         },
 
         {
